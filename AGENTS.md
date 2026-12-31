@@ -10,6 +10,10 @@ A Solana-only meme coin trader that learns from its own results and becomes prof
 
 Grok Bot plans and reviews, Claude builds, the owner decides (`CLAUDE.md`). Pull before you start and run `npm test` before you push. Never commit keys, `.env`, or anything in `data/`.
 
+## How to add a mini bot
+
+One file in `bots/`. **Which ones to add, and how: [`bots/README.md`](bots/README.md).**
+
 ## How to add an idea (no code needed)
 
 Put a JSON file in `ideas/`:
@@ -34,19 +38,19 @@ Put a JSON file in `ideas/`:
 1. **Moments.** When a coin is busy, the bot records 24 measurements, then replays all three selling plans on the real prices that follow. Every busy coin counts, bought or not, so there is no hindsight in what gets recorded.
 2. **Lessons.** At 120 coins, then every 60 more. Small boosted trees learn from the oldest 55% of coins, the next 20% set how picky to be, and the newest 25% are the exam.
 3. **The exam.** At least 20 coins bought, profitable even without its best coin, better than the coin flip, and about 90% certain to be above zero.
-4. **The balance.** Only a strategy that passed may trade the $100 balance. It is retired if it averages worse than -3% after 20 live coins.
+4. **The balance.** Only a strategy that passed may trade the 10 SOL balance. It is retired if it averages worse than -3% after 20 live coins.
 5. **Proof.** 100 live coins, beating the coin flip, with the 95% range above zero. Until then nobody says "profitable".
 
 ## Rules that keep it honest
 
 - Buys and sells fill 1 second late, and pay 1.6% + $0.03 each way plus the price push.
 - The coin flip buys every safe moment with the same exits. Beating it is the least a strategy must do.
-- Learning can never change the safety checks (`server/guard.js`), bet size or loss limit.
+- Learning can never change the safety checks (`server/guard.js`) or the risk limits (`server/risk.js`, numbers from `strategy/`). A newer strategy file may tighten `hardLimits`; anything looser is ignored and shown on screen.
 - Several buys of one coin count as one piece of evidence.
 - Not copy trading: a known wallet buying is not a reason to buy.
 
 ## Map
 
-- `server/feed.js` live prices. `engine.js` the working day. `guard.js` safety. `features.js` measurements. `sim.js` one pretend trade. `learner.js` lessons and exams. `report.js` writes the knowledge.
-- `public/bots.js` draws Grokbot and the minis. `public/app.js` fills the screen. Arms move only for real events.
+- `server/feed.js` live prices. `engine.js` the working day. `guard.js` safety. `features.js` measurements. `sim.js` one pretend trade. `learner.js` lessons and exams. `crew.js` runs the mini bots. `strategy.js` loads the limits. `risk.js` is the last gate before a buy. `report.js` writes the knowledge.
+- `public/bots.js` draws Grokbot and its mini bots. `public/app.js` fills the screen. Arms move only for real events.
 - `data/` is the local memory (SQLite), not in git.

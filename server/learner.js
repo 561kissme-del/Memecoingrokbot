@@ -4,11 +4,12 @@ import { LEARN, PLAN_IDS } from './config.js';
 import { NAMES } from './features.js';
 
 const CLIP = [-100, 150]; // one lucky 50x must not teach the whole model
+const val = (x, f) => x[f] ?? -1; // a bot that said nothing counts as -1
 const clip = (v) => Math.max(CLIP[0], Math.min(CLIP[1], v));
 
-function edgesOf(rows, bins = 16) {
-  return NAMES.map((f) => {
-    const v = rows.map((r) => r.x[f]).sort((a, b) => a - b), out = [];
+function edgesOf(rows, names, bins = 16) {
+  return names.map((f) => {
+    const v = rows.map((r) => val(r.x, f)).sort((a, b) => a - b), out = [];
     for (let i = 1; i < bins; i++) { const e = v[Math.floor((i * v.length) / bins)]; if (e !== out.at(-1) && e !== v[0]) out.push(e); }
     return out;
   });
@@ -16,14 +17,15 @@ function edgesOf(rows, bins = 16) {
 
 /** Small boosted trees. Shallow and slow-learning on purpose: this data is mostly noise. */
 export function train(rows, target, { trees = 50, depth = 2, rate = 0.06, minCoins = 12, l2 = 8 } = {}) {
+  const names = [...NAMES, ...new Set(rows.flatMap((r) => Object.keys(r.x).filter((k) => k.startsWith('bot:'))))];
   const per = new Map();
   for (const r of rows) per.set(r.mint, (per.get(r.mint) || 0) + 1);
   const w = rows.map((r) => 1 / per.get(r.mint)); // each coin counts once, however many moments it gave
   const y = rows.map((r) => clip(r.y[target]));
   const total = w.reduce((a, b) => a + b, 0);
   const base = y.reduce((a, v, i) => a + v * w[i], 0) / total;
-  const edges = edgesOf(rows);
-  const binned = NAMES.map((f, j) => Uint8Array.from(rows, (r) => { const e = edges[j]; let b = 0; while (b < e.length && r.x[f] >= e[b]) b++; return b; }));
+  const edges = edgesOf(rows, names);
+  const binned = names.map((f, j) => Uint8Array.from(rows, (r) => { const e = edges[j]; let b = 0; while (b < e.length && val(r.x, f) >= e[b]) b++; return b; }));
   const res = Float64Array.from(y, (v) => v - base);
   const gain = {}, model = { base, rate, trees: [] };
   const grow = (idx, d) => {
@@ -32,7 +34,7 @@ export function train(rows, target, { trees = 50, depth = 2, rate = 0.06, minCoi
     const leaf = { v: g / (h + l2) };
     if (d === 0) return { node: leaf, leaves: [[idx, leaf.v]] };
     let best = null;
-    for (let j = 0; j < NAMES.length; j++) {
+    for (let j = 0; j < names.length; j++) {
       const n = edges[j].length + 1;
       if (n < 2) continue;
       const G = new Float64Array(n), H = new Float64Array(n);
@@ -46,9 +48,9 @@ export function train(rows, target, { trees = 50, depth = 2, rate = 0.06, minCoi
       }
     }
     if (!best) return { node: leaf, leaves: [[idx, leaf.v]] };
-    gain[NAMES[best.j]] = (gain[NAMES[best.j]] || 0) + best.score;
+    gain[names[best.j]] = (gain[names[best.j]] || 0) + best.score;
     const L = grow(idx.filter((i) => binned[best.j][i] <= best.b), d - 1), R = grow(idx.filter((i) => binned[best.j][i] > best.b), d - 1);
-    return { node: { f: NAMES[best.j], at: edges[best.j][best.b], lo: L.node, hi: R.node }, leaves: [...L.leaves, ...R.leaves] };
+    return { node: { f: names[best.j], at: edges[best.j][best.b], lo: L.node, hi: R.node }, leaves: [...L.leaves, ...R.leaves] };
   };
   const all = rows.map((_, i) => i);
   for (let k = 0; k < trees; k++) {
@@ -61,14 +63,14 @@ export function train(rows, target, { trees = 50, depth = 2, rate = 0.06, minCoi
 
 export function predict(model, x) {
   let v = model.base;
-  for (let n of model.trees) { while (n.f) n = x[n.f] < n.at ? n.lo : n.hi; v += model.rate * n.v; }
+  for (let n of model.trees) { while (n.f) n = val(x, n.f) < n.at ? n.lo : n.hi; v += model.rate * n.v; }
   return v;
 }
 
 /** What a strategy would do at this moment: { plan, score, buy }. */
 export function decide(brain, x) {
   if (brain.kind === 'idea') {
-    const ok = brain.when.every(([f, op, v]) => (op === '>' ? x[f] > v : op === '<' ? x[f] < v : false));
+    const ok = brain.when.every(([f, op, v]) => (op === '>' ? val(x, f) > v : op === '<' ? val(x, f) < v : false));
     return { plan: brain.plan, score: ok ? 1 : 0, buy: ok };
   }
   let best = null;

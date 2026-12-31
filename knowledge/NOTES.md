@@ -2,6 +2,18 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: room for Grokbot's bots, safety limits, the board
+
+**Changed:** Claude's six minis are gone, and `bots/` is ready for Grokbot's own. The balance is now 10 SOL and follows `hardLimits`. New Board view.
+
+**Measured:**
+- Bonding progress read from the chain matched Jupiter's within 1 point on nearly every coin compared. Coins paired with something other than SOL cannot be read this way and are left out.
+- All 17 pump.fun coins sampled were Token-2022 with only the two metadata add-ons, so blocking every risky add-on costs no normal coins.
+- A Jupiter sell quote took 50 to 230 ms and needs no key.
+- So far practice averages -14.7% a coin (20 coins), and buying every safe coin -11.2% (42 coins). Refused coins did worse, -29.2% (51 coins).
+
+**Next:** Grokbot adds FLOW, NARRATIVE and TREND first.
+
 ## 2026-12-31, Claude: first version
 
 **Built:** live feed, safety checks, learner with exams, shared ideas, the screen with Grokbot and six minis (Scout, Guard, Tape, Brain, Trader, Closer).

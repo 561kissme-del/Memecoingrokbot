@@ -12,13 +12,14 @@
 <body>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f4f3ef"/><g fill="#101013" transform="rotate(-14 16 16)"><rect x="10" y="10" width="4" height="11" rx="2"/><rect x="18" y="10" width="4" height="11" rx="2"/></g></svg><h1>Grokbot</h1><span class="tag">Pretend money</span></div>
+  <nav class="tabs" role="tablist" aria-label="View"><button role="tab" id="t-desk" aria-controls="desk" aria-selected="true" type="button">Desk</button><button role="tab" id="t-board" aria-controls="board" aria-selected="false" type="button">Board</button></nav>
   <p class="feed" id="feed" role="status"><i></i><span>Connecting</span></p>
-  <button id="pause" type="button" aria-pressed="false">Pause buying</button>
+  <button id="kill" type="button" aria-pressed="false">Stop buying</button>
 </header>
 
-<main>
+<main id="desk" role="tabpanel" aria-labelledby="t-desk">
   <section class="hero panel" aria-label="Balance">
-    <div class="money"><span class="label">Balance</span><strong id="equity">$100.00</strong><span id="change" class="sub"></span></div>
+    <div class="money"><span class="label">Balance</span><strong id="equity">10.00 SOL</strong><span id="change" class="sub"></span></div>
     <div class="curve"><svg id="curve" preserveAspectRatio="none" viewBox="0 0 600 90" aria-hidden="true"></svg><p id="standing"></p></div>
     <dl id="facts">
       <div title="Practice buys never touch the balance"><dt>Practice</dt><dd id="f-practice">-</dd></div>
@@ -27,24 +28,42 @@
     </dl>
   </section>
 
-  <section class="panel" id="p-scout"><div class="head"><span class="mini" data-bot="scout"></span><h2>Scout</h2><p>Finds new coins</p><b id="n-scout"></b></div><div class="tiles" id="tiles"></div></section>
-  <section class="panel" id="p-guard"><div class="head"><span class="mini" data-bot="guard"></span><h2>Guard</h2><p>Checks</p><b id="n-guard"></b></div>
+  <section class="panel" id="p-scout"><div class="head"><span class="seat" data-job="find"></span><h2>New coins</h2><p></p><b id="n-scout"></b></div><div class="tiles" id="tiles"></div></section>
+  <section class="panel" id="p-guard"><div class="head"><span class="seat" data-job="safety"></span><h2>Safety</h2><p></p><b id="n-guard"></b></div>
     <div class="case"><span class="coin" id="g-icon"></span><div><strong id="g-sym">Waiting</strong><p id="g-why">for the first coin</p></div><em id="g-state"></em></div><ul class="switches" id="switches"></ul></section>
 
-  <section class="stage" id="stage" aria-label="Grokbot"><p id="speech" aria-live="off"></p></section>
+  <section class="stage" id="stage" aria-label="Grokbot"><p id="crewnote" hidden>No mini bots yet. Grokbot will add its own.</p><p id="speech" aria-live="off"></p></section>
 
-  <section class="panel" id="p-brain"><div class="head"><span class="mini" data-bot="brain"></span><h2>Brain</h2><p>Learns</p><b id="n-brain"></b></div>
+  <section class="panel" id="p-brain"><div class="head"><span class="seat" data-job="learn"></span><h2>Learning</h2><p></p><b id="n-brain"></b></div>
     <div class="progress"><i id="bar"></i></div><p class="note" id="b-note"></p><div class="exams" id="exams"></div><ul class="matters" id="matters"></ul><ul class="trials" id="trials" aria-label="Ideas on trial"></ul></section>
-  <section class="panel" id="p-trader"><div class="head"><span class="mini" data-bot="trader"></span><h2>Trader</h2><p>Buys</p><b id="n-trader"></b></div><div class="holding" id="holding"></div></section>
+  <section class="panel" id="p-trader"><div class="head"><span class="seat" data-job="buy"></span><h2>Holding</h2><p></p><b id="n-trader"></b></div><div class="holding" id="holding"></div></section>
 
-  <section class="panel" id="p-closer"><div class="head"><span class="mini" data-bot="closer"></span><h2>Closer</h2><p>Sells</p><b id="n-closer"></b></div>
+  <section class="panel" id="p-closer"><div class="head"><span class="seat" data-job="sell"></span><h2>Sold</h2><p></p><b id="n-closer"></b></div>
     <div class="last" id="last"><span class="coin" id="c-icon"></span><div><strong id="c-sym">No sale yet</strong><p id="c-why"></p></div><em id="c-pct"></em></div><div class="squares" id="squares"></div></section>
-  <section class="panel" id="p-tape"><div class="head"><span class="mini" data-bot="tape"></span><h2>Tape</h2><p>Reads the buying and selling</p><b id="n-tape"></b></div><div class="charts" id="charts"></div></section>
-  <section class="panel" id="p-log"><div class="head"><h2>Diary</h2><p>Everything that happened</p></div><ol id="log"></ol></section>
+  <section class="panel" id="p-tape"><div class="head"><span class="seat" data-job="flow"></span><h2>Trading now</h2><p></p><b id="n-tape"></b></div><div class="charts" id="charts"></div></section>
+  <section class="panel" id="p-log"><div class="head"><h2>Diary</h2><p></p></div><ol id="log"></ol></section>
+</main>
+
+<main id="board" role="tabpanel" aria-labelledby="t-board" hidden>
+  <section class="col" data-stage="new" aria-label="New Pairs"><div class="chead"><h2>New Pairs</h2><b></b>
+    <input type="search" placeholder="Search" aria-label="Search New Pairs">
+    <select aria-label="Sort New Pairs"><option value="newest">Newest</option><option value="volume">Volume</option><option value="mcap">Market cap</option><option value="holders">Holders</option></select>
+    <select class="cap" aria-label="Smallest market cap in New Pairs"><option value="0">Any size</option><option value="5000">$5K+</option><option value="10000">$10K+</option><option value="20000">$20K+</option><option value="50000">$50K+</option><option value="100000">$100K+</option></select>
+    <label><input type="checkbox"> Safe only</label></div><div class="rows"></div></section>
+  <section class="col" data-stage="stretch" aria-label="Final Stretch"><div class="chead"><h2>Final Stretch</h2><b></b>
+    <input type="search" placeholder="Search" aria-label="Search Final Stretch">
+    <select aria-label="Sort Final Stretch"><option value="progress">Closest</option><option value="newest">Newest</option><option value="volume">Volume</option><option value="mcap">Market cap</option><option value="holders">Holders</option></select>
+    <select class="cap" aria-label="Smallest market cap in Final Stretch"><option value="0">Any size</option><option value="5000">$5K+</option><option value="10000">$10K+</option><option value="20000">$20K+</option><option value="50000">$50K+</option><option value="100000">$100K+</option></select>
+    <label><input type="checkbox"> Safe only</label></div><div class="rows"></div></section>
+  <section class="col" data-stage="migrated" aria-label="Migrated"><div class="chead"><h2>Migrated</h2><b></b>
+    <input type="search" placeholder="Search" aria-label="Search Migrated">
+    <select aria-label="Sort Migrated"><option value="volume">Volume</option><option value="newest">Newest</option><option value="mcap">Market cap</option><option value="holders">Holders</option></select>
+    <select class="cap" aria-label="Smallest market cap in Migrated"><option value="0">Any size</option><option value="5000">$5K+</option><option value="10000">$10K+</option><option value="20000">$20K+</option><option value="50000">$50K+</option><option value="100000">$100K+</option></select>
+    <label><input type="checkbox"> Safe only</label></div><div class="rows"></div></section>
 </main>
 
 <canvas id="bots" aria-hidden="true"></canvas>
-<dialog id="coin" aria-labelledby="d-sym"><form method="dialog"><button aria-label="Close">Close</button></form><div class="d-top"><span class="coin" id="d-icon"></span><div><h2 id="d-sym"></h2><p id="d-name"></p></div><strong id="d-mcap"></strong></div><svg id="d-line" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"></svg><p class="note" id="d-span"></p><ul id="d-checks"></ul><a id="d-link" target="_blank" rel="noopener noreferrer">Open on pump.fun</a></dialog>
+<dialog id="coin" aria-labelledby="d-sym"><form method="dialog"><button aria-label="Close">Close</button></form><div class="d-top"><span class="coin" id="d-icon"></span><div><h2 id="d-sym"></h2><p id="d-name"></p></div><strong id="d-mcap"></strong></div><svg id="d-line" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"></svg><p class="note" id="d-span"></p><ul id="d-checks"></ul><ul id="d-reports" aria-label="What the mini bots say"></ul><a id="d-link" target="_blank" rel="noopener noreferrer">Open on pump.fun</a></dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>

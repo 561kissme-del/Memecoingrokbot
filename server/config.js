@@ -26,11 +26,8 @@ export const PLAN_IDS = Object.keys(PLANS);
 
 export const MOMENT = { minAgeMs: 20_000, minMcap: 4000, minActive30: 4, gapMs: 60_000, maxPerCoin: 8, usd: 5 };
 
-export const BOOK = {
-  startUsd: 100, betPct: 0.04, maxOpen: 5, dayLossPct: 0.15,
-  practiceUsd: 5, practiceOpen: 4, practiceGapMs: 20_000
-};
+export const BOOK = { startSol: 10, practiceSol: 0.05, practiceOpen: 4, practiceGapMs: 20_000 }; // limits for the balance come from strategy/
 
 export const LEARN = { firstCoins: 120, everyCoins: 60, minPickCoins: 20, proofTrades: 100, demoteAfter: 20, demoteBelow: -3 };
 
-export const GUARD = { topPct: 45, devPct: 10, bundlePct: 30, serialMints: 100, serialRate: 0.03 };
+export const GUARD = { devPct: 10, bundlePct: 30, serialMints: 100, serialRate: 0.03 };

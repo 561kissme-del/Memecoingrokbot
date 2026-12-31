@@ -2,7 +2,7 @@
 //   wide lane  every watched coin is re-read about once a second, 100 accounts per call
 //   fast lane  the hottest coins are pushed the moment a trade lands
 import { FEED, HTTP_RPC, JUP, PUMPPORTAL, WS_RPC } from './config.js';
-import { WSOL, curveAddress, poolAddress, readAmount, readCurve, readPool } from './solana.js';
+import { WSOL, curveAddress, poolAddress, readAmount, readCurve, readMint, readPool } from './solana.js';
 
 export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost }) {
   const coins = new Map(); // mint -> { mint, migrated, curve | poolId, pool, slot, readAt, misses }
@@ -20,10 +20,10 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
   }
   function drop(mint) { unstream(mint); coins.delete(mint); }
 
-  function report(c, slot, price, sol) {
+  function report(c, slot, price, sol, progress = null) {
     c.slot = slot;
     c.readAt = Date.now();
-    if (price > 0 && Number.isFinite(price)) onPrice(c.mint, c.readAt, price, sol, c.migrated);
+    if (price > 0 && Number.isFinite(price)) onPrice(c.mint, c.readAt, price, sol, c.migrated, progress);
   }
 
   // ---- wide lane
@@ -85,7 +85,7 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
     if (data.length > 48 && data[48] === 1) { if (!c.done) { c.done = true; onFinished(c.mint); } return; }
     const r = readCurve(data);
     if (!r) { drop(c.mint); onLost(c.mint, 'not paired with SOL'); return; }
-    report(c, slot, r.price, r.sol);
+    report(c, slot, r.price, r.sol, r.progress);
   }
 
   // ---- fast lane
@@ -182,10 +182,26 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
 
 /** Jupiter: names, pictures and the facts the safety checks need. */
 let jupWait = 0;
-export async function jup(path) {
+export async function jup(path, body) {
   if (Date.now() < jupWait) throw new Error('Jupiter asked us to slow down');
-  const res = await fetch(JUP + path, { signal: AbortSignal.timeout(6000) });
+  const res = await fetch(JUP + path, { signal: AbortSignal.timeout(6000), ...(body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) });
   if (res.status === 429) { jupWait = Date.now() + 1000 * (Number(res.headers.get('retry-after')) || 20); throw new Error('Jupiter asked us to slow down'); }
   if (!res.ok) throw new Error(`Jupiter answered ${res.status}`);
   return res.json();
+}
+
+export async function mintFacts(mints) {
+  const res = await fetch(HTTP_RPC, { method: 'POST', signal: AbortSignal.timeout(5000), headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getMultipleAccounts', params: [mints, { encoding: 'base64', commitment: 'confirmed' }] }) });
+  const { result } = await res.json();
+  return new Map(mints.map((m, i) => [m, result?.value?.[i] ? readMint(Buffer.from(result.value[i].data[0], 'base64')) : null]));
+}
+
+/** Asks Jupiter what selling this many coins would really pay. Null when it cannot be sold. */
+export async function sellQuote(mint, tokens) {
+  const amount = Math.floor(tokens * 1e6);
+  const res = await fetch(`https://lite-api.jup.ag/swap/v1/quote?inputMint=${mint}&outputMint=${WSOL}&amount=${amount}&slippageBps=500`, { signal: AbortSignal.timeout(2500) });
+  if (!res.ok) return null;
+  const out = Number((await res.json()).outAmount) / 1e9;
+  return out > 0 ? out : null;
 }

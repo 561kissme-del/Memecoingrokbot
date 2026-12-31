@@ -3,10 +3,12 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PORT } from './config.js';
+import { loadCrew } from './crew.js';
 import { createEngine } from './engine.js';
 import { loadIdeas } from './ideas.js';
 import { writeReport } from './report.js';
 import { openStore } from './store.js';
+import { loadStrategy } from './strategy.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -14,7 +16,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const store = openStore(process.env.GROKBOT_DB || path.join(ROOT, 'data', 'grokbot.db'));
 const KNOWLEDGE = process.env.GROKBOT_KNOWLEDGE || path.join(ROOT, 'knowledge');
 const report = () => { try { writeReport(KNOWLEDGE, engine.report()); } catch (e) { console.error('[report]', e.message); } };
-const engine = createEngine({ store, getIdeas: () => loadIdeas(path.join(ROOT, 'ideas'), store), onLesson: () => setTimeout(report, 3000) });
+const strategy = loadStrategy(path.join(ROOT, 'strategy')), crew = await loadCrew(process.env.GROKBOT_BOTS || path.join(ROOT, 'bots'));
+[...strategy.problems, ...crew.problems].forEach((p) => console.error(`[setup] ${p}`));
+const engine = createEngine({ store, strategy, crew, getIdeas: () => loadIdeas(path.join(ROOT, 'ideas'), store), onLesson: () => setTimeout(report, 3000) });
 const screens = new Set();
 
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
@@ -25,7 +29,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${host}`);
   if (req.method === 'POST') {
     if (req.headers.origin && !local.includes(req.headers.origin.replace('http://', ''))) return json(res, 403, { error: 'Local use only.' });
-    if (url.pathname === '/api/pause') { engine.pause(url.searchParams.get('on') === '1'); return json(res, 200, { ok: true }); }
+    if (url.pathname === '/api/kill') { engine.kill(url.searchParams.get('on') === '1'); return json(res, 200, { ok: true }); }
     return json(res, 404, { error: 'Not found.' });
   }
   if (url.pathname === '/api/state') return json(res, 200, engine.snapshot());
@@ -34,7 +38,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' });
     const past = engine.events(0);
     const s = { res, last: past.at(-1)?.id || 0 };
-    res.write(`data: ${JSON.stringify({ state: engine.snapshot(), past: past.slice(-60), events: [] })}\n\n`);
+    res.write(`data: ${JSON.stringify({ state: engine.snapshot(), past: past.slice(-60), events: [], board: engine.board() })}\n\n`);
     screens.add(s);
     req.on('close', () => screens.delete(s));
     return;
@@ -46,14 +50,16 @@ const server = http.createServer((req, res) => {
 });
 
 let beat = 0;
+const BOARD_EVERY = 6; // 1.2 seconds
 const push = setInterval(() => {
   if (!screens.size) return;
   const state = ++beat % 3 === 0 ? engine.snapshot() : null; // events go out 5 times a second, the full state about twice
+  const board = beat % BOARD_EVERY === 0 ? engine.board() : undefined;
   for (const s of screens) {
     const events = engine.events(s.last);
-    if (!state && !events.length) continue;
+    if (!state && !board && !events.length) continue;
     if (events.length) s.last = events.at(-1).id;
-    if (s.res.writableLength < 1e6) s.res.write(`data: ${JSON.stringify({ state, events })}\n\n`);
+    if (s.res.writableLength < 1e6) s.res.write(`data: ${JSON.stringify({ state, events, board })}\n\n`);
   }
 }, 200);
 

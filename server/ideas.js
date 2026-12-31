@@ -8,7 +8,7 @@ export function checkIdea(raw) {
   if (!raw || typeof raw.name !== 'string' || !raw.name.trim()) return 'needs a name';
   if (!PLANS[raw.plan]) return `plan must be one of ${Object.keys(PLANS).join(', ')}`;
   if (!Array.isArray(raw.when) || !raw.when.length) return 'needs at least one rule in "when"';
-  for (const r of raw.when) if (!Array.isArray(r) || !NAMES.includes(r[0]) || !['>', '<'].includes(r[1]) || typeof r[2] !== 'number') return `bad rule ${JSON.stringify(r)}`;
+  for (const r of raw.when) if (!Array.isArray(r) || !(NAMES.includes(r[0]) || /^bot:[A-Z][A-Z0-9_]+$/.test(r[0])) || !['>', '<'].includes(r[1]) || typeof r[2] !== 'number') return `bad rule ${JSON.stringify(r)}`;
   return null;
 }
 

@@ -65,7 +65,8 @@ export function readCurve(data) {
   if (data.length >= 115 && data.subarray(83, 115).some((b) => b)) return null;
   const tokens = Number(data.readBigUInt64LE(8)) / 1e6;
   const sol = Number(data.readBigUInt64LE(16)) / 1e9;
-  return tokens > 0 && sol > 0 ? { price: sol / tokens, sol: Number(data.readBigUInt64LE(32)) / 1e9 } : null;
+  return tokens > 0 && sol > 0 ? { price: sol / tokens, sol: Number(data.readBigUInt64LE(32)) / 1e9,
+    progress: Math.max(0, Math.min(100, 100 * (1 - Number(data.readBigUInt64LE(24)) / 793.1e12))) } : null;
 }
 
 export function readPool(data) {
@@ -74,6 +75,22 @@ export function readPool(data) {
   return { base: key(43), quote: key(75), baseVault: key(139), quoteVault: key(171),
     // Newer pools price as if they held this much extra SOL.
     extraSol: data.length >= 253 ? Number(data.readBigInt64LE(245)) / 1e9 : 0 };
+}
+
+// Token-2022 add-ons that cannot trap a buyer: close authority, metadata, groups.
+const HARMLESS = new Set([3, 18, 19, 20, 21, 22, 23]);
+/** Who controls a coin, read from the chain itself. */
+export function readMint(data) {
+  if (data.length < 82) return null;
+  const risky = [];
+  if (data.length > 166) for (let p = 166; p + 4 <= data.length;) {
+    const type = data.readUInt16LE(p), size = data.readUInt16LE(p + 2);
+    if (!type) break;
+    const emptyHook = type === 14 && !data.subarray(p + 4, p + 4 + size).some((b) => b);
+    if (!HARMLESS.has(type) && !emptyHook) risky.push(type);
+    p += 4 + size;
+  }
+  return { mintOff: data.readUInt32LE(0) === 0, freezeOff: data.readUInt32LE(46) === 0, risky };
 }
 
 export const readAmount = (data) => (data.length >= 72 ? data.readBigUInt64LE(64) : null);

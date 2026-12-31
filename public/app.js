@@ -1,13 +1,14 @@
-import { COLORS, createBots } from './bots.js';
+import { createBots } from './bots.js';
 
 const $ = (id) => document.getElementById(id);
 const WIN = '#f3cf5b', LOSS = '#a993ff';
-const bots = createBots($('bots'), $('stage'), Object.fromEntries([...document.querySelectorAll('.mini')].map((el) => [el.dataset.bot, el])));
+const bots = createBots($('bots'), $('stage'));
 const tone = (v) => (v > 0 ? 'win' : v < 0 ? 'loss' : '');
 const signed = (v, d = 1) => (v === null || v === undefined ? '-' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`);
 const pct = (v, d = 1) => (v === null || v === undefined ? '-' : `${signed(v, d)}%`);
 const usd = (v) => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const cap = (v) => (v === null ? '-' : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1000 ? `$${(v / 1000).toFixed(v < 1e4 ? 1 : 0)}K` : `$${v}`);
+const sols = (v, d = 2) => `${v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })} SOL`;
+const cap = (v) => (v === null || v === undefined ? '-' : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1000 ? `$${(v / 1000).toFixed(v < 1e4 ? 1 : 0)}K` : `$${Math.round(v)}`);
 const ago = (ms) => (ms < 60e3 ? `${Math.max(0, Math.round(ms / 1000))}s` : ms < 3600e3 ? `${Math.round(ms / 60e3)}m` : ms < 86400e3 ? `${Math.round(ms / 3600e3)}h` : `${Math.round(ms / 86400e3)}d`);
 const text = (el, v) => { if (el.textContent !== v) el.textContent = v; };
 const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
@@ -52,13 +53,14 @@ const button = (cls, ...kids) => { const b = el('button', cls, ...kids); b.type 
 let S = null;
 function show(s) {
   S = s;
-  text($('equity'), usd(s.equity));
+  text($('equity'), sols(s.equity));
   const diff = s.equity - s.start;
-  text($('change'), Math.abs(diff) < 0.005 ? `Started with ${usd(s.start)}` : `${diff > 0 ? '+' : '−'}${usd(Math.abs(diff))} since the start`);
-  $('change').className = `sub ${Math.abs(diff) < 0.005 ? '' : tone(diff)}`;
-  line($('curve'), [...s.curve.map((c) => c[1]), s.equity], { color: diff < -0.005 ? LOSS : WIN, h: 90, fill: true });
+  text($('change'), Math.abs(diff) < 0.0005 ? `Worth ${usd(s.equity * s.sol)}` : `${diff > 0 ? '+' : '−'}${sols(Math.abs(diff), 3)}, worth ${usd(s.equity * s.sol)}`);
+  $('change').className = `sub ${Math.abs(diff) < 0.0005 ? '' : tone(diff)}`;
+  line($('curve'), [...s.curve.map((c) => c[1]), s.equity], { color: diff < -0.0005 ? LOSS : WIN, h: 90, fill: true });
   const b = s.brain;
-  text($('standing'), s.paused ? 'Buying is paused. Grokbot keeps watching and learning.'
+  text($('standing'), s.killed ? `Buying is stopped: ${s.killed.why}. Grokbot keeps selling, watching and learning.`
+    : s.problems.length ? `Needs fixing: ${s.problems[0]}`
     : !b.champion ? 'The balance waits until a strategy proves itself on coins it has never seen. Practice trades run meanwhile.'
       : `${b.champion.name} is trading. Live: ${b.live.coins ? `${pct(b.live.avg)} a coin over ${b.live.coins} of ${b.live.need} coins, ${b.live.proven ? 'proven' : 'not proven yet'}` : 'no finished trades yet'}.`);
   fact('f-practice', s.practice); fact('f-flip', s.flip); fact('f-refused', s.refused);
@@ -66,7 +68,8 @@ function show(s) {
   const f = s.feed;
   $('feed').classList.toggle('on', f.live);
   text($('feed').lastElementChild, f.live ? `${f.watching} coins, each read every ${((f.cycleMs || 1000) / 1000).toFixed(1)} s, ${f.streaming} streamed live` : `No live prices${f.error ? `: ${f.error}` : ''}`);
-  $('pause').setAttribute('aria-pressed', s.paused); text($('pause'), s.paused ? 'Resume buying' : 'Pause buying');
+  $('kill').setAttribute('aria-pressed', Boolean(s.killed)); text($('kill'), s.killed ? 'Allow buying' : 'Stop buying');
+  seats(s.crew);
 
   text($('n-scout'), `${s.count.seen.toLocaleString()} found`);
   list($('tiles'), s.fresh.slice(0, 9), (c) => c.mint, () => button('tile', el('span', 'coin'), el('strong'), el('span')), (n, c) => {
@@ -92,7 +95,7 @@ function show(s) {
     const h = Math.max(2, (Math.abs(l.avg) / big) * 21); n.title = `${new Date(l.at).toLocaleString()}: ${pct(l.avg)} on ${l.coins} unseen coins`;
     n.style.setProperty('--c', l.avg > 0 ? WIN : LOSS); n.style.setProperty('--h', `${h}px`); n.style.setProperty('--t', `${l.avg > 0 ? 22 - h : 23}px`); n.style.opacity = l.passed ? 1 : 0.55;
   });
-  list($('matters'), b.matters.slice(0, 3), (m) => m.f, () => el('li', '', el('span'), el('i')), (n, m) => { text(n.children[0], NAMES[m.f] || m.f); n.children[1].style.transform = `scaleX(${m.share / b.matters[0].share})`; });
+  list($('matters'), b.matters.slice(0, 3), (m) => m.f, () => el('li', '', el('span'), el('i')), (n, m) => { text(n.children[0], NAMES[m.f] || (m.f.startsWith('bot:') ? `${S.crew.find((c) => c.id === m.f.slice(4))?.name || m.f.slice(4)}'s score` : m.f)); n.children[1].style.transform = `scaleX(${m.share / b.matters[0].share})`; });
 
   list($('trials'), s.trials.slice(0, 3), (i) => i.id, () => el('li', '', el('span'), el('small')), (n, i) => { text(n.children[0], i.name); text(n.children[1], i.coins ? `${pct(i.avg)}, ${i.coins} coins` : `Idea by ${i.author}`); });
 
@@ -101,7 +104,7 @@ function show(s) {
   if (!s.open.length) { if (!$('holding').querySelector('.empty')) $('holding').replaceChildren(el('p', 'empty', 'Holding nothing. Waiting for a coin worth buying.')); }
   else list($('holding'), s.open, (o) => o.mint, () => button('held', el('span', 'coin'), el('div', '', el('strong'), el('small')), svgEl(), el('em')), (n, o) => {
     n.dataset.mint = o.mint; icon(n.children[0], o); text(n.children[1].children[0], o.sym);
-    text(n.children[1].children[1], `${o.book === 'practice' ? 'Practice' : usd(o.usd)}, ${o.plan}`);
+    text(n.children[1].children[1], `${o.book === 'practice' ? 'Practice' : sols(o.sol)}, ${o.plan}`);
     line(n.children[2], o.line, { color: o.pct < 0 ? LOSS : WIN, w: 76, h: 28, extra: o.stop }); text(n.children[3], o.entry ? pct(o.pct) : 'Buying'); n.children[3].className = o.entry ? tone(o.pct) : '';
   });
 
@@ -110,6 +113,17 @@ function show(s) {
   if (s.recent[0]) lastSale(s.recent[0]);
   list($('squares'), [...s.recent].reverse(), (t) => t.id, () => el('i'), (n, t) => { n.className = t.book; n.title = `${t.sym} ${pct(t.pct)}${t.book === 'practice' ? ', practice' : ''}`; n.style.setProperty('--c', t.pct > 0 ? WIN : LOSS); n.style.setProperty('--o', Math.min(1, 0.45 + Math.abs(t.pct) / 50)); });
 }
+let seated = null;
+function seats(crew) {
+  const key = JSON.stringify(crew.map((c) => [c.id, c.job, c.color]));
+  crew.forEach((c) => { const n = document.querySelector(`[data-mini="${c.id}"]`); if (n) n.title = `${c.name}: ${c.does}${c.last ? ` Last: ${c.last.sym} ${c.last.score}/10, ${c.last.verdict}.` : ''}${c.lastError ? ` Error: ${c.lastError}` : ''}`; });
+  if (key === seated) return;
+  seated = key;
+  $('crewnote').hidden = crew.length > 0;
+  const list = [];
+  document.querySelectorAll('.seat').forEach((seat) => seat.replaceChildren(...crew.filter((c) => c.job === seat.dataset.job).map((c) => { const el2 = el('span', 'mini'); el2.dataset.mini = c.id; el2.setAttribute('role', 'img'); el2.setAttribute('aria-label', c.name); list.push({ id: c.id, job: c.job, color: c.color, el: el2 }); return el2; })));
+  bots.seat(list);
+}
 const NAMES = { age: 'Coin age', mcap: 'Market cap', ret10: 'Move in 10 s', ret30: 'Move in 30 s', ret60: 'Move in 1 min', ret180: 'Move in 3 min', fromHigh: 'Drop from its high', fromLow: 'Rise from its low', buy30: 'SOL bought, 30 s', sell30: 'SOL sold, 30 s', buyShare30: 'Share of buying, 30 s', buyShare120: 'Share of buying, 2 min', active30: 'Busy seconds', speedUp: 'Volume speeding up', bigTrade: 'Biggest trade', wobble: 'Price wobble', liquidity: 'SOL in the pool', migrated: 'Has migrated', topPct: 'Top holders', devPct: 'Creator holds', holders: 'Number of holders', botPct: 'Bots hold', devMints: 'Coins by this creator', devRate: 'Creator success rate' };
 function fact(id, v) {
   const n = v.coins, box = $(id);
@@ -117,27 +131,27 @@ function fact(id, v) {
   box.dataset.k = `${n}:${v.avg}`; box.className = n ? tone(v.avg) : '';
   box.replaceChildren(n ? pct(v.avg) : '-', el('small', '', `a coin, ${n} coins`));
 }
-function lastSale(t) { icon($('c-icon'), t); text($('c-sym'), t.sym); text($('c-why'), `${t.book === 'practice' ? 'Practice, ' : ''}${{ stop: 'hit the stop', target: 'reached the target', trail: 'fell from its high', time: 'time was up' }[t.why]} after ${ago(t.held)}`); text($('c-pct'), pct(t.pct)); $('c-pct').className = tone(t.pct); }
+function lastSale(t) { icon($('c-icon'), t); text($('c-sym'), t.sym); text($('c-why'), `${t.book === 'practice' ? 'Practice, ' : ''}${{ stop: 'hit the stop', target: 'reached the target', trail: 'fell from its high', time: 'time was up', bot: 'a mini bot said sell' }[t.why]} after ${ago(t.held)}`); text($('c-pct'), pct(t.pct)); $('c-pct').className = tone(t.pct); }
 
 // ---- things that just happened
 const byMint = (box, mint) => [...$(box).children].find((n) => n.dataset.mint === mint) || $(box).firstElementChild || $(box);
 let talkUntil = 0, guardAt = 0, tapeAt = 0;
 function happened(e, live = true) {
   if (e.kind !== 'filled') { const row = el('li', '', el('time', '', new Date(e.t).toLocaleTimeString('en-GB')), el('span', '', e.text)); row.title = e.text; $('log').prepend(row); while ($('log').children.length > 40) $('log').lastChild.remove(); }
-  if (e.bot === 'guard' && (!live || Date.now() - guardAt > 900)) {
+  if (e.job === 'safety' && (!live || Date.now() - guardAt > 900)) {
     guardAt = Date.now(); icon($('g-icon'), e); text($('g-sym'), e.sym); text($('g-why'), e.text.replace(/^.*? (passes|refused: )/, (m, w) => (w === 'passes' ? 'passes' : ''))); text($('g-state'), e.kind === 'safe' ? 'Safe' : 'Refused'); $('g-state').className = e.kind === 'safe' ? 'win' : 'loss';
     list($('switches'), e.checks, (c) => c[0], () => el('li', '', el('i'), el('span')), (n, c) => { n.className = c[1] ? 'on' : 'off'; text(n.children[1], c[0]); });
-  } else if (e.bot === 'guard') return;
+  } else if (e.job === 'safety') return;
   if (!live) return;
-  const big = ['buy', 'sell', 'lesson', 'demote', 'migrate'].includes(e.kind);
+  const big = ['buy', 'sell', 'lesson', 'demote', 'migrate', 'kill'].includes(e.kind);
   if (big || Date.now() > talkUntil) { text($('speech'), e.text); talkUntil = Date.now() + (big ? 3200 : 1500); }
-  const base = { bot: e.bot, icon: e.icon, sym: e.sym, urgent: big };
+  const base = { job: e.job, icon: e.icon, sym: e.sym, urgent: big };
   if (e.kind === 'new' || e.kind === 'migrate') bots.act({ ...base, target: () => byMint('tiles', e.mint), carry: 'in', label: e.kind === 'migrate' ? 'Migrated' : e.sym });
-  else if (e.bot === 'guard') bots.act({ ...base, target: () => $('g-icon'), carry: 'out', label: e.kind === 'safe' ? 'Safe' : 'Refused', tone: e.kind === 'safe' ? undefined : LOSS });
+  else if (e.job === 'safety') bots.act({ ...base, target: () => $('g-icon'), carry: 'out', label: e.kind === 'safe' ? 'Safe' : 'Refused', tone: e.kind === 'safe' ? undefined : LOSS });
   else if (e.kind === 'read') { if (Date.now() - tapeAt < 700) return; tapeAt = Date.now(); bots.act({ ...base, target: () => byMint('charts', e.mint), carry: 'in', label: `${Math.round(e.v * 100)}% buying` }); }
-  else if (e.kind === 'buy') bots.act({ ...base, target: () => byMint('holding', e.mint), carry: 'out', label: e.book === 'practice' ? 'Practice' : usd(e.usd) });
+  else if (e.kind === 'buy') bots.act({ ...base, target: () => byMint('holding', e.mint), carry: 'out', label: e.book === 'practice' ? 'Practice' : sols(e.sol) });
   else if (e.kind === 'sell') { bots.act({ ...base, target: () => $('c-icon'), carry: 'out', label: pct(e.pct), tone: e.pct > 0 ? WIN : LOSS }); bots.feel(e.pct); }
-  else if (e.bot === 'brain') bots.act({ ...base, target: () => $('b-note') });
+  else if (e.job === 'learn') bots.act({ ...base, target: () => $('b-note') });
 }
 
 // ---- one coin up close
@@ -151,6 +165,7 @@ async function openCoin(mint) {
   line($('d-line'), c.line, { color: c.line.at(-1) < c.line[0] ? LOSS : WIN, h: 180, fill: true });
   text($('d-span'), 'Price over the last 10 minutes, or since Grokbot found it');
   $('d-checks').replaceChildren(...(c.checks.length ? c.checks.map((k) => el('li', '', el('b', k.ok ? '' : 'loss', k.id), el('span', k.ok ? 'note' : '', k.detail))) : [el('li', 'note', c.why)]));
+  $('d-reports').replaceChildren(...Object.entries(c.reports).map(([id, k]) => el('li', '', el('b', '', S.crew.find((b) => b.id === id)?.name || id), el('span', 'note', `${k.score}/10 ${k.verdict}. ${k.evidence.join('. ')}`))));
   $('d-link').href = `https://pump.fun/coin/${encodeURIComponent(mint)}`;
   if (!$('coin').open) $('coin').showModal();
 }
@@ -158,13 +173,64 @@ $('coin').addEventListener('click', (e) => { if (e.target === $('coin')) $('coin
 $('coin').addEventListener('close', () => { detail = null; });
 setInterval(() => { if (detail) openCoin(detail); }, 2000);
 
-$('pause').addEventListener('click', async () => { await fetch(`/api/pause?on=${S?.paused ? 0 : 1}`, { method: 'POST' }); });
+$('kill').addEventListener('click', async () => { await fetch(`/api/kill?on=${S?.killed ? 0 : 1}`, { method: 'POST' }); });
+
+// ---- the board: New Pairs, Final Stretch, Migrated
+let coins = [], view = 'desk';
+const cols = [...document.querySelectorAll('.col')].map((box) => {
+  const [search, safe] = [box.querySelector('[type=search]'), box.querySelector('[type=checkbox]')], [sort, size] = box.querySelectorAll('select'), key = `board-${box.dataset.stage}`;
+  try { const v = JSON.parse(localStorage.getItem(key)); if (v) { search.value = v.search; sort.value = v.sort; size.value = v.size; safe.checked = v.safe; if (!sort.value) sort.selectedIndex = 0; } } catch { /* first visit */ }
+  const c = { box, stage: box.dataset.stage, search, sort, size, safe, rows: box.querySelector('.rows'), order: [] };
+  box.querySelector('.chead').addEventListener('input', () => { localStorage.setItem(key, JSON.stringify({ search: search.value, sort: sort.value, size: size.value, safe: safe.checked })); c.order = []; drawBoard(); });
+  return c;
+});
+const SORT = { newest: (a, b) => b.bornAt - a.bornAt, progress: (a, b) => b.progress - a.progress, volume: (a, b) => (b.volume ?? -1) - (a.volume ?? -1), mcap: (a, b) => (b.mcap ?? -1) - (a.mcap ?? -1), holders: (a, b) => (b.holders ?? -1) - (a.holders ?? -1) };
+const known = (v, f = String) => (v === null || v === undefined ? '?' : f(v));
+function makeRow() {
+  const open = el('button', 'open', el('span', 'coin'), el('span', 'who', el('strong'), el('span')), el('span', 'worth', el('strong'), el('span'))); open.type = 'button';
+  const copy = el('button', 'copy'); copy.type = 'button';
+  const n = el('article', 'row', open, el('i', 'bond', el('i')), el('p', 'facts'), el('p', 'more', copy, el('span', 'links')));
+  open.addEventListener('click', () => openCoin(n.dataset.key));
+  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(n.dataset.key); text(copy, 'Copied'); } catch { text(copy, 'Could not copy'); } setTimeout(() => text(copy, copy.dataset.short), 1200); });
+  return n;
+}
+function fillRow(n, c) {
+  const [open, bond, facts, more] = n.children, [pic, who, worth] = open.children, copy = more.firstChild, stale = Date.now() - c.seenAt > 15_000;
+  n.classList.toggle('unsafe', c.guard === 'unsafe'); n.classList.toggle('stale', stale);
+  icon(pic, c); text(who.children[0], c.sym); text(who.children[1], stale ? 'Price is old' : c.name); text(worth.children[0], cap(c.mcap)); text(worth.children[1], `${ago(Date.now() - c.bornAt)} old`);
+  bond.hidden = c.stage === 'migrated'; bond.title = `${c.progress ?? 0}% of the way to migrating`; bond.firstChild.style.transform = `scaleX(${(c.progress ?? 0) / 100})`;
+  const parts = [['Vol 5m', known(c.volume, cap)], ['Pool', known(c.liquidity, cap)], ['Holders', known(c.holders)], ['Buys', known(c.buys)], ['Sells', known(c.sells)], ['Top 10', known(c.top, (v) => `${v.toFixed(0)}%`)], ['Creator', known(c.dev, (v) => `${v.toFixed(0)}%`)]];
+  if (c.stage === 'stretch') parts.unshift(['Bonding', `${c.progress.toFixed(0)}%`]);
+  if (facts.children.length !== parts.length) facts.replaceChildren(...parts.map(() => el('span', '', el('b'), '')));
+  parts.forEach(([k, v], i) => { const f = facts.children[i]; text(f.firstChild, v); if (f.lastChild.data !== ` ${k}`) f.lastChild.data = ` ${k}`; });
+  if (!copy.dataset.short) { copy.dataset.short = `${c.mint.slice(0, 4)}…${c.mint.slice(-4)}`; copy.title = 'Copy the contract address'; text(copy, copy.dataset.short); }
+  const links = Object.entries({ X: c.links.x, Website: c.links.web, Telegram: c.links.telegram, DexScreener: `https://dexscreener.com/solana/${c.mint}`, Solscan: `https://solscan.io/token/${c.mint}` }).filter(([, v]) => v), key = links.join();
+  if (more.lastChild.dataset.k !== key) { more.lastChild.dataset.k = key; more.lastChild.replaceChildren(...links.map(([k, v]) => { const a = el('a', '', k); a.href = v; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; return a; })); }
+  let badge = n.querySelector('.badge'); if (!badge) { badge = el('span', 'badge'); more.append(badge); }
+  text(badge, { safe: 'Safe', unsafe: 'Unsafe', waiting: 'Checking' }[c.guard]); badge.title = c.why; badge.dataset.s = c.guard;
+}
+function drawBoard() {
+  if (view !== 'board') return;
+  for (const c of cols) {
+    const all = coins.filter((k) => k.stage === c.stage), q = c.search.value.trim().toLowerCase();
+    let list2 = all.filter((k) => (!q || k.sym.toLowerCase().includes(q) || k.name.toLowerCase().includes(q) || k.mint.toLowerCase().includes(q)) && (k.mcap ?? 0) >= Number(c.size.value) && (!c.safe.checked || k.guard === 'safe')).sort(SORT[c.sort.value]);
+    if (c.rows.matches(':hover') || c.rows.contains(document.activeElement)) { const at = new Map(c.order.map((m, i) => [m, i])); list2 = list2.filter((k) => at.has(k.mint)).sort((a, b) => at.get(a.mint) - at.get(b.mint)); } // nothing jumps while you are aiming at it
+    else c.order = list2.map((k) => k.mint);
+    text(c.box.querySelector('.chead b'), String(all.length));
+    if (!list2.length) { if (!c.rows.querySelector('.empty')) c.rows.replaceChildren(el('p', 'empty', '')); text(c.rows.firstChild, all.length ? 'No coin matches your filters.' : 'No coins here right now.'); } else { c.rows.querySelector('.empty')?.remove(); list(c.rows, list2, (k) => k.mint, makeRow, fillRow); }
+  }
+}
+function setView(v) { view = v; for (const k of ['desk', 'board']) { $(k).hidden = k !== v; $(`t-${k}`).setAttribute('aria-selected', k === v); $(`t-${k}`).tabIndex = k === v ? 0 : -1; } document.body.dataset.view = v; localStorage.setItem('view', v); drawBoard(); }
+for (const k of ['desk', 'board']) $(`t-${k}`).addEventListener('click', () => setView(k));
+document.querySelector('.tabs').addEventListener('keydown', (e) => { if (!e.key.startsWith('Arrow')) return; const v = view === 'desk' ? 'board' : 'desk'; setView(v); $(`t-${v}`).focus(); });
+setView(localStorage.getItem('view') === 'board' ? 'board' : 'desk');
 
 const source = new EventSource('/api/live');
 source.onmessage = (m) => {
   const d = JSON.parse(m.data);
   if (d.past) { $('log').replaceChildren(); d.past.forEach((e) => happened(e, false)); }
   if (d.state) show(d.state);
+  if (d.board) { coins = d.board; drawBoard(); }
   d.events.forEach((e) => happened(e));
 };
 source.onerror = () => { $('feed').classList.remove('on'); text($('feed').lastElementChild, 'Grokbot is not running. Start it with npm start.'); };

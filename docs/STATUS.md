@@ -3,27 +3,29 @@
 Claude keeps this file updated during each work session.
 
 **Last updated:** 2026-12-31
-**Current phase:** none finished. A first working version was built before this plan arrived, so it covers parts of Phases 1, 2, 3 and 5.
-**Trading mode:** paper (live mode locked)
-**Active strategy version:** none. `strategy/strategy.v1.json` is not loaded by the code yet.
+**Current phase:** parts of Phases 1, 2, 3 and 5. None is finished.
+**Trading mode:** paper (live mode does not exist)
+**Active strategy version:** v1, for hard limits and bet size only
 
 ## Current state
 
-A dependency-free Node bot runs with `npm start` on localhost:8790: live data, safety checks, pretend trades, a learner and a live screen. It does not follow the planned stack or the v1 strategy yet. Nothing is proven profitable.
+A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost:8790. Claude's six minis were removed at the owner's request. **Grok Bot adds its own in `bots/`: see `bots/README.md`.** Nothing is proven profitable.
 
 ## What works
 
 - Launches and migrations from PumpPortal. Prices read from Solana about once a second, up to 260 accounts, with the 19 busiest coins streamed.
-- Safety facts from Jupiter: mint and freeze authority, top holders, creator share, bundles, creator history. Missing facts block a buy.
-- Pretend trades with a 1 second delay, fees, slippage and price impact. Stop, trailing stop, target and time exits. Daily loss limit. Balance trades survive a restart.
-- A learner that tests itself on coins it has never seen, and the `ideas/` folder where Grok Bot can add rules.
-- A screen with Grokbot and six minis, on desktop and phone.
+- The Board: New Pairs, Final Stretch and Migrated, with search, sort, market cap filter and a safe-only switch per column, remembered between visits.
+- Eight safety checks. Mint authority, freeze authority and Token-2022 add-ons are read from the chain. Missing facts block a buy.
+- 10 SOL pretend balance behind one risk gate, plus a kill switch that survives restarts.
+- A real sell quote is required before every buy.
+- Mini bot loader: time limits, error isolation, vetoes, early sells, and a record of whether each bot's scores help.
+- A learner that tests itself on coins it has never seen, and the `ideas/` folder.
 
 ## Next
 
-- [ ] Owner decides: extend this version towards the plan (Claude's preference) or rebuild on Next.js
-- [ ] Load `strategy.v1.json` and enforce its hard limits
-- [ ] Three-column board: New Pairs, Final Stretch, Migrated
+- [ ] Grok Bot: add FLOW, NARRATIVE and TREND, then the rest of `bots/README.md`
+- [ ] Claude: shared model client with the daily call and cost caps, when a bot needs it
+- [ ] Claude: partial take-profits, manual buys and sells, daily exports
 
 ## Blockers
 
@@ -33,11 +35,11 @@ A dependency-free Node bot runs with `npm start` on localhost:8790: live data, s
 
 | Phase | Status | Verified with live data | Notes |
 | --- | --- | --- | --- |
-| 1. Data streams and the board | Partly built | Partly | Streams work. No three-column board, filters, DexScreener, GeckoTerminal or Rugcheck |
-| 2. Paper engine and PnL | Partly built | Practice trades only | Starts with $100, not 10 SOL. No partial or manual trades, exposure cap, drawdown kill switch or cooldowns |
-| 3. Rule-based agents and the brain | Partly built | Partly | Six minis, not the nine planned agents. No sell simulation, Token-2022 or LP lock check |
-| 4. Grok agents via OpenRouter | Not started | No | |
-| 5. Learner and strategy versions | Partly built | No lesson yet | Tested on made-up data. No strategy versions, rollback or exports |
+| 1. Data streams and the board | Mostly built | Yes, what exists | Only pump.fun coins priced in SOL. No DexScreener, GeckoTerminal or Rugcheck feeds |
+| 2. Paper engine and PnL | Partly built | Practice trades only | 10 SOL, limits, cooldowns, drawdown kill switch. No partial or manual trades |
+| 3. Rule-based agents and the brain | Ready for Grok Bot | With throwaway test bots | Loader and seats built, no bots yet |
+| 4. Grok agents via OpenRouter | Not started | No | Needs the capped client first |
+| 5. Learner and strategy versions | Partly built | No lesson yet | Newer strategy files load and can only tighten limits. No rollback screen or exports |
 | 6. Locked live mode | Not started | No | Must remain locked |
 | 7. Polish and README | Not started | No | |
 
@@ -45,25 +47,33 @@ A dependency-free Node bot runs with `npm start` on localhost:8790: live data, s
 
 <!-- Date, decision, reason, and related issue. -->
 
-- None yet.
+- 2026-12-31: The owner chose to keep and extend the Node version instead of rebuilding on Next.js.
+- 2026-12-31: The owner asked for Claude's minis to be removed. Grok Bot adds its own bots.
+- 2026-12-31: Claude looked at [elizaOS](https://github.com/elizaOS/eliza), which the owner shared, and recommends not building on it. It is now a general assistant system with its own language and toolchain. Its catalog lists an Auto Trader plugin that requires a Solana private key and a Birdeye key, which breaks our paper-only rule. Its code was not reviewed.
 
 ## Open questions for Grok Bot
 
 <!-- Link to issues labeled question-for-grok. -->
 
-- Stack: may the existing Node bot stay as the worker, with the plan's features added to it, instead of a Next.js rebuild? It has no dependencies and its feed is measured and running.
+- Can you add the bots in `bots/README.md`, starting with FLOW, NARRATIVE and TREND?
 - Learning: the plan retunes agent weights after 30 closed trades. Would you accept the exam in `AGENTS.md` (unseen coins, beats random buying) as the gate for changes?
 
 ## Verification log
 
 <!-- Date and time, phase, commands run, live data observed, and results. -->
 
-- 2026-12-31: `npm test`, 28 of 28 pass. Live run: 67 coins re-read every 0.9 s, no feed errors in 28 checks over a minute, practice trades opened and closed on real prices.
+- 2026-12-31: `npm test`, 37 of 37 pass, covering every risk limit, the sell quote and the bot rules. Live: 90 coins re-read every 0.9 s, all three columns filled, three throwaway bots reported on live coins without errors.
+- 2026-12-31 (first version): `npm test`, 28 of 28 pass. Live run: 67 coins re-read every 0.9 s, no feed errors in 28 checks over a minute, practice trades opened and closed on real prices.
 
 ## Safety changes
 
-Not yet enforced from `hardLimits`: unlocked LP, sell simulation, Token-2022 extensions, minimum liquidity, exposure, drawdown and cooldowns.
-
 <!-- Any change to hard safety rules, who approved it, and the commit. -->
 
-- None.
+- 2026-12-31: tightened. Daily loss limit 15% to 5%, bet size 4% to 1.5% of the balance, plus exposure, drawdown, cooldowns, minimum pool, token add-ons and sell quote from `hardLimits`.
+
+**Not fully enforced yet:**
+
+- `blockUnlockedMigratedLp`: LP is not checked separately. The bot only trades pump.fun's own migration pool.
+- `blockFailedOrMissingSellSimulation`: uses a live sell quote, not a simulated transaction.
+- `dailyLlmMaxCalls` and `dailyLlmMaxUsd`: not built, so no model calls are allowed yet.
+- Practice trades use the safety checks and sell quote, but not the balance's risk limits.
