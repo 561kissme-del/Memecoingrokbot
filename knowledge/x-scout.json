@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:37:13Z",
+  "at": "2026-12-31T23:59:45Z",
   "topics": [
     {
       "name": "SHARKI shark meme",
@@ -30,8 +30,8 @@
         "awaitproof"
       ],
       "stage": "peaking",
-      "why": "Coins promoted through pump.fun livestreams (Swiss Inu, awaitproof, Trenchies) drew bursts of posts this evening, but post counts on most have slowed in the last hour.",
-      "url": "https://x.com/PennWritesX/status/2138766022521823398"
+      "why": "Coins promoted through pump.fun livestreams (Swiss Inu, awaitproof, Trenchies) drew bursts of posts this evening; Swiss Inu picked up again in the last hour while the others slowed.",
+      "url": "https://x.com/Lautarozzz1/status/2138785665173405750"
     },
     {
       "name": "New Year 2027 countdown coins",
@@ -59,6 +59,33 @@
   ],
   "coins": [
     {
+      "address": "HtQPuYyfLv97vAVbHA6svukBgMQJtSSQbuPB3wZTpump",
+      "people": "few",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "INUVATION migrated around 23:39 UTC; 9 posts from 7 accounts, all in the last hour, mostly caller '2x' posts and signal bots; down about 95% from launch on DexScreener.",
+      "sure": 0.5
+    },
+    {
       "address": "HW7E2SFJp3FPRQyhHBztUxKV1Np3TJeWC8FeFtXJJhzX",
       "people": "few",
       "direction": "unknown",
@@ -82,13 +109,13 @@
         "what": "Coins with this exact name and ticker have been launched and migrated under at least three different mints in about 30 hours (this one, 5EuWnu... and DNL51f...), borrowing the 'fomo family' phrase used by the FOMO app's community; no link to the FOMO app's own @fomo account was found.",
         "url": "https://x.com/SolanaMemesScan/status/2138344538766733374"
       },
-      "summary": "'Fomofamily | Official Team' ($FOMO) migrated around 23:06 UTC at about $40K market cap; only one scanner post found by address.",
+      "summary": "'Fomofamily | Official Team' ($FOMO) migrated around 23:06 UTC, now about $45K market cap; only one scanner post found by address.",
       "sure": 0.55
     },
     {
       "address": "HVoyewqzyWadb4zar1XXu4JMiBhBrBJXWXwN54m1pump",
       "people": "few",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "mixed",
       "meme": "unknown",
       "catalyst": {
@@ -109,14 +136,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "Resolution ($RESOLUTION), a New Year's themed pump.fun coin about 1 hour old, newly boosted on DexScreener; 8 posts from 6 accounts, all in the last hour, mostly bots and bare CA posts; down about 94% from launch.",
+      "summary": "Resolution ($RESOLUTION), New Year's themed and boosted on DexScreener; 8 posts from 6 accounts, none since 23:34 UTC, mostly bots and bare CA posts; down about 94% from launch.",
       "sure": 0.5
     },
     {
-      "address": "7hSfTPAgbwmtdL34xbjb479b7n3GpSUSsuQ8f87aoeew",
-      "people": "few",
-      "direction": "unknown",
-      "crowd": "unknown",
+      "address": "DfxxoThSv6CnoXwetWBp39s6XgcgcAusr2wdJaqvRWsS",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
       "meme": "unknown",
       "catalyst": {
         "kind": "none",
@@ -136,11 +163,11 @@
         "what": "",
         "url": ""
       },
-      "summary": "'100M Before 2027' migrated around 23:09 UTC but shows about $3 market cap and 3 holders; one scanner post only.",
-      "sure": 0.6
+      "summary": "Swiss Inu ($SI) on Raydium, boosted on DexScreener; 13 of 25 recent posts in the last hour, many from one account replying to others plus livestream promotion; up about 55% in the last hour after a drop.",
+      "sure": 0.55
     },
     {
-      "address": "DfxxoThSv6CnoXwetWBp39s6XgcgcAusr2wdJaqvRWsS",
+      "address": "3b8FifXNPsZWU6prjg8akA1q9dEo9wbuanaCX8rkX9e6",
       "people": "some",
       "direction": "fading",
       "crowd": "mixed",
@@ -163,34 +190,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "Swiss Inu ($SI) on Raydium, boosted on DexScreener; 16 accounts in 24 posts but only 2 in the last hour; down about 66% in the last hour.",
-      "sure": 0.55
-    },
-    {
-      "address": "3b8FifXNPsZWU6prjg8akA1q9dEo9wbuanaCX8rkX9e6",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "awaitproof ($AWAITPROOF) migrated around 21:51 UTC; 16 accounts in 19 posts, mostly paid-call style posts and livestream promotion; down about 55% in the last hour.",
+      "summary": "awaitproof ($AWAITPROOF) migrated around 21:51 UTC; 16 accounts in 19 posts, none since 23:00 UTC, mostly paid-call style posts.",
       "sure": 0.5
     },
     {
@@ -217,7 +217,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "On Air ($ONAIR) migrated around 22:17 UTC; only 4 posts and none since 22:17; down about 93% since launch.",
+      "summary": "On Air ($ONAIR) migrated around 22:17 UTC; only 4 posts and none since; down about 94% since launch.",
       "sure": 0.5
     },
     {
@@ -246,33 +246,6 @@
       },
       "summary": "Trenchies ($TRENCHIES), top-boosted Solana token on DexScreener; 18 accounts in 25 posts in 24h but none since 17:33 UTC; a post citing RugCheck reports one wallet holding about 32% of supply; down about 67% over 24h.",
       "sure": 0.55
-    },
-    {
-      "address": "8buNVNHMNc9LtrYWVbPqa3k53WZJgD2qcU62aKH9pump",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "scheduled_event",
-        "stage": "ahead",
-        "what": "New Year's Eve themed coin; midnight in New York is 05:00 UTC.",
-        "url": "https://www.fireworkstek.fun/"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site shows a live trade feed and claims agents that burn supply on trades; burns not verified on-chain.",
-        "url": "https://www.fireworkstek.fun/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Fireworks ($FIREWORK), New Year's themed; 16 accounts in 25 posts, mostly caller posts, none in the last hour; down about 91% over 24h.",
-      "sure": 0.5
     }
   ]
 }
