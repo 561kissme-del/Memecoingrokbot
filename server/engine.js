@@ -12,7 +12,7 @@ import { WSOL } from './solana.js';
 const round = (v, d = 2) => (v === null || v === undefined ? null : Math.round(v * 10 ** d) / 10 ** d);
 const day = (t) => new Date(t).toISOString().slice(0, 10);
 
-export function createEngine({ store, getIdeas, onLesson = () => {}, now = () => Date.now(), makeFeed = createFeed }) {
+export function createEngine({ store, getIdeas, onLesson = () => {}, now = () => Date.now(), makeFeed = createFeed, ask = jup }) {
   const coins = new Map();
   const events = [];
   let seq = store.get('seq', 0), sol = { usd: 0, at: 0 }, paused = store.get('paused', false), studying = false, lastPractice = 0, worker = null;
@@ -151,7 +151,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   function buy(c, plan, which, usd, brain, t) {
     if (usd < 1) return;
     if (which === 'balance') book.cash -= usd;
-    open.push({ mint: c.mint, sym: c.sym, icon: c.icon, book: which, usd, brain, planId: plan, sim: openSim(PLANS[plan], t, usd) });
+    open.push({ mint: c.mint, migrated: c.migrated, sym: c.sym, icon: c.icon, book: which, usd, brain, planId: plan, sim: openSim(PLANS[plan], t, usd) });
     say('trader', 'buy', c, `${which === 'balance' ? 'Buying' : 'Practice buy:'} ${c.sym} with $${usd.toFixed(2)}, plan ${PLANS[plan].name}`, { book: which, usd: round(usd), plan });
     save();
   }
@@ -211,7 +211,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const ids = [...(t - sol.at > 60_000 ? [WSOL] : []), ...want.map((c) => c.mint)];
     if (!ids.length) return;
     want.forEach((c) => { c.askedAt = t; });
-    for (const a of await jup(`/v1/assets/search?query=${ids.join(',')}`)) {
+    for (const a of await ask(`/v1/assets/search?query=${ids.join(',')}`)) {
       if (a.id === WSOL) { if (a.usdPrice > 0) sol = { usd: a.usdPrice, at: t }; continue; }
       const c = coins.get(a.id);
       if (!c) continue;
@@ -229,7 +229,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   }
   /** Busy coins that were launched before Grokbot was switched on. */
   async function busyCoins() {
-    const { pools = [] } = await jup('/v1/pools/toptraded/5m?launchpads=pump.fun&limit=50');
+    const { pools = [] } = await ask('/v1/pools/toptraded/5m?launchpads=pump.fun&limit=50');
     for (const p of pools) {
       const a = p.baseAsset;
       if (!a?.id || coins.has(a.id) || p.quoteAsset !== WSOL || a.launchpad !== 'pump.fun' || feed.accounts() > FEED.maxAccounts - 40) continue;
@@ -241,7 +241,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
 
   function save() {
     store.set('seq', seq); store.set('book', book); store.set('count', count);
-    store.set('open', open.filter((o) => o.book === 'balance'));
+    store.set('open', open.filter((o) => o.book === 'balance').map((o) => ({ ...o, migrated: coins.get(o.mint)?.migrated ?? o.migrated })));
   }
   const quiet = (name, fn) => { let running = false; return async () => { if (running) return; running = true; try { await fn(); } catch (e) { status[name] = e.message; } finally { running = false; } }; };
   const status = {};
@@ -282,7 +282,8 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       t, paused, sol: round(sol.usd), start: BOOK.startUsd, equity: round(equity()), cash: round(book.cash), curve: book.curve.slice(-240),
       feed: { live: f.live, launches: f.launches, watching: f.watching, streaming: f.streaming, cycleMs: f.cycleMs, pollMs: f.pollMs, error: f.error || status.audits || null },
       count: { ...count }, studying, ideaProblems,
-      fresh: list.sort((a, b) => b.firstAt - a.firstAt).slice(0, 12).map(card),
+      trials: ideas.map((i) => ({ id: i.id, name: i.name, author: i.author, ...(slowParts().brain.ideas.find((e) => e.name === i.name) || {}) })),
+      fresh: list.sort((a, b) => b.bornAt - a.bornAt).slice(0, 12).map(card),
       tape: active.slice(0, 6).map(({ c, v }) => ({ ...card(c), buy: round(v.buy, 1), sell: round(v.sell, 1), move: round((c.s.at(-1).p / (priceAt(c.s, t - 180_000) ?? c.s[0].p) - 1) * 100, 1), line: spark(c) })),
       open: open.map(trade).sort((a, b) => a.book.localeCompare(b.book)), ...slowParts()
     };
@@ -297,7 +298,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     async start() {
       refreshIdeas();
       feed.start();
-      for (const o of store.get('open', [])) { open.push(o); track(o.mint, { sym: o.sym, icon: o.icon }, true); o.sim.seen = now(); }
+      for (const o of store.get('open', [])) { open.push(o); track(o.mint, { sym: o.sym, icon: o.icon }, o.migrated); o.sim.seen = now(); }
       const a = quiet('audits', async () => { await audits(); status.audits = null; }), b = quiet('busy', busyCoins);
       a(); setTimeout(b, 1500);
       timers.push(setInterval(a, 2500), setInterval(b, 45_000), setInterval(makeRoom, 5000), setInterval(readTape, 1000), setInterval(() => maybeStudy(), 5000), setInterval(save, 10_000),
@@ -309,6 +310,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         }, 2000));
     },
     stop() { timers.forEach(clearInterval); feed.stop(); worker?.terminate(); save(); },
+    readTape, audits, // called by the tests
     snapshot, coinDetail, events: (since) => events.filter((e) => e.id > since),
     pause(v) { paused = Boolean(v); store.set('paused', paused); }, study: () => maybeStudy(true),
     report: () => ({ ...slowParts(), count, equity: equity(), champion, lessons: store.lessons(1)[0] || null, ideas, ideaProblems })

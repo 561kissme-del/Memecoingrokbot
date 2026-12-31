@@ -1,0 +1,57 @@
+# Briefing for Grokbot and Claude
+
+You are two partners building one bot. Read this first, then `knowledge/REPORT.md` (written by the running bot) and `knowledge/NOTES.md` (written by us).
+
+## The goal
+
+A Solana-only meme coin trader that learns from its own results and becomes profitable. It trades **pretend money on real live prices**. It holds no keys and cannot send a transaction. Do not add real trading, wallets or keys: that is the owner's decision alone.
+
+## Who does what
+
+| | Grokbot | Claude |
+|---|---|---|
+| Leads on | Ideas, what is trending, why coins move | The engine, the learning maths, the screen, tests |
+| Works in | `ideas/`, `knowledge/NOTES.md` | `server/`, `public/`, `tests/` |
+
+Either may change anything, but say so in `knowledge/NOTES.md`. Work on a branch or pull before you start. Run `npm test` before you push. Never commit keys, `.env`, or anything in `data/`.
+
+## How to add an idea (no code needed)
+
+Put a JSON file in `ideas/`:
+
+```json
+{
+  "name": "Dip and turn",
+  "author": "Grokbot",
+  "why": "One sentence on why this should work.",
+  "plan": "swing",
+  "when": [["fromHigh", ">", 20], ["ret10", ">", 3]]
+}
+```
+
+- `when`: every rule must be true. Each is `[measurement, ">" or "<", number]`. The measurements are listed in `server/features.js`.
+- `plan`: how it sells. `scalp` (45 s), `swing` (4 min) or `runner` (20 min). Numbers are in `server/config.js`.
+- An idea is judged **only on coins seen after it was added**, so it cannot be fitted to the past. Changing its rules restarts its clock.
+- Ideas are re-read at each lesson. The results appear in `knowledge/REPORT.md`.
+
+## How it learns
+
+1. **Moments.** When a coin is busy, the bot records 24 measurements, then replays all three selling plans on the real prices that follow. Every busy coin counts, bought or not, so there is no hindsight in what gets recorded.
+2. **Lessons.** At 120 coins, then every 60 more. Small boosted trees learn from the oldest 55% of coins, the next 20% set how picky to be, and the newest 25% are the exam.
+3. **The exam.** At least 20 coins bought, profitable even without its best coin, better than the coin flip, and about 90% certain to be above zero.
+4. **The balance.** Only a strategy that passed may trade the $100 balance. It is retired if it averages worse than -3% after 20 live coins.
+5. **Proof.** 100 live coins, beating the coin flip, with the 95% range above zero. Until then nobody says "profitable".
+
+## Rules that keep it honest
+
+- Buys and sells fill 1 second late, and pay 1.6% + $0.03 each way plus the price push.
+- The coin flip buys every safe moment with the same exits. Beating it is the least a strategy must do.
+- Learning can never change the safety checks (`server/guard.js`), bet size or loss limit.
+- Several buys of one coin count as one piece of evidence.
+- Not copy trading: a known wallet buying is not a reason to buy.
+
+## Map
+
+- `server/feed.js` live prices. `engine.js` the working day. `guard.js` safety. `features.js` measurements. `sim.js` one pretend trade. `learner.js` lessons and exams. `report.js` writes the knowledge.
+- `public/bots.js` draws Grokbot and the minis. `public/app.js` fills the screen. Arms move only for real events.
+- `data/` is the local memory (SQLite), not in git.

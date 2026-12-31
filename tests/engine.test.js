@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createEngine } from '../server/engine.js';
+import { WSOL } from '../server/solana.js';
+import { openStore } from '../server/store.js';
+
+const MINT = 'FakeMint1pump';
+const always = { kind: 'idea', id: 'always', name: 'Always', plan: 'swing', when: [['age', '>', -1]], addedAt: 0 };
+function desk({ champion = always, audit = {}, store = openStore(':memory:') } = {}) {
+  let t = 1_800_000_000_000, hooks, l = 30;
+  const added = [];
+  if (champion) store.set('champion', champion);
+  const feed = { start() {}, stop() {}, add: (m, mig) => added.push([m, mig]), drop() {}, setHot() {}, fast: () => false, accounts: () => 1, status: () => ({ live: true, watching: 1 }) };
+  const engine = createEngine({ store, getIdeas: () => ({ ideas: [], problems: [] }), now: () => t, makeFeed: (h) => { hooks = h; return feed; },
+    ask: async () => [{ id: WSOL, usdPrice: 100 }, { id: MINT, symbol: 'FAKE', holderCount: 50, audit: { mintAuthorityDisabled: true, freezeAuthorityDisabled: true, topHoldersPercentage: 20, devBalancePercentage: 1, ...audit } }] });
+  const price = (p, seconds = 1) => { for (let i = 0; i < seconds; i++) { t += 1000; l += i % 2 ? -0.4 : 0.6; hooks.onPrice(MINT, t, p, l, false); } };
+  const ready = async () => { hooks.onCreate({ mint: MINT, symbol: 'FAKE', name: 'Fake' }); price(1e-6, 40); await engine.audits(); engine.readTape(); };
+  return { engine, store, price, ready, added, hooks: () => hooks };
+}
+
+test('a passed strategy buys with the balance, and a win grows it', async () => {
+  const d = desk(); await d.ready();
+  let s = d.engine.snapshot();
+  assert.equal(s.open.length, 1); assert.equal(s.open[0].book, 'balance'); assert.equal(s.open[0].usd, 4); assert.equal(s.cash, 96);
+  d.price(1e-6, 3); d.price(2.5e-6, 4);
+  s = d.engine.snapshot();
+  assert.equal(s.open.length, 0); assert.ok(s.equity > 105, `equity ${s.equity}`); assert.equal(s.equity, s.cash);
+  assert.equal(d.store.trades()[0].why, 'target');
+});
+test('a crash loses at most the bet', async () => {
+  const d = desk(); await d.ready(); d.price(1e-6, 3); d.price(1e-9, 4);
+  const s = d.engine.snapshot(); assert.ok(s.equity >= 96 && s.equity < 96.1); assert.equal(s.open.length, 0);
+});
+test('an unsafe coin is never bought, whatever the strategy says', async () => {
+  const d = desk({ audit: { freezeAuthorityDisabled: false } }); await d.ready();
+  assert.equal(d.engine.snapshot().open.length, 0); assert.equal(d.engine.snapshot().count.refused, 1);
+});
+test('without a passed strategy the balance is never touched', async () => {
+  const d = desk({ champion: null }); await d.ready(); d.price(1e-6, 3); d.price(1e-9, 4);
+  assert.equal(d.engine.snapshot().equity, 100);
+});
+test('pausing stops buying but not learning', async () => {
+  const d = desk(); d.engine.pause(true); await d.ready(); assert.equal(d.engine.snapshot().open.length, 0);
+  d.price(1e-6, 1300); assert.equal(d.store.count().n, 1);
+});
+test('a held coin survives a restart in the right place', async () => {
+  const d = desk(); await d.ready(); d.price(1e-6, 3); d.engine.stop();
+  const again = desk({ store: d.store }); await again.engine.start();
+  assert.deepEqual(again.added.find((a) => a[0] === MINT), [MINT, false]); assert.equal(again.engine.snapshot().open.length, 1); assert.equal(again.engine.snapshot().cash, 96);
+  again.engine.stop();
+});
+test('a hole in the prices throws the moment away', async () => {
+  const d = desk({ champion: null }); await d.ready(); d.price(1e-6, 3);
+  const h = d.hooks(); h.onPrice(MINT, 1_800_000_000_000 + 200_000, 1e-6, 30, false);
+  assert.equal(d.engine.snapshot().count.voided, 1);
+});
+test('a strategy that loses live is retired', async () => {
+  const store = openStore(':memory:');
+  for (let i = 0; i < 25; i++) store.addTrade({ book: 'balance', brain: 'always', mint: `m${i}`, sym: 'x', plan: 'swing', usd: 4, entry: 1, exit: 0.8, pct: -20, pnl: -0.8, opened: 1, closed: 2, why: 'stop' });
+  const d = desk({ store }); await d.ready(); d.price(1e-6, 3); d.price(1e-7, 4);
+  assert.equal(d.engine.snapshot().brain.champion, null); assert.equal(store.get('champion'), null);
+});

@@ -6,7 +6,8 @@ export const JUP = 'https://datapi.jup.ag';
 export const PUMPPORTAL = 'wss://pumpportal.fun/api/data';
 
 export const FEED = {
-  pollGapMs: 420,        // one batch of 100 accounts; the free server allows 40 calls per 10 s
+  pollGapMs: 450,        // one batch of 100 accounts; the free server allows 40 calls per 10 s, shared with other bots on this PC
+  minCycleMs: 850,       // no need to re-read a short list more often than this
   maxAccounts: 260,      // everything watched is re-read about once a second
   streamCoins: 19,       // free limit of the fast lane
   keepMs: 21 * 60_000,   // price history kept per coin

@@ -30,6 +30,7 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
   async function poll() {
     if (stopped || Date.now() < pausedUntil) return;
     if (!queue.length) {
+      if (Date.now() - cycleAt < FEED.minCycleMs) return;
       queue = [...coins.values()];
       if (cycleAt) stats.cycleMs = Date.now() - cycleAt;
       cycleAt = Date.now();
@@ -59,7 +60,7 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
         if (coins.get(c.mint) !== c) continue;
         settle(c, slot, result.value.slice(at, at + n).map((v) => v && Buffer.from(v.data[0], 'base64')), pooled);
       }
-    } catch (e) { stats.bad++; stats.error = e.message; }
+    } catch (e) { stats.bad++; stats.badAt = Date.now(); stats.error = e.message; }
   }
 
   function settle(c, slot, data, pooled) {
