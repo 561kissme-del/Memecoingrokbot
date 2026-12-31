@@ -1,0 +1,160 @@
+{
+  "version": "v1",
+  "description": "Starter strategy for paper trading. All numeric values are initial hypotheses, not proven profitable settings.",
+  "mode": {
+    "default": "paper",
+    "liveEnabled": false
+  },
+  "prefilter": {
+    "minAgeSeconds": 30,
+    "maxAgeHours": 24,
+    "minMarketCapUsd": 8000,
+    "maxMarketCapUsd": 2000000,
+    "minLiquidityUsd": 5000,
+    "minVolume5mUsd": 1000,
+    "minHolders": 15,
+    "minBuys5m": 10,
+    "minBuySellRatio5m": 1.1,
+    "maxTop10Pct": 35,
+    "maxDevPct": 10,
+    "finalStretchMinBondingPct": 55,
+    "finalStretchMaxBondingPct": 99,
+    "maxCandidatesPerMinute": 10,
+    "reevaluateAfterSeconds": 120
+  },
+  "agentWeights": {
+    "SCAN": 0.1,
+    "RUG": 0.2,
+    "FLOW": 0.2,
+    "NARRATIVE": 0.15,
+    "TREND": 0.15,
+    "SIZE": 0.05,
+    "EXIT": 0.15
+  },
+  "entry": {
+    "buyScoreThreshold": 6.8,
+    "minBrainConfidence": 0.6,
+    "minRugSafetyScore": 6,
+    "requireSocials": false
+  },
+  "exits": {
+    "takeProfits": [
+      {
+        "gainPct": 50,
+        "sellPctOfInitial": 50
+      },
+      {
+        "gainPct": 100,
+        "sellPctOfInitial": 25
+      }
+    ],
+    "stopLossPct": 20,
+    "trailingStop": {
+      "activationGainPct": 30,
+      "trailPct": 15
+    },
+    "timeStopMinutes": 30,
+    "timeStopMaxGainPct": 10,
+    "maxHoldMinutes": 120,
+    "sellOnBrainScoreBelow": 3.5
+  },
+  "sizing": {
+    "startingBalanceSol": 10,
+    "basePositionPctOfEquity": 1.5,
+    "minPositionSol": 0.03,
+    "maxPositionPctOfPoolLiquidity": 1,
+    "scaleWithConfidence": true
+  },
+  "paperExecution": {
+    "latencyMs": 800,
+    "extraSlippageBps": 100,
+    "priorityFeeSol": 0.0001,
+    "platformFeeBps": 100,
+    "networkFeeSol": 0.000005
+  },
+  "hardLimits": {
+    "maxSolPerTrade": 0.25,
+    "maxPositionPctOfEquity": 5,
+    "maxOpenPositions": 5,
+    "maxTotalExposurePctOfEquity": 20,
+    "dailyLossLimitPct": 5,
+    "maxDrawdownPct": 15,
+    "maxSlippageBps": 500,
+    "maxFailingPriceAgeSeconds": 10,
+    "cooldownAfterTradeSeconds": 60,
+    "cooldownPerTokenSeconds": 900,
+    "cooldownAfterStopLossSeconds": 3600,
+    "maxDevPct": 15,
+    "maxTop10Pct": 45,
+    "minLiquidityUsd": 3000,
+    "blockActiveMintAuthority": true,
+    "blockActiveFreezeAuthority": true,
+    "blockUnlockedMigratedLp": true,
+    "blockFailedOrMissingSellSimulation": true,
+    "blockUnknownCriticalRugData": true,
+    "blockRiskyToken2022Extensions": true,
+    "dailyLlmMaxCalls": 240,
+    "dailyLlmMaxUsd": 1.5
+  },
+  "safetyPolicy": {
+    "neverLoosenAutomatically": [
+      "mode.default",
+      "mode.liveEnabled",
+      "hardLimits.*"
+    ],
+    "directions": {
+      "mayOnlyDecrease": [
+        "hardLimits.maxSolPerTrade",
+        "hardLimits.maxPositionPctOfEquity",
+        "hardLimits.maxOpenPositions",
+        "hardLimits.maxTotalExposurePctOfEquity",
+        "hardLimits.dailyLossLimitPct",
+        "hardLimits.maxDrawdownPct",
+        "hardLimits.maxSlippageBps",
+        "hardLimits.maxFailingPriceAgeSeconds",
+        "hardLimits.maxDevPct",
+        "hardLimits.maxTop10Pct",
+        "hardLimits.dailyLlmMaxCalls",
+        "hardLimits.dailyLlmMaxUsd"
+      ],
+      "mayOnlyIncrease": [
+        "hardLimits.cooldownAfterTradeSeconds",
+        "hardLimits.cooldownPerTokenSeconds",
+        "hardLimits.cooldownAfterStopLossSeconds",
+        "hardLimits.minLiquidityUsd"
+      ],
+      "mustRemainTrue": [
+        "hardLimits.blockActiveMintAuthority",
+        "hardLimits.blockActiveFreezeAuthority",
+        "hardLimits.blockUnlockedMigratedLp",
+        "hardLimits.blockFailedOrMissingSellSimulation",
+        "hardLimits.blockUnknownCriticalRugData",
+        "hardLimits.blockRiskyToken2022Extensions"
+      ]
+    },
+    "note": "Everything under hardLimits is a safety limit. Agents, the learner, automated changes, and rollbacks may tighten these limits but must never loosen them. Loosening requires Omar's explicit approval. Critical rug checks, risk limits, and the kill switch are also enforced in plain code."
+  },
+  "learning": {
+    "intervalHours": 6,
+    "dailyReview": true,
+    "minClosedTradesBeforeChange": 30,
+    "maxRelativeWeightChangePerUpdate": 0.1
+  },
+  "llm": {
+    "provider": "openrouter",
+    "defaultModel": "x-ai/grok-4.7",
+    "directXaiFallbackModel": "grok-4.7",
+    "perAgentModels": {
+      "SCAN": null,
+      "RUG": null,
+      "FLOW": null,
+      "NARRATIVE": null,
+      "TREND": null,
+      "SIZE": null,
+      "EXIT": null,
+      "BRAIN": null,
+      "LEARN": null
+    },
+    "timeoutMs": 15000
+  }
+}
