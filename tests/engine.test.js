@@ -142,3 +142,18 @@ test('new pairs are never bought or studied, final stretch and migrated coins ar
     if (!n) { d.price(1e-6, 1300); assert.equal(d.store.count().n, 0); }
   }
 });
+const quitter = { id: 'q', margin: 0, passedAt: 0, models: Object.fromEntries(['scalp', 'swing', 'runner'].map((p) => [p, { base: -9, rate: 0.1, trees: [] }])) };
+test('the balance ignores a seller that passed only one exam, practice tries it, and the result of holding is kept', async () => {
+  for (const [state, champion, sold] of [[{ candidate: quitter }, always, 0], [{ active: quitter }, always, 1], [{ candidate: quitter }, null, 1]]) {
+    const store = openStore(':memory:'); store.set('seller', { active: null, candidate: null, last: null, ...state });
+    const d = desk({ champion, store }); await d.ready(); assert.equal(d.engine.snapshot().open.length, 1); d.price(1.05e-6, 16);
+    assert.equal(store.trades().length, sold, JSON.stringify(Object.keys(state)));
+    if (sold) { const t = store.trades()[0]; assert.equal(t.bot, 'SELLER'); assert.equal(t.why, 'bot'); d.price(1.05e-6, 260); assert.ok(store.trades()[0].held !== null); }
+  }
+});
+test('a stop still works while a seller wants to hold, and followed coins leave checks behind', async () => {
+  const keep = { ...quitter, models: Object.fromEntries(Object.entries(quitter.models).map(([k, m]) => [k, { ...m, base: 50 }])) };
+  const store = openStore(':memory:'); store.set('seller', { active: keep, candidate: null, last: null });
+  const d = desk({ store }); await d.ready(); d.price(1e-6, 30); d.price(0.7e-6, 4); assert.equal(store.trades()[0].why, 'stop');
+  d.price(0.5e-6, 10); assert.ok(store.checkCount().n >= 2);
+});

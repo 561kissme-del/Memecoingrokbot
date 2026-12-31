@@ -16,8 +16,8 @@ function edgesOf(rows, names, bins = 16) {
 }
 
 /** Small boosted trees. Shallow and slow-learning on purpose: this data is mostly noise. */
-export function train(rows, target, { trees = 50, depth = 2, rate = 0.06, minCoins = 12, l2 = 8 } = {}) {
-  const names = [...NAMES, ...new Set(rows.flatMap((r) => Object.keys(r.x).filter((k) => k.startsWith('bot:'))))];
+export function train(rows, target, { trees = 50, depth = 2, rate = 0.06, minCoins = 12, l2 = 8, names: known = NAMES } = {}) {
+  const names = [...known, ...new Set(rows.flatMap((r) => Object.keys(r.x).filter((k) => k.startsWith('bot:'))))];
   const per = new Map();
   for (const r of rows) per.set(r.mint, (per.get(r.mint) || 0) + 1);
   const w = rows.map((r) => 1 / per.get(r.mint)); // each coin counts once, however many moments it gave

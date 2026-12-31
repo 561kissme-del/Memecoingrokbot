@@ -1,7 +1,7 @@
 // The working day, at six desks: find, safety, flow, learn, buy, sell. Every event sent to the screen really happened.
 // Grokbot's own mini bots sit at these desks. They live in /bots and are run by crew.js.
 import { Worker } from 'node:worker_threads';
-import { BOOK, FEED, LEARN, MOMENT, PLANS, PLAN_IDS } from './config.js';
+import { BOOK, COST, FEED, LEARN, MOMENT, PLANS, PLAN_IDS } from './config.js';
 import { BUZZ, noBuzz } from './buzz.js';
 import { createCrew, earlyOf, recordOf } from './crew.js';
 import { follow } from './history.js';
@@ -11,6 +11,7 @@ import { guard, readAudit } from './guard.js';
 import { decide, proof, stats } from './learner.js';
 import { lossesOf, reasonOf, REASONS } from './losses.js';
 import { gate, newBook, remember, watchDrawdown } from './risk.js';
+import { dueCheck, finishedChecks, noteCheck, position, SELL, wantsOut } from './seller.js';
 import { netPct, openSim, stepSim, stopPrice } from './sim.js';
 import { WSOL } from './solana.js';
 
@@ -31,7 +32,8 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const health = store.get('health') || { v: 100, won: 0, lost: 0, since: now() }; // only for show: it never decides a trade
   const open = []; // balance and practice trades; the balance ones survive a restart
   const shadows = []; // what a coin would have made if a mini bot had not sold it early
-  let lastLessonCoins = store.get('lastLessonCoins', 0), lastRefreshCoins = store.get('lastRefreshCoins', lastLessonCoins);
+  let studyAfter = 0, lastLessonCoins = store.get('lastLessonCoins', 0), lastRefreshCoins = store.get('lastRefreshCoins', lastLessonCoins);
+  let seller = store.get('seller', { active: null, candidate: null, last: null }), sellerCoins = store.checkCount().coins; // learns when to sell early
   const timers = [];
 
   function say(job, kind, coin, text, extra = {}) {
@@ -105,9 +107,11 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         if (m.sims[plan].worstGap > FEED.gapVoidMs) { m.void = true; break; }
         if (done) m.y[plan] = round(done.pct, 3);
       }
+      if (m.safe && !m.void) noteCheck(m, t, p, (sim) => round(netPct(sim, p, depth(c, l), c.migrated), 3), () => measure(c, t));
       if (m.void) { count.voided++; c.moments.splice(c.moments.indexOf(m), 1); continue; }
       if (PLAN_IDS.every((k) => m.y[k] !== undefined)) {
         store.addMoment({ mint: c.mint, sym: c.sym, t: m.t, end: t, safe: m.safe, x: m.x, y: m.y, said: m.said });
+        if (m.safe) store.addChecks({ mint: c.mint, t: m.t, end: t }, finishedChecks(m));
         c.moments.splice(c.moments.indexOf(m), 1);
       }
     }
@@ -116,7 +120,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       const done = stepSim(o.sim, t, p, depth(c, l), c.migrated);
       if (o.held && !o.heldDone) o.heldDone = stepSim(o.held, t, p, depth(c, l), c.migrated);
       if (!wasOpen && o.sim.entry !== null) say('buy', 'filled', c, `Bought ${c.sym}`, { book: o.book });
-      if (done) close(o, c, done);
+      if (done) close(o, c, done); else worthHolding(o, c, t, p);
     }
     for (const h of shadows.filter((h) => h.mint === c.mint)) {
       const done = h.done || stepSim(h.sim, t, p, depth(c, l), c.migrated);
@@ -124,6 +128,18 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       shadows.splice(shadows.indexOf(h), 1);
       if (h.sim.worstGap <= FEED.gapVoidMs) store.setHeld(h.id, round(done.pct, 3)); // a gap in the prices makes the comparison unfair
     }
+  }
+
+  const measure = (c, t) => { const x = featuresOf(c, t, sol.usd); for (const k in x) x[k] = round(x[k], 3); return x; };
+  /** Asks the learned seller, at the same set times it was trained on. The balance only listens to one that passed both exams. */
+  function worthHolding(o, c, t, p) {
+    const s = seller.active || (o.book === 'practice' ? seller.candidate : null);
+    if (!s || o.sim.sellAt !== null || !c.audit) return;
+    const k = dueCheck(o.sim, t, o.k ?? -1);
+    if (k === null) return;
+    o.k = k;
+    if (!wantsOut(s, o.planId, { ...measure(c, t), ...position(o.sim, t, p) })) return;
+    o.held = structuredClone(o.sim); o.by = 'SELLER'; o.sim.why = 'bot'; o.sim.sellAt = t + COST.delayMs;
   }
 
   // ---- tape: choose moments worth studying, and ask the brain about them
@@ -239,7 +255,11 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const id = store.addTrade({ book: o.book, brain: o.brain, mint: o.mint, sym: c.sym, icon: c.icon, plan: o.planId, usd: o.sol * sol.usd, entry: o.sim.entry, exit: done.exit, pct: done.pct, pnl: pnl * sol.usd, opened: o.sim.openedAt, closed: done.closedAt, why: done.why, bot: done.why === 'bot' ? o.by : null, said: o.said, best: round((o.sim.peak / o.sim.entry - 1) * 100, 2) });
     practised.set(o.mint, { t: now(), stop: done.why === 'stop' });
     if (done.why === 'bot' && o.held) shadows.push({ id, mint: o.mint, sim: o.held, done: o.heldDone });
-    say('sell', 'sell', c, `Sold ${c.sym}: ${done.pct >= 0 ? '+' : ''}${done.pct.toFixed(1)}%, ${WHY[done.why]}`, { book: o.book, pct: round(done.pct, 1), why: done.why });
+    say('sell', 'sell', c, `Sold ${c.sym}: ${done.pct >= 0 ? '+' : ''}${done.pct.toFixed(1)}%, ${done.why === 'bot' && o.by === 'SELLER' ? 'it no longer looked worth holding' : WHY[done.why]}`, { book: o.book, pct: round(done.pct, 1), why: done.why });
+    if (o.by === 'SELLER' && (seller.active || seller.candidate)) { // selling early must keep beating holding, or it stops
+      const e = earlyOf(store.early(), 'SELLER', stats);
+      if (e.coins >= SELL.retireAfter && e.gain < 0) { seller = { active: null, candidate: null, last: seller.last }; store.set('seller', seller); say('learn', 'demote', null, 'Selling early did worse than holding, so it goes back to learning'); }
+    }
     if (o.book === 'balance' && champion && o.brain === champion.id) {
       const s = stats(store.tradesOf('balance', champion.id));
       if (s.coins >= LEARN.demoteAfter && s.avg < LEARN.demoteBelow) {
@@ -254,16 +274,16 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   function maybeStudy(force = false) {
     const { coins: n } = store.count(), exam = force || n - lastLessonCoins >= LEARN.everyCoins;
     // Between exams it only refreshes what it knows. Those runs are never graded, so they give no extra chances to pass by luck.
-    if (studying || (!force && (n < LEARN.firstCoins || (!exam && n - lastRefreshCoins < LEARN.refreshCoins))) || n < 40) return false;
+    if (studying || (!force && now() < studyAfter) || (!force && (n < LEARN.firstCoins || (!exam && n - lastRefreshCoins < LEARN.refreshCoins))) || n < 40) return false;
     studying = true;
     refreshIdeas();
     say('learn', 'study', null, `Studying ${n} coins`);
     worker ||= new Worker(new URL('./learn-worker.js', import.meta.url));
     worker.removeAllListeners();
-    worker.once('error', (e) => { studying = false; worker = null; console.error('[lesson]', e); });
+    worker.once('error', (e) => { studying = false; worker = null; studyAfter = now() + 10 * 60_000; console.error('[lesson]', e); });
     worker.once('message', (m) => {
       studying = false;
-      if (!m.ok) { console.error('[lesson]', m.error); return; }
+      if (!m.ok) { studyAfter = now() + 10 * 60_000; console.error('[lesson]', m.error); return; }
       lastRefreshCoins = n; store.set('lastRefreshCoins', n);
       if (!exam) { student = m.result.student; store.set('student', student); say('learn', 'refresh', null, `Learned from its latest results, ${n} coins in all`); return; }
       lastLessonCoins = n; store.set('lastLessonCoins', n);
@@ -275,6 +295,12 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       const news = next && next.id !== candidate?.id ? next : null;
       candidate = next; store.set('candidate', candidate);
       if (winner && winner.id !== champion?.id) { champion = { ...winner, crownedAt: now() }; store.set('champion', champion); }
+      if (m.seller) {
+        const { active, candidate: trying, first, second: again } = m.seller, was = seller.active?.id;
+        seller = { active, candidate: trying, last: first || again ? { at: m.seller.at, coins: m.seller.coins, first, second: again } : seller.last }; store.set('seller', seller);
+        if (active && active.id !== was) say('learn', 'seller', null, 'It learned when to sell early, and passed both exams');
+        else if (first) say('learn', 'seller', null, first.passed ? 'Selling early passed its first exam. Practice trades now use it' : `Selling early is not good enough yet: ${first.gain >= 0 ? '+' : ''}${first.gain.toFixed(1)}% a coin against holding`);
+      }
       const e = rest.exams[0];
       say('learn', 'lesson', null, winner ? `${winner.name} passed both exams and may now trade the balance`
         : second?.done ? `${second.name} failed the second exam: ${second.avg >= 0 ? '+' : ''}${second.avg.toFixed(1)}% a coin on ${second.coins} new coins`
@@ -282,7 +308,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         : e.coins ? `Lesson done: ${e.avg >= 0 ? '+' : ''}${e.avg.toFixed(1)}% a coin on ${e.coins} unseen coins. ${e.avg <= 0 ? 'Not good enough' : 'Not certain enough yet'}` : 'Lesson done: no pattern worth buying yet', { passed: Boolean(winner) });
       onLesson(learned);
     });
-    worker.postMessage({ rows: store.rows(), champion, candidate, failed, ideas, now: now() });
+    worker.postMessage({ rows: store.rows(), champion, candidate, failed, ideas, now: now(), seller: exam && store.checkCount().coins >= SELL.firstCoins ? { rows: store.checks(), candidate: seller.candidate, active: seller.active } : null });
     return true;
   }
   function refreshIdeas() { const r = getIdeas(); ideas = r.ideas; ideaProblems = r.problems; }
@@ -362,12 +388,17 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const row = (c) => { const a = c.audit || {}; return { ...card(c), bornAt: c.bornAt, seenAt: c.seenAt, liquidity: a.liquidity ?? null, volume: a.volume5m ?? null, buys: a.buys5m ?? null, sells: a.sells5m ?? null, holders: a.holders ?? null, dev: a.chain ? a.devPct : null, top: a.topPct ?? null, links: a.links || {} }; };
   const trade = (o) => { const c = coins.get(o.mint); return { mint: o.mint, sym: o.sym, icon: c?.icon ?? o.icon, book: o.book, sol: round(o.sol, 3), plan: PLANS[o.planId].name, pct: round(worth(o), 1), entry: o.sim.entry, stop: stopPrice(o.sim), openedAt: o.sim.openedAt || o.sim.askedAt, maxMs: PLANS[o.planId].maxMs, line: c ? spark(c, Math.max(60_000, Math.min(300_000, now() - o.sim.askedAt + 40_000))) : [] }; };
 
+  function sellingNow() {
+    const s = seller.last?.second || seller.last?.first, e = earlyOf(store.early(), 'SELLER', stats);
+    return { state: seller.active ? 'on' : seller.candidate ? 'practice' : seller.last ? 'learning' : 'collecting', coins: sellerCoins, need: SELL.firstCoins, last: s ? { coins: s.coins, sold: round(s.sold, 1), held: round(s.held, 1), clock: round(s.clock, 1) } : null, live: e.trades ? { coins: e.coins, sold: round(e.sold, 1), held: round(e.held, 1) } : null };
+  }
+
   let slowAt = 0, slow = null, heavyAt = 0, outcomes = [], losses = null, recordAt = 0, records = {};
   function slowParts() { // the parts that only change when a trade or lesson finishes
     if (slow && now() - slowAt < 2500) return slow;
     slowAt = now();
     const n = store.count(), lessons = store.lessons(24), recent = store.trades(160);
-    if (now() - heavyAt > 20_000) { heavyAt = now(); outcomes = store.outcomes(now() - 24 * 3600_000); losses = lossesOf(store.trades(1000)); }
+    if (now() - heavyAt > 20_000) { heavyAt = now(); outcomes = store.outcomes(now() - 24 * 3600_000); losses = lossesOf(store.trades(1000)); sellerCoins = store.checkCount().coins; }
     if ((crew.size || buzz.on) && now() - recordAt > 60_000) { recordAt = now(); const rows = store.rows(8000), early = store.early(); records = Object.fromEntries([...crew.bots, ...buzz.info()].map((b) => [b.id, { ...recordOf(rows, b.id, stats), early: earlyOf(early, b.id, stats) }])); }
     const avg = (want) => { const s = stats(outcomes.filter((o) => Boolean(o.safe) === want).map((o) => ({ mint: o.mint, pct: PLAN_IDS.reduce((a, p) => a + o.y[p], 0) / PLAN_IDS.length }))); return { coins: s.coins, avg: round(s.avg, 1) }; };
     const flip = avg(true), live = champion ? proof(store.tradesOf('balance', champion.id), flip.avg) : null;
@@ -380,9 +411,9 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         candidate: candidate && { name: candidate.name, since: candidate.passedAt, need: LEARN.second.coins },
         champion: champion && { name: champion.name, kind: champion.kind, since: champion.crownedAt }, live: live && { coins: live.coins, avg: round(live.avg, 1), low: round(live.low, 1), need: live.need, proven: live.proven }
       },
-      crew: [...crew.info(records), ...buzz.info(records)], grok: buzz.status(), memory: store.remembered(), losses, flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
+      crew: [...crew.info(records), ...buzz.info(records)], grok: buzz.status(), memory: store.remembered(), losses, selling: sellingNow(), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
       balance: { trades: bal.length, won: bal.filter((t) => t.pct > 0).length },
-      recent: recent.slice(0, 120).map((t) => ({ id: t.id, book: t.book, sym: t.sym, icon: t.icon, mint: t.mint, plan: PLANS[t.plan].name, pct: round(t.pct, 1), pnl: round(t.pnl), why: t.why, reason: REASONS[reasonOf(t)] || null, closed: t.closed, held: t.closed - t.opened }))
+      recent: recent.slice(0, 120).map((t) => ({ id: t.id, book: t.book, sym: t.sym, icon: t.icon, mint: t.mint, plan: PLANS[t.plan].name, pct: round(t.pct, 1), pnl: round(t.pnl), why: t.why, by: t.bot, reason: REASONS[reasonOf(t)] || null, closed: t.closed, held: t.closed - t.opened }))
     };
     return slow;
   }

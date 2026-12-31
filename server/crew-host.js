@@ -10,10 +10,10 @@ const SERVER = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname
 const COUNTS = ['reports', 'errors', 'vetoes'];
 const NO_ANSWER = { reports: {}, veto: { id: 'CREW', why: 'the mini bots did not answer' } }; // no answer is never a yes
 
-export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5, notebook = null } = {}) {
+export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5, calmMs = 3600_000, notebook = null } = {}) {
   const dir = fs.existsSync(folder) ? fs.realpathSync(folder) : folder;
   let files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort() : [];
-  let child = null, busyFile = null, info = [], loadProblems = [], restarts = 0, seq = 0, closed = false, down = false;
+  let child = null, busyFile = null, info = [], loadProblems = [], restarts = 0, crashedAt = 0, seq = 0, closed = false, down = false;
   const books = new Map(), saved = notebook?.load() || {};
   const bookOf = (id) => { if (!books.has(id)) books.set(id, createMemory(saved[id], (k, v, expires) => notebook?.save(id, k, v, expires))); return books.get(id); };
   /** Saves what the bots wrote down. Sizes and limits are checked again here. */
@@ -54,6 +54,8 @@ export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5, not
         for (const b of info) before.set(b.id, Object.fromEntries(COUNTS.map((k) => [k, (before.get(b.id)?.[k] || 0) + b[k]])));
         info = info.map((b) => ({ ...b, reports: 0, errors: 0, vetoes: 0 }));
         if (closed) { done(); return; }
+        if (Date.now() - crashedAt > calmMs) restarts = 0; // only crashes close together count
+        crashedAt = Date.now();
         if (++restarts > maxRestarts) { down = true; off.push('The mini bots kept crashing, so they are off until the next start. Nothing is bought while they are off.'); done(); return; }
         start().then(done);
       });
@@ -69,7 +71,7 @@ export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5, not
     if (!child?.connected) return Promise.resolve(undefined);
     const own = child, id = ++seq;
     return new Promise((done) => {
-      waiting.set(id, { done, timer: setTimeout(() => { if (child === own) stuck(own); }, deadlineMs) });
+      waiting.set(id, { done, timer: setTimeout(() => setImmediate(() => { if (waiting.has(id) && child === own) stuck(own); }), deadlineMs) }); // if this side was the slow one, the answer is already here
       own.send({ id, method, input }, () => {});
     });
   }

@@ -6,7 +6,7 @@ import { linkKey, nameKey } from './history.js';
 export function openStore(file) {
   if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
-  db.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;
+  db.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=3000;
     CREATE TABLE IF NOT EXISTS moments(id INTEGER PRIMARY KEY, mint TEXT, sym TEXT, t INTEGER, end INTEGER, safe INTEGER, x TEXT, y TEXT);
     CREATE INDEX IF NOT EXISTS moments_t ON moments(t);
     CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY, book TEXT, brain TEXT, mint TEXT, sym TEXT, icon TEXT, plan TEXT, usd REAL, entry REAL, exit REAL, pct REAL, pnl REAL, opened INTEGER, closed INTEGER, why TEXT);
@@ -21,11 +21,14 @@ export function openStore(file) {
   db.exec(`CREATE TABLE IF NOT EXISTS coins(mint TEXT PRIMARY KEY, sym TEXT, name TEXT, namekey TEXT, dev TEXT, born INTEGER, first INTEGER, last INTEGER, stage TEXT, guard TEXT, why TEXT, first_mcap REAL, peak_mcap REAL, low_mcap REAL, last_mcap REAL, worst2m REAL, rugged INTEGER, said TEXT);
     CREATE INDEX IF NOT EXISTS coins_dev ON coins(dev); CREATE INDEX IF NOT EXISTS coins_name ON coins(namekey);
     CREATE TABLE IF NOT EXISTS links(link TEXT, mint TEXT, PRIMARY KEY(link, mint));
+    CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY, mint TEXT, t INTEGER, end INTEGER, k INTEGER, sell REAL, x TEXT, y TEXT);
     CREATE TABLE IF NOT EXISTS notebook(bot TEXT, k TEXT, v TEXT, expires INTEGER, at INTEGER, PRIMARY KEY(bot, k));`);
   db.prepare('DELETE FROM notebook WHERE expires<?').run(Date.now());
+  db.exec('DELETE FROM checks WHERE id <= (SELECT MAX(id) FROM checks) - 200000'); // only the newest ones are studied
   const sum = 'COUNT(*) seen, COALESCE(SUM(rugged),0) rugs, COALESCE(SUM(stage=\'migrated\'),0) migrated, MAX(peak_mcap) bestPeak';
   const q = {
     moment: db.prepare('INSERT INTO moments(mint,sym,t,end,safe,x,y,said) VALUES(?,?,?,?,?,?,?,?)'),
+    check: db.prepare('INSERT INTO checks(mint,t,end,k,sell,x,y) VALUES(?,?,?,?,?,?,?)'), checks: db.prepare('SELECT mint,t,end,k,sell,x,y FROM checks ORDER BY id DESC LIMIT ?'), checkCount: db.prepare('SELECT COUNT(*) n, COUNT(DISTINCT mint) coins FROM checks'),
     rows: db.prepare('SELECT mint,t,end,x,y,said FROM moments WHERE safe=1 ORDER BY t DESC LIMIT ?'),
     count: db.prepare('SELECT COUNT(*) n, COUNT(DISTINCT mint) coins FROM moments WHERE safe=1'),
     bySafe: db.prepare('SELECT mint,safe,y FROM moments WHERE t>?'),
@@ -46,6 +49,8 @@ export function openStore(file) {
   };
   return {
     addMoment: (m) => q.moment.run(m.mint, m.sym, m.t, m.end, m.safe ? 1 : 0, JSON.stringify(m.x), JSON.stringify(m.y), m.said ? JSON.stringify(m.said) : null),
+    addChecks(m, list) { db.exec('BEGIN'); try { for (const c of list) q.check.run(m.mint, m.t, m.end, c.k, c.sell, JSON.stringify(c.x), JSON.stringify(c.y)); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; } },
+    checks: (limit = 20_000) => q.checks.all(limit).reverse().map((r) => ({ ...r, x: JSON.parse(r.x), y: JSON.parse(r.y) })), checkCount: () => ({ ...q.checkCount.get() }),
     rows: (limit = 25_000) => q.rows.all(limit).reverse().map((r) => ({ mint: r.mint, t: r.t, end: r.end, x: JSON.parse(r.x), y: JSON.parse(r.y), said: r.said ? JSON.parse(r.said) : null })),
     count: () => q.count.get(),
     outcomes: (since = 0) => q.bySafe.all(since).map((r) => ({ mint: r.mint, safe: r.safe, y: JSON.parse(r.y) })),

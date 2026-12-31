@@ -11,6 +11,7 @@ export const FEED = {
   maxAccounts: 260,      // everything watched is re-read about once a second
   streamCoins: 19,       // free limit of the fast lane
   keepMs: 21 * 60_000,   // price history kept per coin
+  quietMs: 90_000,       // no launches for this long means the launch line is dead
   gapVoidMs: 45_000      // a pretend trade with a longer hole in its prices is thrown away
 };
 

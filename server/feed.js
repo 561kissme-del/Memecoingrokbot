@@ -6,9 +6,11 @@ import { WSOL, curveAddress, poolAddress, readAmount, readCurve, readMint, readP
 
 export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost }) {
   const coins = new Map(); // mint -> { mint, migrated, curve | poolId, pool, slot, readAt, misses }
-  const stats = { polls: 0, bad: 0, pollMs: null, cycleMs: null, streamAt: 0, pumpAt: 0, pollAt: 0, error: null, trades: 0 };
+  const stats = { polls: 0, bad: 0, pollMs: null, cycleMs: null, streamAt: 0, pumpAt: 0, pollAt: 0, error: null, trades: 0, odd: 0 };
   const timers = [];
   let queue = [], cycleAt = 0, pausedUntil = 0, stopped = false, hot = [];
+
+  const safely = (fn) => (e) => { try { fn(e); } catch (err) { stats.odd++; stats.oddWhy = String(err.message).slice(0, 120); } }; // one odd message must never stop the app
 
   const accountsOf = (c) => (!c.migrated ? [c.curve] : c.pool ? [c.pool.baseVault, c.pool.quoteVault] : [c.poolId]);
 
@@ -102,7 +104,7 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
     mine.onopen = () => { if (mine === ws) { wsOpen = true; say('slotSubscribe', []); } };
     mine.onerror = () => {};
     mine.onclose = () => { if (mine !== ws) return; wsOpen = false; setTimeout(connect, Math.min(30_000, 500 * 2 ** Math.min(6, tries++))); };
-    mine.onmessage = (e) => {
+    mine.onmessage = safely((e) => {
       if (mine !== ws) return;
       wsSeen = stats.streamAt = Date.now();
       const m = JSON.parse(e.data);
@@ -126,7 +128,7 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
         const sol = Number(amount) / 1e9 + c.pool.extraSol;
         report(c, context.slot, (sol * sol) / c.k, sol); // coins x SOL stays constant, so one side is enough
       }
-    };
+    });
   }
   function unstream(mint) {
     for (const address of [...subs.keys()]) {
@@ -156,21 +158,25 @@ export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost })
   let pump = null;
   function connectPump(wait = 500) {
     if (stopped) return;
-    pump = new WebSocket(PUMPPORTAL);
+    const mine = pump = new WebSocket(PUMPPORTAL);
     let opened = 0;
-    pump.onopen = () => { opened = Date.now(); pump.send('{"method":"subscribeNewToken"}'); pump.send('{"method":"subscribeMigration"}'); };
-    pump.onerror = () => {};
-    pump.onclose = () => setTimeout(connectPump, wait, opened ? 500 : Math.min(30_000, wait * 2));
-    pump.onmessage = (e) => {
+    stats.pumpAt = Date.now();
+    mine.onopen = () => { if (mine !== pump) return; opened = Date.now(); mine.send('{"method":"subscribeNewToken"}'); mine.send('{"method":"subscribeMigration"}'); };
+    mine.onerror = () => {};
+    mine.onclose = () => { if (mine === pump) setTimeout(connectPump, wait, opened ? 500 : Math.min(30_000, wait * 2)); };
+    mine.onmessage = safely((e) => {
+      if (mine !== pump) return;
       stats.pumpAt = Date.now();
       const m = JSON.parse(e.data);
       if (m.txType === 'create' && m.pool === 'pump') onCreate(m);
       else if (m.txType === 'migrate') onMigrate(m);
-    };
+    });
   }
+  /** New coins arrive every few seconds, so a long silence means the line is dead even when it looks open. */
+  function pumpTick() { if (Date.now() - stats.pumpAt < FEED.quietMs) return; const old = pump; connectPump(); try { old?.close(); } catch { /* gone */ } }
 
   return {
-    start() { connect(); connectPump(); timers.push(setInterval(poll, FEED.pollGapMs), setInterval(streamTick, 130)); },
+    start() { connect(); connectPump(); timers.push(setInterval(poll, FEED.pollGapMs), setInterval(streamTick, 130), setInterval(pumpTick, 5000)); },
     stop() { stopped = true; timers.forEach(clearInterval); try { ws?.close(); pump?.close(); } catch { /* gone */ } },
     add, drop, has: (mint) => coins.has(mint),
     setHot(list) { hot = list.filter((m) => coins.has(m)).slice(0, FEED.streamCoins); },

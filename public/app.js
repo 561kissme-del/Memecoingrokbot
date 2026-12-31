@@ -132,6 +132,11 @@ function drawCrew() {
   const m = S.memory, mem = [['Coins remembered', m.seen], ['Creators', m.creators], ['Creators seen again', m.repeatCreators], ['Crashed in 2 minutes', m.rugs]];
   list($('memory'), mem, (v) => v[0], (v) => el('div', '', el('dt', '', v[0]), el('dd')), (n, v) => text(n.lastChild, v[1].toLocaleString('en-US')));
   const g = S.grok, GROK = { nokey: '', stopped: `Stopped: ${g?.error}.`, spent: 'Today\u2019s budget is used up. It starts again at midnight UTC.' };
+  const Q = S.selling;
+  if (Q) {
+    const now = { collecting: `Watching how coins move after a buy: ${Q.coins} of ${Q.need} coins. After that it is tested at the next exam.`, learning: 'Not good enough yet, so trades still follow their normal selling plan. It tries again at the next exam.', practice: 'Passed its first exam. Practice trades can now be sold early while it is tested on new coins.', on: 'Passed both exams. It can now sell early.' }[Q.state];
+    text($('sellline'), `${now}${Q.last ? ` Last test: ${pct(Q.last.sold)} a coin selling its way, ${pct(Q.last.held)} holding (${Q.last.coins} coins).` : ''}${Q.live ? ` Real early sales: ${pct(Q.live.sold)}, ${pct(Q.live.held)} if held (${Q.live.coins} coins).` : ''} Stop-losses always work.`);
+  }
   const L = S.losses;
   if (L) {
     text($('feeline'), L.trades ? `Before fees and slippage: ${pct(L.before)} a coin. After them: ${pct(L.after)}. ${L.lost} of ${L.trades} trades lost.` : 'No finished trades yet.');
@@ -175,7 +180,7 @@ function fact(id, v) {
   box.dataset.k = `${n}:${v.avg}`; box.className = n ? tone(v.avg) : '';
   box.replaceChildren(n ? pct(v.avg) : '-', el('small', '', `a coin, ${n} coins`));
 }
-function lastSale(t) { icon($('c-icon'), t); text($('c-sym'), t.sym); text($('c-why'), `${t.book === 'practice' ? 'Practice, ' : ''}${{ stop: 'hit the stop', target: 'reached the target', trail: 'fell from its high', time: 'time was up', bot: 'a mini bot said sell' }[t.why]} after ${ago(t.held)}${t.reason ? `. ${t.reason}` : ''}`); $('c-why').title = $('c-why').textContent; text($('c-pct'), pct(t.pct)); $('c-pct').className = tone(t.pct); }
+function lastSale(t) { icon($('c-icon'), t); text($('c-sym'), t.sym); text($('c-why'), `${t.book === 'practice' ? 'Practice, ' : ''}${{ stop: 'hit the stop', target: 'reached the target', trail: 'fell from its high', time: 'time was up', bot: t.by === 'SELLER' ? 'no longer looked worth holding' : 'a mini bot said sell' }[t.why]} after ${ago(t.held)}${t.reason ? `. ${t.reason}` : ''}`); $('c-why').title = $('c-why').textContent; text($('c-pct'), pct(t.pct)); $('c-pct').className = tone(t.pct); }
 
 // ---- things that just happened
 const byMint = (box, mint) => [...$(box).children].find((n) => n.dataset.mint === mint) || $(box).firstElementChild || $(box);

@@ -70,7 +70,16 @@ const push = setInterval(() => {
   }
 }, 200);
 
+server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Grokbot may already be running.` : e); process.exit(1); });
 server.listen(PORT, '127.0.0.1', () => { engine.start(); setInterval(report, 30 * 60_000).unref(); console.log(`Grokbot is running on http://localhost:${PORT}`); });
+// A surprise in one place must not end a day of learning. It is written down and shown; a flood of them still stops the app.
+const slips = [];
+const slip = (e) => {
+  const t = Date.now(); console.error('[slip]', e); slips.push(t); while (slips[0] < t - 60_000) slips.shift();
+  if (slips.length > 30) { console.error('[slip] too many problems in a minute, stopping'); try { quit(); } finally { process.exit(1); } }
+};
+process.on('uncaughtException', slip);
+process.on('unhandledRejection', slip);
 const quit = () => { clearInterval(push); engine.stop(); crew.close(); store.close(); process.exit(0); };
 process.on('SIGINT', quit);
 process.on('SIGTERM', quit);
