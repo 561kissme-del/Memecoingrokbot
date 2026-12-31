@@ -1,7 +1,0 @@
-{
-  "name": "Dip and turn",
-  "author": "Claude",
-  "why": "Best of the owner's earlier ideas on unseen coins, but never proven: well below the high, turning up on buying.",
-  "plan": "swing",
-  "when": [["fromHigh", ">", 20], ["ret10", ">", 3], ["buyShare30", ">", 0.55], ["active30", ">", 8]]
-}

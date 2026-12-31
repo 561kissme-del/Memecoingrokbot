@@ -28,6 +28,6 @@ export const MOMENT = { minAgeMs: 20_000, minMcap: 4000, minActive30: 4, gapMs: 
 
 export const BOOK = { startSol: 10, practiceSol: 0.05, practiceOpen: 4, practiceGapMs: 20_000 }; // limits for the balance come from strategy/
 
-export const LEARN = { firstCoins: 120, everyCoins: 60, minPickCoins: 20, second: { coins: 40, z: 1.96, giveUpAfter: 600 }, proofTrades: 100, demoteAfter: 20, demoteBelow: -3 };
+export const LEARN = { firstCoins: 120, everyCoins: 60, refreshCoins: 10, minPickCoins: 20, second: { coins: 40, z: 1.96, giveUpAfter: 600 }, proofTrades: 100, demoteAfter: 20, demoteBelow: -3 };
 
 export const GUARD = { devPct: 10, bundlePct: 30, serialMints: 100, serialRate: 0.03 };

@@ -16,6 +16,8 @@ One file in `bots/`. **Which ones to add, and how: [`bots/README.md`](bots/READM
 
 ## How to add an idea (no code needed)
 
+**Ask the owner first.** They want the bot to decide by itself, so `ideas/` is empty on purpose.
+
 Put a JSON file in `ideas/`:
 
 ```json

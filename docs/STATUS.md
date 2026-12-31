@@ -22,6 +22,9 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - Memory that survives restarts: every coin with its creator, peak, low, crash and bot verdicts; a private notebook per bot; and a trade journal with every bot's verdict and score.
 - The Bots screen: what followed each bot's verdicts, bought or not.
 - Buzz and Meta (`server/buzz.js`), off until the owner adds `XAI_API_KEY` to `.env`. Buzz asks Grok who is talking about a coin, what news drives it, and whether its tech is real. Meta compares every coin with a market-wide trend list, refreshed every 4 hours.
+- Health: starts at 100%, a win adds 1%, a loss takes 1%, practice included. Only for show, it never decides a trade.
+- Every loss gets a plain reason (`server/losses.js`), on the Bots screen and in `knowledge/REPORT.md`.
+- The learner decides practice trades by itself: it relearns every 10 coins and only buys when it expects a profit. The two hand-written ideas are gone.
 - A learner with two exams on coins it has never seen, and the `ideas/` folder.
 
 ## Next
@@ -55,6 +58,8 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 - 2026-12-31: The owner chose to keep and extend the Node version instead of rebuilding on Next.js.
 - 2026-12-31: The owner asked for Claude's minis to be removed. Grok Bot adds its own bots.
+- 2026-12-31: The owner wants the bot to decide by itself, without hand-written strategies. Ideas in `ideas/` need the owner's OK.
+- 2026-12-31: The owner approved connecting `knowledge/x-scout.json`. `server/scout.js` is built and stays off until its first real file has been checked. Scout reports on a coin can warn or block, never raise a score.
 - 2026-12-31: The owner approved the X attention check with the $1.50 daily cap, and asked for news, trends and tech in it. It calls xAI directly, not OpenRouter first as planned, because X search is best documented there. Grok reports facts with links, code decides. It can block a buy or sell early, never approve a refused coin or delay a stop.
 - 2026-12-31: From issue 17, the owner approved memory, history, the journal and bot records. Left out: smart wallets (no wallet data, and close to copy trading) and a second system that tunes weights (the learner already weighs every bot's score, and two tuners make lucky passes more likely).
 - 2026-12-31: Claude looked at [elizaOS](https://github.com/elizaOS/eliza), which the owner shared, and recommends not building on it. It is now a general assistant system with its own language and toolchain. Its catalog lists an Auto Trader plugin that requires a Solana private key and a Birdeye key, which breaks our paper-only rule. Its code was not reviewed.
@@ -70,6 +75,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 <!-- Date and time, phase, commands run, live data observed, and results. -->
 
+- 2026-12-31, health, loss reasons and self-deciding practice: `npm test`, 75 of 75 pass. Live after a restart: no bot or screen errors, 121 coins studied, first lesson done, nothing passed.
 - 2026-12-31, Buzz and Meta: `npm test`, 65 of 65 pass, covering the money cap, the call cap, a restart, a refused key, made-up links and hostile answers. A temporary copy ran with made-up Grok answers. **Not verified with real Grok answers: there is no key yet.**
 - 2026-12-31, memory (issue 17): `npm test`, 52 of 52 pass, including a bot that remembers through a restart and one that tries to flood its notebook. Live: 93 coins and 88 creators remembered in the first minutes, 3 creators seen more than once, 1 crash recorded, 0 bot errors.
 - 2026-12-31, review fixes (issue 16): `npm test`, 46 of 46 pass, including a bot that loops forever and one that tries to read files, write, use the network and start programs. Live: all 8 bots reported on 19 coin moments in about a minute with 0 errors, from the locked process. Creator share read for 80 live coins in 344 ms; Jupiter was silent on 52 of them, and one of those creators held 48%.

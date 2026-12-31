@@ -16,6 +16,7 @@ export function openStore(file) {
   if (!has.includes('bot')) db.exec('ALTER TABLE trades ADD COLUMN bot TEXT');
   if (!has.includes('held')) db.exec('ALTER TABLE trades ADD COLUMN held REAL');
   if (!has.includes('said')) db.exec('ALTER TABLE trades ADD COLUMN said TEXT');
+  if (!has.includes('best')) db.exec('ALTER TABLE trades ADD COLUMN best REAL');
   if (!db.prepare('PRAGMA table_info(moments)').all().some((c) => c.name === 'said')) db.exec('ALTER TABLE moments ADD COLUMN said TEXT');
   db.exec(`CREATE TABLE IF NOT EXISTS coins(mint TEXT PRIMARY KEY, sym TEXT, name TEXT, namekey TEXT, dev TEXT, born INTEGER, first INTEGER, last INTEGER, stage TEXT, guard TEXT, why TEXT, first_mcap REAL, peak_mcap REAL, low_mcap REAL, last_mcap REAL, worst2m REAL, rugged INTEGER, said TEXT);
     CREATE INDEX IF NOT EXISTS coins_dev ON coins(dev); CREATE INDEX IF NOT EXISTS coins_name ON coins(namekey);
@@ -28,7 +29,7 @@ export function openStore(file) {
     rows: db.prepare('SELECT mint,t,end,x,y,said FROM moments WHERE safe=1 ORDER BY t DESC LIMIT ?'),
     count: db.prepare('SELECT COUNT(*) n, COUNT(DISTINCT mint) coins FROM moments WHERE safe=1'),
     bySafe: db.prepare('SELECT mint,safe,y FROM moments WHERE t>?'),
-    trade: db.prepare('INSERT INTO trades(book,brain,mint,sym,icon,plan,usd,entry,exit,pct,pnl,opened,closed,why,bot,said) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'),
+    trade: db.prepare('INSERT INTO trades(book,brain,mint,sym,icon,plan,usd,entry,exit,pct,pnl,opened,closed,why,bot,said,best) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'),
     held: db.prepare('UPDATE trades SET held=? WHERE id=?'), early: db.prepare('SELECT bot,mint,pct,held FROM trades WHERE bot IS NOT NULL AND held IS NOT NULL'),
     trades: db.prepare('SELECT * FROM trades ORDER BY id DESC LIMIT ?'),
     tradesOf: db.prepare('SELECT mint,pct,opened FROM trades WHERE book=? AND brain=? ORDER BY id'),
@@ -48,7 +49,7 @@ export function openStore(file) {
     rows: (limit = 25_000) => q.rows.all(limit).reverse().map((r) => ({ mint: r.mint, t: r.t, end: r.end, x: JSON.parse(r.x), y: JSON.parse(r.y), said: r.said ? JSON.parse(r.said) : null })),
     count: () => q.count.get(),
     outcomes: (since = 0) => q.bySafe.all(since).map((r) => ({ mint: r.mint, safe: r.safe, y: JSON.parse(r.y) })),
-    addTrade: (t) => q.trade.run(t.book, t.brain, t.mint, t.sym, t.icon ?? null, t.plan, t.usd, t.entry, t.exit, t.pct, t.pnl, t.opened, t.closed, t.why, t.bot ?? null, t.said ? JSON.stringify(t.said) : null).lastInsertRowid,
+    addTrade: (t) => q.trade.run(t.book, t.brain, t.mint, t.sym, t.icon ?? null, t.plan, t.usd, t.entry, t.exit, t.pct, t.pnl, t.opened, t.closed, t.why, t.bot ?? null, t.said ? JSON.stringify(t.said) : null, t.best ?? null).lastInsertRowid,
     setHeld: (id, pct) => q.held.run(pct, id), early: () => q.early.all(),
     trades: (n = 200) => q.trades.all(n), tradesOf: (book, brain) => q.tradesOf.all(book, brain),
     /** Saves many coins at once: { mint, sym, name, dev, born, first, last, stage, guard, why, links, said, ...follow() }. */

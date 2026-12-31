@@ -2,6 +2,14 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: why it loses
+
+**Fees are most of the loss.** 167 practice trades on 54 coins: -0.6% a coin before fees and slippage, -5.8% after. A round trip costs about 5% at practice size. A trade has to rise more than that to win, so fewer and better trades matter most.
+
+**Checked and dropped:** "do not buy a coin that already lost". Repeat trades did no worse than first ones, so it is not taught.
+
+**Learning more often helps in a replay, on a small sample.** Relearning every 10 coins, judged only on later coins: every safe moment -10.8% (61 coins), the old rule -3.4% (23 coins), only when it expects a profit -1.0% (9 coins). Not proof.
+
 ## 2026-12-31, Claude: attention, news and tech check (waiting for a key)
 
 **Built:** Buzz and Meta. Their scores reach the learner like any other bot's, so they must earn their weight.

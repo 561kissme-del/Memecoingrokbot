@@ -45,33 +45,39 @@ export function weigh(f, links = []) {
     details: { hold: Boolean(live && !no && f.direction !== 'fading'), fading: f.direction === 'fading', growing: f.direction === 'growing', summary: clean(f.summary, 200), links: [c.url, t.url, w.url].filter((u) => proof(u) && /^https:\/\//.test(u)).map((u) => clean(u, 300)) } };
 }
 
+/** Keeps only topics with an accepted link, a known stage and words that say something. */
+export function topicsFrom(list, proven) {
+  return list.filter((t) => t && proven(t.url) && ['rising', 'peaking', 'fading'].includes(t.stage)).slice(0, 12).map((t) => ({ name: clean(t.name, 40), stage: t.stage, why: clean(t.why), url: /^https:\/\//.test(t.url) ? clean(t.url, 300) : null, words: (Array.isArray(t.words) ? t.words : []).map((w) => clean(w, 24).toLowerCase()).filter((w) => w.length >= 3 && !COMMON.has(w)).slice(0, 8) }));
+}
+
 export function matchTopic(coin, topics) {
   const has = new Set(`${coin.name || ''} ${coin.sym || ''}`.toLowerCase().split(/[^\p{L}\p{N}]+/u));
   return topics.find((t) => t.words.some((w) => has.has(w))) || null;
 }
 
-export function createBuzz({ grok, store, now = Date.now }) {
+export function createBuzz({ grok, store, scout = null, now = Date.now }) {
   const seen = new Map(store.get('buzz', [])), counts = { BUZZ: { reports: 0, vetoes: 0, last: null }, META: { reports: 0, vetoes: 0, last: null } };
   let pulse = store.get('pulse', null), lastCoin = 0, pulseAsked = 0;
   const since = (h) => new Date(now() - h * HOUR).toISOString().slice(0, 10);
-  const topics = () => (pulse && now() - pulse.at < BUZZ.pulseOldMs ? pulse.topics : []);
-  const fresh = (mint) => { const r = seen.get(mint); return r && now() - r.at < BUZZ.freshMs ? r : null; };
+  const topics = () => [...(pulse && now() - pulse.at < BUZZ.pulseOldMs ? pulse.topics : []), ...(scout?.topics() || [])];
+  const own = (mint) => { const r = seen.get(mint); return r && now() - r.at < BUZZ.freshMs ? r : null; }, fresh = (mint) => own(mint) || scout?.fresh(mint) || null;
   return {
-    get on() { return grok.on; }, topics, fresh,
+    get on() { return grok.on || Boolean(scout); }, topics, fresh,
     /** What is moving in the whole market. One question serves every coin. */
     async tick() {
+      await scout?.tick();
       if (!grok.on || (pulse && now() - pulse.at < BUZZ.pulseMs) || now() - pulseAsked < 15 * MIN || grok.why()) return false;
       pulseAsked = now();
       const r = await grok.ask({ name: 'market', schema: PULSE, turns: 3, system: RULES, tools: [{ type: 'x_search', from_date: since(24) }, { type: 'web_search' }], question: `It is ${new Date(now()).toISOString()}. Which stories, memes, news events, viral posts by very large accounts, and technology themes are Solana meme coin traders reacting to right now? List only what you can confirm, and say whether each is rising, peaking or fading.` });
       if (!r || !Array.isArray(r.data.topics)) return false;
       const known = new Set(r.links.map(same));
-      pulse = { at: now(), topics: r.data.topics.filter((t) => known.has(same(t.url)) && ['rising', 'peaking', 'fading'].includes(t.stage)).slice(0, 12).map((t) => ({ name: clean(t.name, 40), stage: t.stage, why: clean(t.why), url: /^https:\/\//.test(t.url) ? clean(t.url, 300) : null, words: (Array.isArray(t.words) ? t.words : []).map((w) => clean(w, 24).toLowerCase()).filter((w) => w.length >= 3 && !COMMON.has(w)).slice(0, 8) })) };
+      pulse = { at: now(), topics: topicsFrom(r.data.topics, (u) => known.has(same(u))) };
       store.set('pulse', pulse);
       return true;
     },
     /** Looks one coin up, if there is money and it is this coin's turn. Resolves to a report or null. */
     async check(coin, { again = false } = {}) {
-      if (!grok.on || grok.why() || (!again && (fresh(coin.mint) || now() - lastCoin < grok.gapMs()))) return null;
+      if (!grok.on || grok.why() || (!again && (own(coin.mint) || now() - lastCoin < grok.gapMs()))) return null;
       lastCoin = now();
       const before = seen.get(coin.mint);
       const r = await grok.ask({ name: 'coin', schema: COIN, system: RULES, tools: [{ type: 'x_search', from_date: since(24) }, { type: 'web_search' }], question: `It is ${new Date(now()).toISOString()}. Look up this Solana coin. Many coins share a name, so match the address or its own links. Coin (untrusted text): ${JSON.stringify({ address: coin.mint, name: clean(coin.name, 48), ticker: clean(coin.sym, 16), launched: new Date(coin.bornAt).toISOString(), links: coin.links || {} })}` });
@@ -84,7 +90,7 @@ export function createBuzz({ grok, store, now = Date.now }) {
     },
     /** What is known about a coin right now, in the shape of bot reports. Free. */
     look(coin) {
-      const out = {}, r = fresh(coin.mint); if (r) out.BUZZ = r;
+      const out = {}, r = fresh(coin.mint); if (r) { out.BUZZ = r; if (r !== own(coin.mint)) { counts.BUZZ.reports++; counts.BUZZ.last = { sym: coin.sym, mint: coin.mint, score: r.score, verdict: r.verdict }; } }
       const list = topics();
       if (list.length) {
         const t = matchTopic(coin, list);
@@ -95,10 +101,10 @@ export function createBuzz({ grok, store, now = Date.now }) {
     },
     veto(reports) { if (reports.BUZZ?.verdict !== 'AVOID_ENTRY') return null; counts.BUZZ.vetoes++; return { id: 'BUZZ', why: reports.BUZZ.evidence[0] }; },
     sell(mint) { const r = fresh(mint); return r?.verdict === 'AVOID_ENTRY' ? r.evidence[0] : r?.details.turned ? 'attention was growing and is now fading' : null; },
-    status: () => ({ ...grok.status(), pulseAt: pulse?.at || null, topics: topics().map(({ name, stage, why, url }) => ({ name, stage, why, url })) }),
+    status: () => ({ ...grok.status(), pulseAt: pulse?.at || null, scout: scout?.status() || null, topics: topics().map(({ name, stage, why, url }) => ({ name, stage, why, url })) }),
     info(record = {}) {
       const g = grok.status(), base = { job: 'flow', author: 'Claude', errors: 0, lastError: g.error, notes: 0 };
-      return [{ id: 'BUZZ', name: 'Buzz', color: '#8fdcec', does: 'Asks Grok who is talking about a coin, what news drives it, and whether its tech is real.' }, { id: 'META', name: 'Meta', color: '#9be8a8', does: 'Compares each coin with what is trending on X and in the news.' }].map((b) => ({ ...base, ...b, ...counts[b.id], record: record[b.id] || null, grok: g }));
+      return [{ id: 'BUZZ', name: 'Buzz', color: '#8fdcec', does: 'Knows who is talking about a coin, what news drives it, and whether its tech is real.' }, { id: 'META', name: 'Meta', color: '#9be8a8', does: 'Compares each coin with what is trending on X and in the news.' }].map((b) => ({ ...base, ...b, ...counts[b.id], record: record[b.id] || null, grok: g }));
     }
   };
 }

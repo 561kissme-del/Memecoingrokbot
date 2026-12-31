@@ -65,6 +65,14 @@ function show(s) {
       : `${b.champion.name} is trading. Live: ${b.live.coins ? `${pct(b.live.avg)} a coin over ${b.live.coins} of ${b.live.need} coins, ${b.live.proven ? 'proven' : 'not proven yet'}` : 'no finished trades yet'}.`);
   fact('f-practice', s.practice); fact('f-flip', s.flip); fact('f-refused', s.refused);
 
+  const h = s.health, hb = $('health');
+  if (h) {
+    text(hb.querySelector('b'), `${h.v}%`); hb.querySelector('i i').style.transform = `scaleX(${h.v / 100})`; hb.setAttribute('aria-valuenow', h.v); hb.dataset.low = h.v <= 25;
+    hb.title = `A win adds 1%, a loss takes 1%. ${h.won} won and ${h.lost} lost since ${new Date(h.since).toLocaleString()}, practice included. It counts wins, not money, and never decides a trade.`;
+    if (drawn !== null && drawn !== h.v) { const n = el('em', h.v > drawn ? 'win' : 'loss', `${h.v > drawn ? '+' : '\u2212'}${Math.abs(h.v - drawn)}%`); hb.append(n); n.addEventListener('animationend', () => n.remove()); }
+    drawn = h.v;
+  }
+
   const f = s.feed;
   $('feed').classList.toggle('on', f.live);
   text($('feed').lastElementChild, f.live ? `${f.watching} coins, each read every ${((f.cycleMs || 1000) / 1000).toFixed(1)} s, ${f.streaming} streamed live` : `No live prices${f.error ? `: ${f.error}` : ''}`);
@@ -89,7 +97,7 @@ function show(s) {
   text($('n-brain'), s.studying ? 'Studying' : `${b.coins.toLocaleString()} coins studied`);
   $('bar').style.transform = `scaleX(${Math.max(0, Math.min(1, (b.coins - b.last) / (b.next - b.last)))})`;
   const newest = b.lessons.at(-1);
-  text($('b-note'), !newest ? `First lesson at ${b.first} coins` : `${b.candidate ? `${b.candidate.name} is facing the second exam. Last first exam` : newest.first || newest.passed ? 'Passed the last exam' : 'Failed the last exam'}: ${newest.coins ? `${pct(newest.avg)} a coin, coin flip ${pct(newest.flip)}` : 'found nothing worth buying'}. Next at ${b.next} coins.`);
+  text($('b-note'), !newest ? `First lesson at ${b.first} coins` : `${b.candidate ? `${b.candidate.name} is facing the second exam. Last first exam` : newest.first || newest.passed ? 'Passed the last exam' : 'Failed the last exam'}: ${newest.coins ? `${pct(newest.avg)} a coin, coin flip ${pct(newest.flip)}` : 'found nothing worth buying'}. Next exam at ${b.next} coins.`); $('b-note').title = 'It relearns every 10 coins and only makes a practice buy when it expects a profit after fees.';
   const big = Math.max(5, ...b.lessons.map((l) => Math.abs(l.avg)));
   list($('exams'), b.lessons, (l) => l.at, () => el('i'), (n, l) => {
     const h = Math.max(2, (Math.abs(l.avg) / big) * 21); n.title = `${new Date(l.at).toLocaleString()}: ${pct(l.avg)} on ${l.coins} unseen coins`;
@@ -123,8 +131,14 @@ function drawCrew() {
   if (view !== 'crew' || !S) return;
   const m = S.memory, mem = [['Coins remembered', m.seen], ['Creators', m.creators], ['Creators seen again', m.repeatCreators], ['Crashed in 2 minutes', m.rugs]];
   list($('memory'), mem, (v) => v[0], (v) => el('div', '', el('dt', '', v[0]), el('dd')), (n, v) => text(n.lastChild, v[1].toLocaleString('en-US')));
-  const g = S.grok, GROK = { nokey: 'Off until you add a Grok key to the .env file.', stopped: `Stopped: ${g?.error}.`, spent: 'Today\u2019s budget is used up. It starts again at midnight UTC.' };
-  if (g) text($('grokline'), `${GROK[g.state] || (g.error ? `Last call failed: ${g.error}` : g.pulseAt ? `Checked ${ago(Date.now() - g.pulseAt)} ago.` : 'Checking soon.')}${g.on ? ` $${g.usd.toFixed(2)} of $${g.maxUsd.toFixed(2)} used today.` : ''}`);
+  const g = S.grok, GROK = { nokey: '', stopped: `Stopped: ${g?.error}.`, spent: 'Today\u2019s budget is used up. It starts again at midnight UTC.' };
+  const L = S.losses;
+  if (L) {
+    text($('feeline'), L.trades ? `Before fees and slippage: ${pct(L.before)} a coin. After them: ${pct(L.after)}. ${L.lost} of ${L.trades} trades lost.` : 'No finished trades yet.');
+    list($('reasons'), L.reasons, (x) => x.id, () => el('li', '', el('b'), el('i', '', el('i')), el('span'), el('em')), (n, x) => { text(n.children[0], x.text); const i = n.children[1].firstChild; i.className = 'down'; i.style.transform = `scaleX(${x.share})`; text(n.children[2], `${Math.round(x.share * 100)}%`); n.children[2].title = 'Share of everything lost'; text(n.children[3], `${x.trades} trade${x.trades === 1 ? '' : 's'}`); });
+  }
+  const sc = g?.scout, from = !sc ? (g?.on ? '' : 'Waiting for Grokbot\u2019s first results from X.') : sc.at ? `Grokbot searched X ${ago(Date.now() - sc.at)} ago${sc.old ? ', too old to use' : ''}. ` : `${sc.error || 'Asking Grokbot'}. `;
+  if (g) text($('grokline'), `${from}${GROK[g.state] ?? (g.error ? `Last call failed: ${g.error}` : g.pulseAt ? `Checked ${ago(Date.now() - g.pulseAt)} ago.` : 'Checking soon.')}${g.on ? ` $${g.usd.toFixed(2)} of $${g.maxUsd.toFixed(2)} used today.` : ''}`);
   list($('topics'), g?.topics || [], (x) => x.name, () => el('li', '', el('b'), el('em'), el('span')), (n, x) => { text(n.children[0], x.name); text(n.children[1], x.stage); n.children[1].dataset.s = x.stage; text(n.children[2], x.why); });
   for (const c of S.crew) {
     const n = document.querySelector(`[data-bot="${c.id}"]`), r = c.record; if (!n) continue;
@@ -136,13 +150,13 @@ function drawCrew() {
       text(b, word[0].toUpperCase() + word.slice(1)); bar.firstChild.style.transform = `scaleX(${Math.abs(x.avg) / big})`; bar.firstChild.className = x.avg >= 0 ? 'up' : 'down';
       text(val, pct(x.avg)); val.className = x.avg >= 0 ? 'win' : 'loss'; text(k, `${x.coins} coin${x.coins === 1 ? '' : 's'}`);
     });
-    const e = r?.early, parts = [c.grok && !c.grok.on ? 'Waiting for a Grok key.' : v.length ? null : 'No finished coins yet.', c.vetoes ? `Said no to a buy ${c.vetoes} time${c.vetoes === 1 ? '' : 's'}.` : null,
+    const e = r?.early, parts = [c.grok && !v.length ? 'Uses what Grokbot finds on X. No finished coins yet.' : v.length ? null : 'No finished coins yet.', c.vetoes ? `Said no to a buy ${c.vetoes} time${c.vetoes === 1 ? '' : 's'}.` : null,
       e?.trades ? `Selling early made ${pct(e.sold)} a coin, holding ${pct(e.held)} (${e.coins} coins).` : null, c.notes ? `${c.notes} notes in memory.` : null, c.errors ? `${c.errors} error${c.errors === 1 ? '' : 's'}: ${c.lastError}` : null];
     text(n.querySelector('.note'), parts.filter(Boolean).join(' '));
   }
 }
 
-let seated = null;
+let seated = null, drawn = null;
 function seats(crew) {
   const key = JSON.stringify(crew.map((c) => [c.id, c.job, c.color]));
   crew.forEach((c) => { const n = document.querySelector(`[data-mini="${c.id}"]`); if (n) n.title = `${c.name}: ${c.does}${c.record?.early?.trades ? ` Early sales: ${pct(c.record.early.sold)} a coin, ${pct(c.record.early.held)} if held (${c.record.early.coins} coins).` : ''}${c.last ? ` Last: ${c.last.sym} ${c.last.score}/10, ${c.last.verdict}.` : ''}${c.lastError ? ` Error: ${c.lastError}` : ''}`; });
@@ -161,7 +175,7 @@ function fact(id, v) {
   box.dataset.k = `${n}:${v.avg}`; box.className = n ? tone(v.avg) : '';
   box.replaceChildren(n ? pct(v.avg) : '-', el('small', '', `a coin, ${n} coins`));
 }
-function lastSale(t) { icon($('c-icon'), t); text($('c-sym'), t.sym); text($('c-why'), `${t.book === 'practice' ? 'Practice, ' : ''}${{ stop: 'hit the stop', target: 'reached the target', trail: 'fell from its high', time: 'time was up', bot: 'a mini bot said sell' }[t.why]} after ${ago(t.held)}`); text($('c-pct'), pct(t.pct)); $('c-pct').className = tone(t.pct); }
+function lastSale(t) { icon($('c-icon'), t); text($('c-sym'), t.sym); text($('c-why'), `${t.book === 'practice' ? 'Practice, ' : ''}${{ stop: 'hit the stop', target: 'reached the target', trail: 'fell from its high', time: 'time was up', bot: 'a mini bot said sell' }[t.why]} after ${ago(t.held)}${t.reason ? `. ${t.reason}` : ''}`); $('c-why').title = $('c-why').textContent; text($('c-pct'), pct(t.pct)); $('c-pct').className = tone(t.pct); }
 
 // ---- things that just happened
 const byMint = (box, mint) => [...$(box).children].find((n) => n.dataset.mint === mint) || $(box).firstElementChild || $(box);

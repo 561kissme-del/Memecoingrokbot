@@ -107,3 +107,32 @@ test('real news gives a practice trade more time, and the stop still works', asy
   const d = desk({ champion: null, buzz: buzzing({ report: said('HOT', { hold: true }) }) }); await d.ready();
   const o = d.engine.snapshot().open; if (o.length) { assert.equal(d.store.get('open')?.length || 0, 0); assert.equal(o[0].plan, 'Runner'); d.price(1e-6, 3); d.price(5e-7, 4); assert.equal(d.engine.snapshot().open.length, 0); assert.equal(d.store.trades()[0].why, 'stop'); } else assert.fail('no practice trade was made');
 });
+test('health drops 1 for a loss, gains 1 for a win, stays within 0 and 100, and survives a restart', async () => {
+  const lose = async (store) => { const d = desk({ store }); await d.ready(); d.price(1e-6, 3); d.price(1e-9, 4); return d; }, win = async (store) => { const d = desk({ store }); await d.ready(); d.price(1e-6, 3); d.price(2.5e-6, 4); return d; };
+  let d = await lose(); assert.equal(d.engine.snapshot().health.v, 99); d.engine.stop();
+  assert.equal(desk({ store: d.store }).engine.snapshot().health.v, 99);
+  d = await win(); assert.deepEqual([d.engine.snapshot().health.v, d.engine.snapshot().health.won], [100, 1]);
+  const s = openStore(':memory:'); s.set('health', { v: 0, won: 0, lost: 100 }); assert.equal((await lose(s)).engine.snapshot().health.v, 0);
+  const u = openStore(':memory:'); u.set('health', { v: 40, won: 0, lost: 60 }); assert.equal((await win(u)).engine.snapshot().health.v, 41);
+});
+test('practice does not go straight back into the same coin, not even after a restart', async () => {
+  const d = desk({ champion: null }); await d.ready(); assert.equal(d.engine.snapshot().open.length, 1);
+  d.price(1.05e-6, 3); d.price(4e-7, 4); assert.equal(d.store.trades()[0].why, 'stop'); assert.ok(d.store.trades()[0].best >= 0);
+  const again = async (e) => { for (let i = 0; i < 5; i++) { e.price(4e-7, 59); e.price(4.4e-7 + i * 4e-8, 3); await e.engine.audits(); e.engine.readTape(); await new Promise((r) => setTimeout(r, 10)); } return e.engine.snapshot().open.length; };
+  assert.equal(await again(d), 0); d.engine.stop();
+  const r = desk({ champion: null, store: d.store }); await r.ready(); assert.equal(r.engine.snapshot().open.length, 0);
+});
+const model = (base, threshold) => ({ kind: 'model', id: 'own', name: 'Learned model', threshold, models: Object.fromEntries(['scalp', 'swing', 'runner'].map((p) => [p, { base, rate: 0.1, trees: [] }])) });
+test('once it has learned, it stays out when it expects a loss', async () => {
+  for (const [base, threshold, bought] of [[-5, -11, 0], [-5, null, 0], [3, -11, 1], [3, 4, 0]]) {
+    const store = openStore(':memory:'); store.set('student', model(base, threshold)); const d = desk({ champion: null, store }); await d.ready(); assert.equal(d.engine.snapshot().open.length, bought, `${base} ${threshold}`);
+  }
+});
+test('it relearns between exams without being graded', async () => {
+  const store = openStore(':memory:'), names = ['age', 'mcap', 'ret10', 'ret30'];
+  for (let i = 0; i < 131; i++) store.addMoment({ mint: `c${i}`, sym: 'c', t: i * 1000, end: i * 1000 + 500, safe: true, x: Object.fromEntries(names.map((f, j) => [f, (i * (j + 3)) % 17])), y: { scalp: i % 9 - 4, swing: i % 7 - 3, runner: i % 5 - 2 }, said: null });
+  store.set('lastLessonCoins', 120); store.set('student', model(-5, null));
+  const d = desk({ champion: null, store }); assert.equal(d.engine.relearn(), true);
+  for (let i = 0; i < 100 && d.engine.snapshot().studying; i++) await new Promise((r) => setTimeout(r, 20));
+  assert.notEqual(store.get('student').id, 'own'); assert.equal(store.lessons(5).length, 0); assert.equal(store.get('candidate') ?? null, null); assert.equal(d.engine.relearn(), false); d.engine.stop();
+});
