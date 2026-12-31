@@ -1,5 +1,5 @@
 // NARRATIVE (seat: flow). Is the story one people will repeat, or a copy?
-// Judges the name, ticker, theme and links, and spots copies of coins seen earlier in this run.
+// Judges the name, ticker, theme and links, and spots copies of coins seen in the last six hours, across restarts.
 // It only reads the coin's own text and links. It does not check X or the news.
 
 const THEMES = {
@@ -14,13 +14,30 @@ const THEMES = {
 // Words that usually mean a quick copy or a throwaway launch.
 const LOW_EFFORT = ['test', 'testing', 'copy', 'clone', 'fake', 'scam', 'rug', 'asdf', 'aaa', 'xxx'];
 
-const seen = new Map(); // mint -> { key, links: [..], at }
-const MAX_SEEN = 3000;
+const local = new Map(); // only for direct calls without the app's notebook
+const localBook = {
+  list: (prefix) => [...local].filter(([k]) => k.startsWith(prefix)).map(([key, value]) => ({ key, value })),
+  set: (k, v) => { local.delete(k); local.set(k, v); },
+  delete: (k) => local.delete(k)
+};
+const MAX_SEEN = 1000;
 const REMEMBER_MS = 6 * 3600_000;
 
+// Short fingerprints keep names and links inside the notebook's size limit.
+function fingerprint(s) {
+  let a = 0x811c9dc5, b = 0x9e3779b9;
+  const str = String(s);
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    a = Math.imul(a ^ c, 0x01000193);
+    b = Math.imul(b ^ c, 0x85ebca6b);
+    b ^= b >>> 13;
+  }
+  return `${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`;
+}
+const coinKey = (mint) => (`c:${mint}`.length <= 100 ? `c:${mint}` : `h:${fingerprint(mint)}`);
+
 const words = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
-// A loose key so "Doge Coin", "dogecoin" and "DOGE-COIN" count as the same name.
-const keyOf = (coin) => `${coin.name || ''} ${coin.sym || ''}`.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const nameKey = (coin) => String(coin.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 export function themeOf(coin) {
@@ -37,11 +54,16 @@ function linkList(links) {
   return ['x', 'web', 'telegram'].map((k) => [k, typeof l[k] === 'string' ? l[k].trim().toLowerCase().replace(/\/+$/, '') : '']).filter(([, v]) => v);
 }
 
-function remember(coin, key, links, now) {
-  seen.delete(coin.mint);
-  seen.set(coin.mint, { key, name: nameKey(coin), links: links.map(([, v]) => v), at: now });
-  for (const [m, v] of seen) if (now - v.at > REMEMBER_MS) seen.delete(m);
-  while (seen.size > MAX_SEEN) seen.delete(seen.keys().next().value);
+function remember(book, entries, own, coin, links, now) {
+  const live = [];
+  for (const e of entries) {
+    const v = e.value;
+    if (e.key !== own && (!Array.isArray(v) || typeof v[2] !== 'number' || now - v[2] > REMEMBER_MS)) book.delete(e.key);
+    else if (e.key !== own) live.push(e);
+  }
+  for (const e of live.slice(0, Math.max(0, live.length - (MAX_SEEN - 1)))) book.delete(e.key);
+  const name = nameKey(coin);
+  book.set(own, [name ? fingerprint(name) : '', links.map(([, v]) => fingerprint(v)), now], { ttlMs: REMEMBER_MS });
 }
 
 export default {
@@ -52,7 +74,7 @@ export default {
   does: 'Judges whether the name, theme and links make a story people will repeat, and spots copies.',
   author: 'Grok Bot',
 
-  review({ coin, now }) {
+  review({ coin, now, memory }) {
     if (!coin || typeof coin !== 'object') return null;
     const name = String(coin.name || '').trim(), sym = String(coin.sym || '').trim();
     if ((!name && !sym) || sym === '?') return null; // no name yet, nothing to judge
@@ -74,16 +96,21 @@ export default {
     if (/^(.)\1+$/.test(nameKey(coin)) || /^\d+$/.test(nameKey(coin))) { score -= 1.5; evidence.push('name is repeated letters or only numbers'); }
 
     // Copies: another coin seen earlier with the same name, or reusing the same links.
-    const key = keyOf(coin), nk = nameKey(coin);
+    const nk = nameKey(coin);
+    const book = memory || localBook;
+    const own = coinKey(coin.mint);
+    const entries = book.list('');
+    const namePrint = nk ? fingerprint(nk) : '';
+    const linkPrints = links.map(([, u]) => fingerprint(u));
     let copy = null, sharedLink = null;
-    for (const [mint, v] of seen) {
-      if (mint === coin.mint) continue;
-      if (!copy && nk && v.name === nk) copy = mint;
-      if (!sharedLink && links.some(([, u]) => v.links.includes(u))) sharedLink = mint;
+    for (const { key, value: v } of entries) {
+      if (key === own || !Array.isArray(v) || typeof v[2] !== 'number' || t - v[2] > REMEMBER_MS) continue;
+      if (!copy && namePrint && v[0] === namePrint) copy = key;
+      if (!sharedLink && Array.isArray(v[1]) && linkPrints.some((u) => v[1].includes(u))) sharedLink = key;
     }
     if (copy) { score -= 3; evidence.push('same name as another coin seen earlier, likely a copy'); }
     if (sharedLink) { score -= 2; evidence.push('reuses a link from another coin seen earlier'); }
-    remember(coin, key, links, t);
+    remember(book, entries, own, coin, links, t);
 
     score = Math.max(0, Math.min(10, score));
     let verdict = score >= 7 ? 'HOT' : score >= 4 ? 'MODERATE' : 'WEAK';
