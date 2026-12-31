@@ -52,6 +52,6 @@ Put a JSON file in `ideas/`:
 
 ## Map
 
-- `server/feed.js` live prices. `engine.js` the working day. `guard.js` safety. `features.js` measurements. `sim.js` one pretend trade. `learner.js` lessons and exams. `crew.js` holds the rules for the mini bots, `crew-host.js` runs them in a locked process (`crew-child.js`). `memory.js` is each bot's notebook. `history.js` and `store.js` remember coins, creators, names and links. `strategy.js` loads the limits. `risk.js` is the last gate before a buy. `report.js` writes the knowledge.
+- `server/feed.js` live prices. `engine.js` the working day. `guard.js` safety. `features.js` measurements. `sim.js` one pretend trade. `learner.js` lessons and exams. `crew.js` holds the rules for the mini bots, `crew-host.js` runs them in a locked process (`crew-child.js`). `grok.js` is the only door to paid Grok calls and holds the daily cap. `buzz.js` checks attention, news, trends and tech. `memory.js` is each bot's notebook. `history.js` and `store.js` remember coins, creators, names and links. `strategy.js` loads the limits. `risk.js` is the last gate before a buy. `report.js` writes the knowledge.
 - `public/bots.js` draws Grokbot and its mini bots. `public/app.js` fills the screen. Arms move only for real events.
 - `data/` is the local memory (SQLite), not in git.

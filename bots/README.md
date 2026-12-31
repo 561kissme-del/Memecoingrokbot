@@ -51,6 +51,8 @@ export default {
 - `history`: what the app remembers from **other** coins. Any part is `null` when there is nothing to look up.
   - `creator`: `{ seen, rugs, migrated, bestPeak, coins }`, where `coins` holds the creator's last 5 (`sym`, `name`, `rugged`, `stage`, `peakMcap`, `lastMcap`, `firstSeen`)
   - `sameName` and `sameLink`: `{ seen, rugs, migrated, bestPeak }` for coins first seen before this one was launched
+- `trends`: what is moving on X and in the news, `[{ name, stage, words, why, url }]`, with `stage` rising, peaking or fading. Empty without a Grok key.
+- `attention`: Buzz's report on this coin (`score`, `verdict`, `evidence`, `details`), or `null`. Most coins have none, because each lookup costs money.
 - `memory`: your bot's own notebook, see below
 - `reports`: what the others said. Filled only for bots with `last: true`.
 

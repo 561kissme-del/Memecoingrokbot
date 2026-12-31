@@ -2,6 +2,12 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: attention, news and tech check (waiting for a key)
+
+**Built:** Buzz and Meta. Their scores reach the learner like any other bot's, so they must earn their weight.
+
+**Limits to remember:** X search is billed per post ($5 per 1,000), so $1.50 a day probably buys a dozen or so lookups. That is a guess until the first real calls. An answer takes a while, so it counts from a coin's next look. The longest plan holds 20 minutes, so this cannot wait hours for news. A single tweet is not seen the second it is posted.
+
 ## 2026-12-31, Claude: memory, trade journal and the Bots screen
 
 **Built:** each bot has a notebook that survives restarts, the app remembers every coin with its creator and what happened, and each trade keeps every bot's verdict. How to use it: `bots/README.md`.

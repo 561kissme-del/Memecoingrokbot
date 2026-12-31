@@ -3,8 +3,10 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PORT } from './config.js';
+import { createBuzz } from './buzz.js';
 import { loadCrew } from './crew-host.js';
 import { createEngine } from './engine.js';
+import { createGrok } from './grok.js';
 import { loadIdeas } from './ideas.js';
 import { writeReport } from './report.js';
 import { openStore } from './store.js';
@@ -13,12 +15,16 @@ import { loadStrategy } from './strategy.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
+if (fs.existsSync(path.join(ROOT, '.env'))) process.loadEnvFile(path.join(ROOT, '.env'));
 const store = openStore(process.env.GROKBOT_DB || path.join(ROOT, 'data', 'grokbot.db'));
 const KNOWLEDGE = process.env.GROKBOT_KNOWLEDGE || path.join(ROOT, 'knowledge');
 const report = () => { try { writeReport(KNOWLEDGE, engine.report()); } catch (e) { console.error('[report]', e.message); } };
 const strategy = loadStrategy(path.join(ROOT, 'strategy')), crew = await loadCrew(process.env.GROKBOT_BOTS || path.join(ROOT, 'bots'), { notebook: store.notebook });
 [...strategy.problems, ...crew.problems].forEach((p) => console.error(`[setup] ${p}`));
-const engine = createEngine({ store, strategy, crew, getIdeas: () => loadIdeas(path.join(ROOT, 'ideas'), store), onLesson: () => setTimeout(report, 3000) });
+const wish = Number(process.env.GROK_DAILY_USD), { dailyLlmMaxUsd, dailyLlmMaxCalls } = strategy.limits;
+const grok = createGrok({ key: (process.env.XAI_API_KEY || '').trim(), store, maxUsd: wish >= 0 && process.env.GROK_DAILY_USD ? Math.min(wish, dailyLlmMaxUsd) : dailyLlmMaxUsd, maxCalls: dailyLlmMaxCalls, model: process.env.GROK_MODEL || 'grok-4.7' });
+delete process.env.XAI_API_KEY; // nothing else needs it
+const engine = createEngine({ store, buzz: createBuzz({ grok, store }), strategy, crew, getIdeas: () => loadIdeas(path.join(ROOT, 'ideas'), store), onLesson: () => setTimeout(report, 3000) });
 const screens = new Set();
 
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };

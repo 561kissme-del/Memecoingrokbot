@@ -2,6 +2,7 @@
 // Grokbot's own mini bots sit at these desks. They live in /bots and are run by crew.js.
 import { Worker } from 'node:worker_threads';
 import { BOOK, FEED, LEARN, MOMENT, PLANS, PLAN_IDS } from './config.js';
+import { BUZZ, noBuzz } from './buzz.js';
 import { createCrew, earlyOf, recordOf } from './crew.js';
 import { follow } from './history.js';
 import { createFeed, jup, mintFacts, sellQuote } from './feed.js';
@@ -15,7 +16,7 @@ import { WSOL } from './solana.js';
 const round = (v, d = 2) => (v === null || v === undefined ? null : Math.round(v * 10 ** d) / 10 ** d);
 const day = (t) => new Date(t).toISOString().slice(0, 10);
 
-export function createEngine({ store, getIdeas, onLesson = () => {}, now = () => Date.now(), makeFeed = createFeed, ask = jup, chainFacts = mintFacts, quote = sellQuote, strategy, crew = createCrew() }) {
+export function createEngine({ store, getIdeas, onLesson = () => {}, now = () => Date.now(), makeFeed = createFeed, ask = jup, chainFacts = mintFacts, quote = sellQuote, strategy, crew = createCrew(), buzz = noBuzz }) {
   const coins = new Map();
   const events = [];
   let seq = store.get('seq', 0), sol = { usd: 0, at: 0 }, studying = false, lastPractice = 0, worker = null;
@@ -133,15 +134,23 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       for (const k in x) x[k] = round(x[k], 4);
       if (!safe) { study(c, x, safe); continue; }
       say('flow', 'read', c, `${c.sym}: ${Math.round(x.buyShare30 * 100)}% of the last 30 s was buying`, { v: round(x.buyShare30, 2) });
-      if (!crew.size) { study(c, x, safe); think(c, x, null); continue; }
-      crew.review(inputFor(c, x)).then(({ reports, veto }) => { // the clock starts after the bots have answered, so slow bots pay for being slow
+      if (!crew.size && !buzz.on) { study(c, x, safe); think(c, x, null); continue; }
+      crew.review(inputFor(c, x)).then(({ reports, veto: no }) => {
+        const extra = buzz.look(c), veto = no || buzz.veto(extra);
+        Object.assign(reports, extra); // the clock starts after the bots have answered, so slow bots pay for being slow
         for (const [id, rep] of Object.entries(reports)) x[`bot:${id}`] = rep.score;
         c.reports = reports;
         c.said = Object.fromEntries(Object.entries(reports).map(([id, rep]) => [id, rep.verdict]));
         study(c, x, safe, c.said);
         think(c, x, veto);
+        if (!veto && x.mcap >= BUZZ.minMcap && x.buyShare30 > 0.5) lookUp(c);
       }).catch((e) => console.error('[crew]', e));
     }
+  }
+  /** Asks Grok about a coin. The answer takes a while, so it counts from the coin's next look onwards. */
+  async function lookUp(c, again = false) {
+    const r = await buzz.check({ mint: c.mint, name: c.name, sym: c.sym, bornAt: c.bornAt, links: c.audit?.links }, { again });
+    if (r) say('flow', 'buzz', c, `${c.sym} on X: ${r.evidence[0] || r.details.summary || 'nothing found'}`);
   }
   function study(c, x, safe, said = null) {
     if (c.taken >= MOMENT.maxPerCoin || coins.get(c.mint) !== c || c.lost) return;
@@ -153,7 +162,8 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const inputFor = (c, x, trade = null) => ({
     coin: { mint: c.mint, sym: c.sym, name: c.name, stage: stage(c), progress: c.migrated ? 100 : c.progress ?? null, ageMinutes: (now() - c.bornAt) / 60_000, links: c.audit?.links || {} },
     now: now(), solUsd: sol.usd, features: x, audit: c.audit, prices: c.s.slice(-600).map((v) => ({ t: v.t, price: v.p, sol: v.l })), trade,
-    history: store.history({ mint: c.mint, dev: c.dev, name: c.name, links: c.audit?.links, first: Math.min(c.firstAt, c.bornAt) })
+    history: store.history({ mint: c.mint, dev: c.dev, name: c.name, links: c.audit?.links, first: Math.min(c.firstAt, c.bornAt) }),
+    attention: buzz.fresh(c.mint), trends: buzz.topics()
   });
 
   // ---- trader
@@ -181,6 +191,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     // Practice follows the newest student. Before the first lesson it buys coins with more buying than selling.
     const e = student && Number.isFinite(student.threshold) ? decide(student, x) : { buy: x.buyShare30 > 0.6 && x.ret30 > 0, plan: 'swing' };
     if (!e.buy) return;
+    if (!student && c.reports?.BUZZ?.details.hold) e.plan = 'runner'; // real news behind it: practise giving it more time
     lastPractice = now();
     if (await sellable(c, BOOK.practiceSol)) buy(c, e.plan, 'practice', BOOK.practiceSol, student?.id || 'starter');
   }
@@ -197,13 +208,14 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   }
   let watching = false;
   async function watchHeld() { // bots with watch() look at every held coin
-    if (watching || !crew.size) return;
+    if (watching || (!crew.size && !buzz.on)) return;
     watching = true;
     try {
       for (const o of [...open]) {
         const c = coins.get(o.mint);
         if (!c?.audit || !c.s.length || o.sim.entry === null || o.sim.sellAt !== null) continue;
-        const out = await crew.watch(inputFor(c, featuresOf(c, now(), sol.usd), { pct: worth(o), heldSeconds: (now() - o.sim.openedAt) / 1000, plan: o.planId }));
+        if (buzz.on && !o.asked && now() - o.sim.openedAt > BUZZ.recheckMs) { o.asked = true; lookUp(c, true); }
+        const news = buzz.sell(c.mint), out = news ? { id: 'BUZZ', why: news } : await crew.watch(inputFor(c, featuresOf(c, now(), sol.usd), { pct: worth(o), heldSeconds: (now() - o.sim.openedAt) / 1000, plan: o.planId }));
         if (out && o.sim.sellAt === null) { o.held = structuredClone(o.sim); o.sim.why = 'bot'; o.by = out.id; o.sim.sellAt = now() + 1000; }
       }
     } finally { watching = false; }
@@ -343,7 +355,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     slowAt = now();
     const n = store.count(), lessons = store.lessons(24), recent = store.trades(160);
     if (now() - heavyAt > 20_000) { heavyAt = now(); outcomes = store.outcomes(now() - 24 * 3600_000); }
-    if (crew.size && now() - recordAt > 60_000) { recordAt = now(); const rows = store.rows(8000), early = store.early(); records = Object.fromEntries(crew.bots.map((b) => [b.id, { ...recordOf(rows, b.id, stats), early: earlyOf(early, b.id, stats) }])); }
+    if ((crew.size || buzz.on) && now() - recordAt > 60_000) { recordAt = now(); const rows = store.rows(8000), early = store.early(); records = Object.fromEntries([...crew.bots, ...buzz.info()].map((b) => [b.id, { ...recordOf(rows, b.id, stats), early: earlyOf(early, b.id, stats) }])); }
     const avg = (want) => { const s = stats(outcomes.filter((o) => Boolean(o.safe) === want).map((o) => ({ mint: o.mint, pct: PLAN_IDS.reduce((a, p) => a + o.y[p], 0) / PLAN_IDS.length }))); return { coins: s.coins, avg: round(s.avg, 1) }; };
     const flip = avg(true), live = champion ? proof(store.tradesOf('balance', champion.id), flip.avg) : null;
     const pr = stats(recent.filter((t) => t.book === 'practice')), bal = recent.filter((t) => t.book === 'balance');
@@ -355,7 +367,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         candidate: candidate && { name: candidate.name, since: candidate.passedAt, need: LEARN.second.coins },
         champion: champion && { name: champion.name, kind: champion.kind, since: champion.crownedAt }, live: live && { coins: live.coins, avg: round(live.avg, 1), low: round(live.low, 1), need: live.need, proven: live.proven }
       },
-      crew: crew.info(records), memory: store.remembered(), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
+      crew: [...crew.info(records), ...buzz.info(records)], grok: buzz.status(), memory: store.remembered(), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
       balance: { trades: bal.length, won: bal.filter((t) => t.pct > 0).length },
       recent: recent.slice(0, 120).map((t) => ({ id: t.id, book: t.book, sym: t.sym, icon: t.icon, mint: t.mint, plan: PLANS[t.plan].name, pct: round(t.pct, 1), pnl: round(t.pnl), why: t.why, closed: t.closed, held: t.closed - t.opened }))
     };
@@ -390,7 +402,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       timers.push(setInterval(quiet('board', boardCoins), 20_000), setInterval(watchHeld, 3000)); setTimeout(quiet('board', boardCoins), 3000);
       const a = quiet('audits', async () => { await audits(); status.audits = null; }), b = quiet('busy', busyCoins);
       a(); setTimeout(b, 1500);
-      timers.push(setInterval(a, 2500), setInterval(b, 45_000), setInterval(makeRoom, 5000), setInterval(readTape, 1000), setInterval(watchCoins, 5000), setInterval(() => maybeStudy(), 5000), setInterval(save, 10_000),
+      timers.push(setInterval(a, 2500), setInterval(b, 45_000), setInterval(makeRoom, 5000), setInterval(readTape, 1000), setInterval(watchCoins, 5000), setInterval(quiet('trends', () => buzz.tick()), 30_000), setInterval(() => maybeStudy(), 5000), setInterval(save, 10_000),
         setInterval(() => {
           const t = now(), held = open.map((o) => o.mint);
           const rest = [...coins.values()].filter((c) => c.guard.state === 'safe' && !held.includes(c.mint)).map((c) => [c.mint, flows(c.s, t - 30_000, t).n + c.moments.length * 5]).sort((x, y) => y[1] - x[1]).map((x) => x[0]);

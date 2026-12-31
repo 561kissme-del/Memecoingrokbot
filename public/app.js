@@ -123,6 +123,9 @@ function drawCrew() {
   if (view !== 'crew' || !S) return;
   const m = S.memory, mem = [['Coins remembered', m.seen], ['Creators', m.creators], ['Creators seen again', m.repeatCreators], ['Crashed in 2 minutes', m.rugs]];
   list($('memory'), mem, (v) => v[0], (v) => el('div', '', el('dt', '', v[0]), el('dd')), (n, v) => text(n.lastChild, v[1].toLocaleString('en-US')));
+  const g = S.grok, GROK = { nokey: 'Off until you add a Grok key to the .env file.', stopped: `Stopped: ${g?.error}.`, spent: 'Today\u2019s budget is used up. It starts again at midnight UTC.' };
+  if (g) text($('grokline'), `${GROK[g.state] || (g.error ? `Last call failed: ${g.error}` : g.pulseAt ? `Checked ${ago(Date.now() - g.pulseAt)} ago.` : 'Checking soon.')}${g.on ? ` $${g.usd.toFixed(2)} of $${g.maxUsd.toFixed(2)} used today.` : ''}`);
+  list($('topics'), g?.topics || [], (x) => x.name, () => el('li', '', el('b'), el('em'), el('span')), (n, x) => { text(n.children[0], x.name); text(n.children[1], x.stage); n.children[1].dataset.s = x.stage; text(n.children[2], x.why); });
   for (const c of S.crew) {
     const n = document.querySelector(`[data-bot="${c.id}"]`), r = c.record; if (!n) continue;
     const v = r?.verdicts || [], h = r?.helps || { state: 'early' }, big = Math.max(20, ...v.map((x) => Math.abs(x.avg)));
@@ -133,7 +136,7 @@ function drawCrew() {
       text(b, word[0].toUpperCase() + word.slice(1)); bar.firstChild.style.transform = `scaleX(${Math.abs(x.avg) / big})`; bar.firstChild.className = x.avg >= 0 ? 'up' : 'down';
       text(val, pct(x.avg)); val.className = x.avg >= 0 ? 'win' : 'loss'; text(k, `${x.coins} coin${x.coins === 1 ? '' : 's'}`);
     });
-    const e = r?.early, parts = [v.length ? null : 'No finished coins yet.', c.vetoes ? `Said no to a buy ${c.vetoes} time${c.vetoes === 1 ? '' : 's'}.` : null,
+    const e = r?.early, parts = [c.grok && !c.grok.on ? 'Waiting for a Grok key.' : v.length ? null : 'No finished coins yet.', c.vetoes ? `Said no to a buy ${c.vetoes} time${c.vetoes === 1 ? '' : 's'}.` : null,
       e?.trades ? `Selling early made ${pct(e.sold)} a coin, holding ${pct(e.held)} (${e.coins} coins).` : null, c.notes ? `${c.notes} notes in memory.` : null, c.errors ? `${c.errors} error${c.errors === 1 ? '' : 's'}: ${c.lastError}` : null];
     text(n.querySelector('.note'), parts.filter(Boolean).join(' '));
   }
@@ -193,7 +196,7 @@ async function openCoin(mint) {
   line($('d-line'), c.line, { color: c.line.at(-1) < c.line[0] ? LOSS : WIN, h: 180, fill: true });
   text($('d-span'), 'Price over the last 10 minutes, or since Grokbot found it');
   $('d-checks').replaceChildren(...(c.checks.length ? c.checks.map((k) => el('li', '', el('b', k.ok ? '' : 'loss', k.id), el('span', k.ok ? 'note' : '', k.detail))) : [el('li', 'note', c.why)]));
-  $('d-reports').replaceChildren(...Object.entries(c.reports).map(([id, k]) => el('li', '', el('b', '', S.crew.find((b) => b.id === id)?.name || id), el('span', 'note', `${k.score}/10 ${k.verdict}. ${k.evidence.join('. ')}`))));
+  $('d-reports').replaceChildren(...Object.entries(c.reports).map(([id, k]) => el('li', '', el('b', '', S.crew.find((b) => b.id === id)?.name || id), el('span', 'note', `${k.score}/10 ${k.verdict.replaceAll('_', ' ')}. ${k.evidence.join('. ')} `, ...(id === 'BUZZ' ? k.details.links || [] : []).map((u, i) => { const a = el('a', '', `Source ${i + 1} `); a.href = u; a.target = '_blank'; a.rel = 'noreferrer noopener'; return a; })))));
   const past = c.history?.creator, known2 = past?.seen ? `${past.seen} earlier coin${past.seen === 1 ? '' : 's'} seen, ${past.rugs} crashed, ${past.migrated} migrated` : 'no earlier coins seen yet';
   $('d-reports').prepend(el('li', '', el('b', past?.rugs ? 'loss' : '', 'Creator past'), el('span', 'note', known2)));
   $('d-link').href = `https://pump.fun/coin/${encodeURIComponent(mint)}`;
