@@ -1,6 +1,6 @@
 // TREND (seat: flow). Is this coin's theme moving across the market right now?
 // Keeps its own memory of which themes rose in the last hour. Memory is bounded:
-// one entry per coin, dropped after an hour, and never more than MAX_COINS entries.
+// one entry per coin, saved across restarts, dropped after an hour, and never more than MAX_COINS entries.
 
 const THEMES = {
   'AI and agents': ['ai', 'agent', 'agents', 'gpt', 'grok', 'bot', 'robot', 'neural', 'llm', 'claude', 'openai', 'agi', 'mind', 'brain'],
@@ -12,9 +12,25 @@ const THEMES = {
 };
 
 const HOUR = 3600_000;
-const MAX_COINS = 4000;
+const MAX_COINS = 1200;
 const RISE = 10; // ret180 (%) that counts as "rose" over the last 3 min
-const memory = new Map(); // mint -> { theme, rose, ret, at }
+const local = new Map(); // only for direct calls without the app's notebook
+const localBook = {
+  list: (prefix) => [...local].filter(([k]) => k.startsWith(prefix)).map(([key, value]) => ({ key, value })),
+  set: (k, v) => { local.delete(k); local.set(k, v); },
+  delete: (k) => local.delete(k)
+};
+function coinKey(mint) {
+  const str = String(mint);
+  if (`c:${str}`.length <= 100) return `c:${str}`;
+  let a = 0x811c9dc5, b = 0x9e3779b9;
+  for (let i = 0; i < str.length; i++) {
+    a = Math.imul(a ^ str.charCodeAt(i), 0x01000193);
+    b = Math.imul(b ^ str.charCodeAt(i), 0x85ebca6b);
+    b ^= b >>> 13;
+  }
+  return `h:${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`;
+}
 
 const words = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
 function themeOf(coin) {
@@ -26,11 +42,6 @@ function themeOf(coin) {
   return null;
 }
 
-function prune(now) {
-  for (const [m, v] of memory) if (now - v.at > HOUR) memory.delete(m);
-  while (memory.size > MAX_COINS) memory.delete(memory.keys().next().value);
-}
-
 export default {
   id: 'TREND',
   name: 'Trend',
@@ -39,18 +50,28 @@ export default {
   does: 'Remembers which themes rose in the last hour and says whether this coin rides one.',
   author: 'Grok Bot',
 
-  review({ coin, features, now }) {
+  review({ coin, features, now, memory }) {
     if (!coin || !coin.mint) return null;
     const t = typeof now === 'number' ? now : Date.now();
     const theme = themeOf(coin);
     const ret = features?.ret180;
     const retKnown = typeof ret === 'number' && Number.isFinite(ret) && ret !== -999;
 
-    prune(t);
+    const book = memory || localBook;
+    const own = coinKey(coin.mint);
+    const saved = book.list('');
+    const entries = [];
+    for (const e of saved) {
+      const v = e.value;
+      if (!v || typeof v.at !== 'number' || !Number.isFinite(v.ret)) { book.delete(e.key); continue; }
+      if (t - v.at > HOUR) { book.delete(e.key); continue; }
+      if (e.key !== own) entries.push(e);
+    }
+
     // Record this coin once per look; the latest look replaces the older one.
     if (theme && retKnown) {
-      memory.delete(coin.mint);
-      memory.set(coin.mint, { theme, rose: ret >= RISE, ret, at: t });
+      for (const e of entries.splice(0, Math.max(0, entries.length - (MAX_COINS - 1)))) book.delete(e.key);
+      book.set(own, { theme, ret, at: t }, { ttlMs: HOUR });
     }
     if (!theme) {
       return { score: 4, verdict: 'QUIET', confidence: 0.3, evidence: ['no known theme in the name, so no theme trend to compare'] };
@@ -58,9 +79,9 @@ export default {
 
     // Count other coins of the same theme seen in the last hour, and how many of them rose.
     let peers = 0, rose = 0, sum = 0;
-    for (const [mint, v] of memory) {
-      if (mint === coin.mint || v.theme !== theme) continue;
-      peers++; sum += v.ret; if (v.rose) rose++;
+    for (const { value: v } of entries) {
+      if (v.theme !== theme) continue;
+      peers++; sum += v.ret; if (v.ret >= RISE) rose++;
     }
     if (peers < 3) {
       return { score: 4.5, verdict: 'QUIET', confidence: 0.25, evidence: [`theme: ${theme}`, `only ${peers} other ${theme} coin${peers === 1 ? '' : 's'} seen in the last hour, too few to call a trend`] };

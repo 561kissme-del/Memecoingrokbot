@@ -6,7 +6,7 @@
 const VETO = ['BLOCK', 'SKIP', 'NO_TRADE', 'AVOID_ENTRY'];
 // Same weights as strategy.v1.json agentWeights. Used only to combine opinions.
 const WEIGHTS = { SCAN: 0.1, RUG: 0.2, FLOW: 0.2, NARRATIVE: 0.15, TREND: 0.15, SIZE: 0.05, EXIT: 0.15 };
-const WEAK = { FLOW: 'WEAK', NARRATIVE: 'WEAK', RUG: 'CAUTION', SCAN: 'IGNORE' };
+const WEAK = { FLOW: 'WEAK', NARRATIVE: 'WEAK', RUG: 'CAUTION', MEMORY: 'CAUTION', SCAN: 'IGNORE' };
 
 export default {
   id: 'BRAIN',
@@ -19,7 +19,7 @@ export default {
 
   review({ reports }) {
     const all = reports && typeof reports === 'object' ? reports : {};
-    const others = Object.entries(all).filter(([id, r]) => id !== 'BRAIN' && r && typeof r.score === 'number');
+    const others = Object.entries(all).filter(([id, r]) => id !== 'BRAIN' && r && typeof r.score === 'number' && !(id === 'MEMORY' && r.verdict === 'UNKNOWN')); // an unknown history is not an opinion
     if (others.length < 2) return null; // too few opinions to combine
 
     const vetoes = others.filter(([, r]) => VETO.includes(r.verdict));

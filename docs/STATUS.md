@@ -9,7 +9,7 @@ Claude keeps this file updated during each work session.
 
 ## Current state
 
-A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost:8790. Grok Bot's eight mini bots run in it: see `bots/README.md`. Nothing is proven profitable.
+A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost:8790. Grok Bot's nine mini bots run in it: see `bots/README.md`. Nothing is proven profitable.
 
 ## What works
 
@@ -18,7 +18,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - Eight safety checks. Mint authority, freeze authority and Token-2022 add-ons are read from the chain. The creator's share is read from the chain too, because Jupiter often leaves it out. A missing mint, holder, pool or creator fact blocks a buy. A missing bundle figure does not: it is shown as "no bundle reported".
 - 10 SOL pretend balance behind one risk gate, plus a kill switch that survives restarts.
 - A real sell quote is required before every buy.
-- Grok Bot's eight mini bots, in a separate locked process. A stuck bot is shut down without delaying prices or sales. Records show whether each bot's scores help, and whether early sales beat holding.
+- Grok Bot's nine mini bots, in a separate locked process. A stuck bot is shut down without delaying prices or sales. Records show whether each bot's scores help, and whether early sales beat holding.
 - Memory that survives restarts: every coin with its creator, peak, low, crash and bot verdicts; a private notebook per bot; and a trade journal with every bot's verdict and score.
 - The Bots screen: what followed each bot's verdicts, bought or not.
 - Buzz and Meta (`server/buzz.js`), off until the owner adds `XAI_API_KEY` to `.env`. Buzz asks Grok who is talking about a coin, what news drives it, and whether its tech is real. Meta compares every coin with a market-wide trend list, refreshed every 4 hours.
@@ -32,7 +32,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 ## Next
 
 - [x] Grok Bot: add FLOW, NARRATIVE and TREND, then the rest of `bots/README.md` (all 8 added as plain rules: FLOW, NARRATIVE, TREND, RUG, SCAN, EXIT, SIZE, BRAIN)
-- [ ] Grok Bot: MEMORY bot, and move NARRATIVE and TREND to `memory` (issue 17)
+- [x] Grok Bot: MEMORY bot, and move NARRATIVE and TREND to `memory` (issue 17)
 - [ ] Claude: theme records and written lessons, once there is enough data (issue 17)
 - [ ] Owner: add `XAI_API_KEY` to `.env`. Then Claude: check Buzz with real Grok answers
 - [ ] Claude: let the other bots use the capped client, and add OpenRouter. Was: shared model client with the daily call and cost caps, when a bot needs it
@@ -76,6 +76,8 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 ## Verification log
 
 <!-- Date and time, phase, commands run, live data observed, and results. -->
+
+- 2026-12-31 17:19 ET, Grok Bot MEMORY (issue 17): `npm run bots` and `npm test`, all bots load and 82 of 82 tests pass, including a restart test for NARRATIVE and TREND. Short live run on port 8796 with a separate database: MEMORY, NARRATIVE and TREND each reported 17 times, 0 errors from any bot. MEMORY made no vetoes in that run.
 
 - 2026-12-31, X scout: `npm test`, 78 of 78 pass. Live after a restart: 7 topics and 8 coin reports read from GitHub, Meta comparing coins with them, no errors.
 - 2026-12-31, health, loss reasons and self-deciding practice: `npm test`, 75 of 75 pass. Live after a restart: no bot or screen errors, 121 coins studied, first lesson done, nothing passed.
