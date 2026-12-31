@@ -6,7 +6,7 @@ import { featuresOf, flows, NAMES, priceAt } from '../server/features.js';
 import { guard, readAudit } from '../server/guard.js';
 import { checkIdea, loadIdeas } from '../server/ideas.js';
 import { confirms, decide, judge, lesson, passes, predict, proof, split, stats, train } from '../server/learner.js';
-import { openSim, stepSim, stopPrice } from '../server/sim.js';
+import { costEachWay, feeAt, netPct, openSim, stepSim, stopPrice } from '../server/sim.js';
 import { openStore } from '../server/store.js';
 import { checkBot, createCrew, recordOf } from '../server/crew.js';
 import { gate, newBook, remember, watchDrawdown } from '../server/risk.js';
@@ -134,3 +134,9 @@ test('ideas are checked and their clock restarts when the rules change', async (
   fs.rmSync(dir, { recursive: true });
 });
 test('an idea buys only when every rule holds', () => { const b = { kind: 'idea', plan: 'swing', when: [['age', '<', 5], ['mcap', '>', 10]] }; assert.equal(decide(b, { age: 1, mcap: 20 }).buy, true); assert.equal(decide(b, { age: 9, mcap: 20 }).buy, false); });
+test('fees follow the official table, and a bigger trade is cheaper until it moves the price', () => {
+  assert.equal(feeAt(1e-7, true), 0.0125); assert.equal(feeAt(5e-6, true), 0.01); assert.equal(feeAt(5e-6, false), 0.0125); assert.equal(feeAt(1, true), 0.0075);
+  assert.ok(costEachWay(9, 6000) < costEachWay(3, 6000)); assert.ok(costEachWay(90, 6000) > costEachWay(9, 6000));
+  const pct = (mig) => { const s = openSim(PLANS.swing, 0, 9); stepSim(s, 1000, 5e-6, 0, mig); return netPct(s, 5e-6, 0, mig); };
+  assert.ok(pct(true) > pct(false)); assert.ok(pct(true) < -3 && pct(false) > -4.5);
+});

@@ -100,7 +100,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     for (const m of [...c.moments]) {
       for (const plan of PLAN_IDS) {
         if (m.y[plan] !== undefined) continue;
-        const done = stepSim(m.sims[plan], t, p, depth(c, l));
+        const done = stepSim(m.sims[plan], t, p, depth(c, l), c.migrated);
         if (m.sims[plan].worstGap > FEED.gapVoidMs) { m.void = true; break; }
         if (done) m.y[plan] = round(done.pct, 3);
       }
@@ -112,13 +112,13 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     }
     for (const o of open.filter((o) => o.mint === c.mint)) {
       const wasOpen = o.sim.entry !== null;
-      const done = stepSim(o.sim, t, p, depth(c, l));
-      if (o.held && !o.heldDone) o.heldDone = stepSim(o.held, t, p, depth(c, l));
+      const done = stepSim(o.sim, t, p, depth(c, l), c.migrated);
+      if (o.held && !o.heldDone) o.heldDone = stepSim(o.held, t, p, depth(c, l), c.migrated);
       if (!wasOpen && o.sim.entry !== null) say('buy', 'filled', c, `Bought ${c.sym}`, { book: o.book });
       if (done) close(o, c, done);
     }
     for (const h of shadows.filter((h) => h.mint === c.mint)) {
-      const done = h.done || stepSim(h.sim, t, p, depth(c, l));
+      const done = h.done || stepSim(h.sim, t, p, depth(c, l), c.migrated);
       if (!done) continue;
       shadows.splice(shadows.indexOf(h), 1);
       if (h.sim.worstGap <= FEED.gapVoidMs) store.setHeld(h.id, round(done.pct, 3)); // a gap in the prices makes the comparison unfair
@@ -160,7 +160,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     if (c.taken >= MOMENT.maxPerCoin || coins.get(c.mint) !== c || c.lost) return;
     c.taken++;
     const t = now();
-    c.moments.push({ t, x, safe, said, y: {}, sims: Object.fromEntries(PLAN_IDS.map((k) => [k, openSim(PLANS[k], t, MOMENT.usd)])) });
+    c.moments.push({ t, x, safe, said, y: {}, sims: Object.fromEntries(PLAN_IDS.map((k) => [k, openSim(PLANS[k], t, BOOK.practiceSol * sol.usd)])) });
   }
   const stage = (c) => (c.migrated ? 'migrated' : (c.progress ?? 0) >= 55 ? 'stretch' : 'new');
   const inputFor = (c, x, trade = null) => ({
@@ -171,7 +171,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   });
 
   // ---- trader
-  const worth = (o) => { const c = coins.get(o.mint), p = c?.s.at(-1); return p ? netPct(o.sim, p.p, depth(c, p.l)) : 0; };
+  const worth = (o) => { const c = coins.get(o.mint), p = c?.s.at(-1); return p ? netPct(o.sim, p.p, depth(c, p.l), c.migrated) : 0; };
   const real = () => open.filter((o) => o.book === 'balance');
   const equity = () => book.cash + real().reduce((a, o) => a + o.sol * (1 + worth(o) / 100), 0);
   const ticket = (c, want) => gate({ t: now(), book, equity: equity(), held: real().map((o) => o.sol), mint: c.mint, want, depth: pool(c, c.s.at(-1).l), priceAge: now() - (c.seenAt || 0), limits, sizing });

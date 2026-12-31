@@ -2,6 +2,14 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: fees measured
+
+**Real quotes, buy then sell at once, before network fees:** about 2.6% on coins before migration, 2.3 to 2.7% on small migrated coins, about 1.9% above $1M. pump.fun takes 1.25% each way at first and less as a coin grows. That cannot be lowered.
+
+**Size:** the same 169 practice trades replayed at other sizes: 0.05 SOL -6.0% a coin, 0.15 SOL -4.6%, 0.25 SOL -4.5%, 1 SOL -5.5%. Small trades suffer from the fixed fee, big ones from moving the price. Practice now uses 0.15 SOL.
+
+**Fees are not the only problem:** before any costs those trades still made -0.8% a coin. Results recorded before this note used $3 to $5 trades, so they look slightly worse than new ones.
+
 ## 2026-12-31, Claude: why it loses
 
 **Fees are most of the loss.** 167 practice trades on 54 coins: -0.6% a coin before fees and slippage, -5.8% after. A round trip costs about 5% at practice size. A trade has to rise more than that to win, so fewer and better trades matter most.

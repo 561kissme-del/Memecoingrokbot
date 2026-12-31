@@ -14,7 +14,11 @@ export const FEED = {
   gapVoidMs: 45_000      // a pretend trade with a longer hole in its prices is thrown away
 };
 
-export const COST = { pct: 0.016, flatUsd: 0.03, delayMs: 1000 }; // each way: fees and slippage, network fee, time for an order to land
+// Costs of one buy or one sell. pump.fun takes the fee both times; after migration it depends on market cap (pump.fun/docs/fees, updated 2026-12-07).
+export const COST = {
+  curve: 0.0125, slip: 0.0035, flatUsd: 0.03, delayMs: 1000, // fee before migration, room for slippage, network and priority fee, time for an order to land
+  tiers: [[420, 1.25], [1470, 1.2], [2460, 1.15], [3440, 1.1], [4420, 1.05], [9820, 1], [14740, 0.95], [19650, 0.9], [24560, 0.85], [29470, 0.8]], topPct: 0.75 // below this many SOL of market cap, in %. Bigger coins pay even less, which is left out on purpose
+};
 
 // Three ways to leave a trade. The learner decides which one suits a coin.
 export const PLANS = {
@@ -24,9 +28,9 @@ export const PLANS = {
 };
 export const PLAN_IDS = Object.keys(PLANS);
 
-export const MOMENT = { minAgeMs: 20_000, minMcap: 4000, minActive30: 4, gapMs: 60_000, maxPerCoin: 8, usd: 5 };
+export const MOMENT = { minAgeMs: 20_000, minMcap: 4000, minActive30: 4, gapMs: 60_000, maxPerCoin: 8 };
 
-export const BOOK = { startSol: 10, practiceSol: 0.05, practiceOpen: 4, practiceGapMs: 20_000 }; // limits for the balance come from strategy/
+export const BOOK = { startSol: 10, practiceSol: 0.15, practiceOpen: 4, practiceGapMs: 20_000 }; // limits for the balance come from strategy/
 
 export const LEARN = { firstCoins: 120, everyCoins: 60, refreshCoins: 10, minPickCoins: 20, second: { coins: 40, z: 1.96, giveUpAfter: 600 }, proofTrades: 100, demoteAfter: 20, demoteBelow: -3 };
 

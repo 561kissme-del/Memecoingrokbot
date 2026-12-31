@@ -46,7 +46,7 @@ Put a JSON file in `ideas/`:
 
 ## Rules that keep it honest
 
-- Buys and sells fill 1 second late, and pay 1.6% + $0.03 each way plus the price push.
+- Buys and sells fill 1 second late, and pay pump.fun's fee (1.25%, less on big migrated coins), 0.35% for slippage and $0.03 each way, plus the price push. Practice uses 0.15 SOL a trade.
 - The coin flip buys every safe moment with the same exits. Beating it is the least a strategy must do.
 - Learning can never change the safety checks (`server/guard.js`) or the risk limits (`server/risk.js`, numbers from `strategy/`). A newer strategy file may tighten `hardLimits`; anything looser is ignored and shown on screen.
 - Several buys of one coin count as one piece of evidence.
