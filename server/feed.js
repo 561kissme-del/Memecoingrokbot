@@ -2,7 +2,7 @@
 //   wide lane  every watched coin is re-read about once a second, 100 accounts per call
 //   fast lane  the hottest coins are pushed the moment a trade lands
 import { FEED, HTTP_RPC, JUP, PUMPPORTAL, WS_RPC } from './config.js';
-import { WSOL, curveAddress, poolAddress, readAmount, readCurve, readMint, readPool } from './solana.js';
+import { WSOL, curveAddress, poolAddress, readAmount, readCurve, readMint, readPool, TOKEN, TOKEN_2022, walletAddress } from './solana.js';
 
 export function createFeed({ onPrice, onCreate, onMigrate, onFinished, onLost }) {
   const coins = new Map(); // mint -> { mint, migrated, curve | poolId, pool, slot, readAt, misses }
@@ -190,11 +190,33 @@ export async function jup(path, body) {
   return res.json();
 }
 
-export async function mintFacts(mints) {
-  const res = await fetch(HTTP_RPC, { method: 'POST', signal: AbortSignal.timeout(5000), headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getMultipleAccounts', params: [mints, { encoding: 'base64', commitment: 'confirmed' }] }) });
-  const { result } = await res.json();
-  return new Map(mints.map((m, i) => [m, result?.value?.[i] ? readMint(Buffer.from(result.value[i].data[0], 'base64')) : null]));
+async function accounts(keys) {
+  const parts = await Promise.all(Array.from({ length: Math.ceil(keys.length / 100) }, async (_, i) => {
+    const part = keys.slice(i * 100, i * 100 + 100);
+    const res = await fetch(HTTP_RPC, { method: 'POST', signal: AbortSignal.timeout(5000), headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getMultipleAccounts', params: [part, { encoding: 'base64', commitment: 'confirmed' }] }) });
+    const { result } = await res.json();
+    if (!Array.isArray(result?.value)) throw new Error('Solana did not answer'); // never mistake a failed read for "holds nothing"
+    return result.value;
+  }));
+  return parts.flat().map((v) => (v ? Buffer.from(v.data[0], 'base64') : null));
+}
+const homes = new Map(); // where each creator keeps its own coin
+/** Who controls each coin and how much its creator holds, from the chain. Takes [{ mint, dev, program }]. */
+export async function mintFacts(list) {
+  if (homes.size > 5000) homes.clear();
+  const home = list.map((c) => {
+    if (!c.dev || ![TOKEN, TOKEN_2022].includes(c.program)) return null;
+    if (!homes.has(c.mint)) homes.set(c.mint, walletAddress(c.dev, c.mint, c.program));
+    return homes.get(c.mint);
+  });
+  const keys = [...list.map((c) => c.mint), ...home.filter(Boolean)], data = await accounts(keys), at = new Map(keys.map((k, i) => [k, data[i]]));
+  return new Map(list.map((c, i) => {
+    const facts = at.get(c.mint) ? readMint(at.get(c.mint)) : null;
+    if (!facts) return [c.mint, null];
+    const held = home[i] && at.get(home[i]) ? Number(readAmount(at.get(home[i])) ?? NaN) : home[i] ? 0 : NaN; // no account means it holds none
+    return [c.mint, { ...facts, devPct: facts.supply > 0 && Number.isFinite(held) ? (100 * held) / facts.supply : null }];
+  }));
 }
 
 /** Asks Jupiter what selling this many coins would really pay. Null when it cannot be sold. */

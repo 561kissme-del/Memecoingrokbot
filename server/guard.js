@@ -3,11 +3,13 @@ import { GUARD } from './config.js';
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
+// Jupiter never sends a zero: it leaves the fact out. For migrations a gap therefore counts as none, which is also the stricter reading.
+// A creator's share is different: a gap often hides a real holding, so it is read from the chain and the larger number counts.
 export function readAudit(asset, chain = null) {
   const a = asset.audit || {}, s = asset.stats5m || {}, link = (v) => (typeof v === 'string' && /^https?:\/\//.test(v) ? v.slice(0, 300) : null);
   return {
     at: Date.now(), chain, mintOff: chain?.mintOff ?? null, freezeOff: chain?.freezeOff ?? null, topPct: num(a.topHoldersPercentage),
-    devPct: num(a.devBalancePercentage) ?? 0, bundlePct: num(a.bundlerStats?.holdingPct), botPct: num(a.botHoldersPercentage), devMints: num(a.devMints) ?? 0,
+    devPct: num(chain?.devPct) === null ? null : Math.max(chain.devPct, num(a.devBalancePercentage) ?? 0), bundlePct: num(a.bundlerStats?.holdingPct), botPct: num(a.botHoldersPercentage), devMints: num(a.devMints),
     devMigrations: num(a.devMigrations) ?? 0, holders: num(asset.holderCount), liquidity: num(asset.liquidity),
     volume5m: num((s.buyVolume || 0) + (s.sellVolume || 0)), buys5m: num(s.numBuys), sells5m: num(s.numSells),
     links: { x: link(asset.twitter), web: link(asset.website), telegram: link(asset.telegram) }
@@ -15,7 +17,7 @@ export function readAudit(asset, chain = null) {
 }
 
 export function guard(a, limits) {
-  if (!a || !a.chain || a.topPct === null || a.liquidity === null) return { state: 'waiting', checks: [], why: 'waiting for safety facts' };
+  if (!a || !a.chain || a.topPct === null || a.liquidity === null || a.devPct === null || a.devMints === null) return { state: 'waiting', checks: [], why: 'waiting for safety facts' };
   const pct = (v) => (v === null ? 'unknown' : `${v.toFixed(v < 10 ? 1 : 0)}%`);
   const serial = a.devMints >= GUARD.serialMints && a.devMigrations / a.devMints < GUARD.serialRate, dev = Math.min(GUARD.devPct, limits.maxDevPct);
   const checks = [

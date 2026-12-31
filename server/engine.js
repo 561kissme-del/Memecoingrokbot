@@ -2,7 +2,7 @@
 // Grokbot's own mini bots sit at these desks. They live in /bots and are run by crew.js.
 import { Worker } from 'node:worker_threads';
 import { BOOK, FEED, LEARN, MOMENT, PLANS, PLAN_IDS } from './config.js';
-import { createCrew, recordOf } from './crew.js';
+import { createCrew, earlyOf, recordOf } from './crew.js';
 import { createFeed, jup, mintFacts, sellQuote } from './feed.js';
 import { featuresOf, flows, priceAt } from './features.js';
 import { guard, readAudit } from './guard.js';
@@ -18,11 +18,12 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const coins = new Map();
   const events = [];
   let seq = store.get('seq', 0), sol = { usd: 0, at: 0 }, studying = false, lastPractice = 0, worker = null;
-  let champion = store.get('champion'), student = store.get('student'), ideas = [], ideaProblems = [];
+  let champion = store.get('champion'), student = store.get('student'), candidate = store.get('candidate'), failed = store.get('failed', {}), ideas = [], ideaProblems = [];
   const { limits, sizing } = strategy, start = sizing.startingBalanceSol ?? BOOK.startSol;
   const old = store.get('book'), book = old?.unit === 'SOL' ? old : newBook(start, now());
   const count = store.get('count') || { seen: 0, migrated: 0, refused: 0, checked: 0, voided: 0, since: now() };
   const open = []; // balance and practice trades; the balance ones survive a restart
+  const shadows = []; // what a coin would have made if a mini bot had not sold it early
   let lastLessonCoins = store.get('lastLessonCoins', 0);
   const timers = [];
 
@@ -43,7 +44,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     feed.add(mint, c.migrated);
     return c;
   }
-  const busy = (c) => c.moments.length > 0 || open.some((o) => o.mint === c.mint);
+  const busy = (c) => c.moments.length > 0 || open.some((o) => o.mint === c.mint) || shadows.some((h) => h.mint === c.mint);
   function forget(c) { if (busy(c)) return false; feed.drop(c.mint); coins.delete(c.mint); return true; }
 
   function makeRoom() {
@@ -106,8 +107,15 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     for (const o of open.filter((o) => o.mint === c.mint)) {
       const wasOpen = o.sim.entry !== null;
       const done = stepSim(o.sim, t, p, depth(c, l));
+      if (o.held && !o.heldDone) o.heldDone = stepSim(o.held, t, p, depth(c, l));
       if (!wasOpen && o.sim.entry !== null) say('buy', 'filled', c, `Bought ${c.sym}`, { book: o.book });
       if (done) close(o, c, done);
+    }
+    for (const h of shadows.filter((h) => h.mint === c.mint)) {
+      const done = h.done || stepSim(h.sim, t, p, depth(c, l));
+      if (!done) continue;
+      shadows.splice(shadows.indexOf(h), 1);
+      if (h.sim.worstGap <= FEED.gapVoidMs) store.setHeld(h.id, round(done.pct, 3)); // a gap in the prices makes the comparison unfair
     }
   }
 
@@ -193,7 +201,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         const c = coins.get(o.mint);
         if (!c?.audit || !c.s.length || o.sim.entry === null || o.sim.sellAt !== null) continue;
         const out = await crew.watch(inputFor(c, featuresOf(c, now(), sol.usd), { pct: worth(o), heldSeconds: (now() - o.sim.openedAt) / 1000, plan: o.planId }));
-        if (out && o.sim.sellAt === null) { o.sim.why = 'bot'; o.by = out.id; o.sim.sellAt = now() + 1000; }
+        if (out && o.sim.sellAt === null) { o.held = structuredClone(o.sim); o.sim.why = 'bot'; o.by = out.id; o.sim.sellAt = now() + 1000; }
       }
     } finally { watching = false; }
   }
@@ -204,7 +212,8 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     open.splice(open.indexOf(o), 1);
     const pnl = (o.sol * done.pct) / 100;
     if (o.book === 'balance') { book.cash += o.sol + pnl; remember(book, o.mint, now(), done.why === 'stop'); book.curve.push([now(), round(equity(), 4)]); if (book.curve.length > 2000) book.curve.splice(1, 1); }
-    store.addTrade({ book: o.book, brain: o.brain, mint: o.mint, sym: c.sym, icon: c.icon, plan: o.planId, usd: o.sol * sol.usd, entry: o.sim.entry, exit: done.exit, pct: done.pct, pnl: pnl * sol.usd, opened: o.sim.openedAt, closed: done.closedAt, why: done.why });
+    const id = store.addTrade({ book: o.book, brain: o.brain, mint: o.mint, sym: c.sym, icon: c.icon, plan: o.planId, usd: o.sol * sol.usd, entry: o.sim.entry, exit: done.exit, pct: done.pct, pnl: pnl * sol.usd, opened: o.sim.openedAt, closed: done.closedAt, why: done.why, bot: done.why === 'bot' ? o.by : null });
+    if (done.why === 'bot' && o.held) shadows.push({ id, mint: o.mint, sim: o.held, done: o.heldDone });
     say('sell', 'sell', c, `Sold ${c.sym}: ${done.pct >= 0 ? '+' : ''}${done.pct.toFixed(1)}%, ${WHY[done.why]}`, { book: o.book, pct: round(done.pct, 1), why: done.why });
     if (o.book === 'balance' && champion && o.brain === champion.id) {
       const s = stats(store.tradesOf('balance', champion.id));
@@ -230,17 +239,22 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       studying = false;
       if (!m.ok) { console.error('[lesson]', m.error); return; }
       lastLessonCoins = n; store.set('lastLessonCoins', n);
-      const { student: s, winner, ...rest } = m.result;
+      const { student: s, winner, candidate: next, ...rest } = m.result, { second } = rest;
       student = s; store.set('student', s);
-      const learned = { ...rest, winner: winner?.id || null };
+      const learned = { ...rest, winner: winner?.id || null, candidate: next?.id || null };
       store.addLesson(learned);
+      if (second?.done && !second.passed) { failed = { ...failed, [second.id]: now() }; store.set('failed', failed); }
+      const news = next && next.id !== candidate?.id ? next : null;
+      candidate = next; store.set('candidate', candidate);
       if (winner && winner.id !== champion?.id) { champion = { ...winner, crownedAt: now() }; store.set('champion', champion); }
       const e = rest.exams[0];
-      say('learn', 'lesson', null, winner ? `${winner.name} passed the exam and may now trade the balance`
+      say('learn', 'lesson', null, winner ? `${winner.name} passed both exams and may now trade the balance`
+        : second?.done ? `${second.name} failed the second exam: ${second.avg >= 0 ? '+' : ''}${second.avg.toFixed(1)}% a coin on ${second.coins} new coins`
+        : news ? `${news.name} passed the first exam. The second one uses only new coins`
         : e.coins ? `Lesson done: ${e.avg >= 0 ? '+' : ''}${e.avg.toFixed(1)}% a coin on ${e.coins} unseen coins. ${e.avg <= 0 ? 'Not good enough' : 'Not certain enough yet'}` : 'Lesson done: no pattern worth buying yet', { passed: Boolean(winner) });
       onLesson(learned);
     });
-    worker.postMessage({ rows: store.rows(), champion, ideas, now: now() });
+    worker.postMessage({ rows: store.rows(), champion, candidate, failed, ideas, now: now() });
     return true;
   }
   function refreshIdeas() { const r = getIdeas(); ideas = r.ideas; ideaProblems = r.problems; }
@@ -253,8 +267,9 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const ids = [...(t - sol.at > 60_000 ? [WSOL] : []), ...want.map((c) => c.mint)];
     if (!ids.length) return;
     want.forEach((c) => { c.askedAt = t; });
-    const chain = want.length ? await chainFacts(want.map((c) => c.mint)) : new Map();
-    for (const a of await ask(`/v1/assets/search?query=${ids.join(',')}`)) {
+    const assets = await ask(`/v1/assets/search?query=${ids.join(',')}`), known = assets.filter((a) => a.id !== WSOL && coins.has(a.id));
+    const chain = known.length ? await chainFacts(known.map((a) => ({ mint: a.id, dev: a.dev, program: a.tokenProgram }))) : new Map();
+    for (const a of assets) {
       if (a.id === WSOL) { if (a.usdPrice > 0) sol = { usd: a.usdPrice, at: t }; continue; }
       const c = coins.get(a.id);
       if (!c) continue;
@@ -312,15 +327,16 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     slowAt = now();
     const n = store.count(), lessons = store.lessons(24), recent = store.trades(160);
     if (now() - heavyAt > 20_000) { heavyAt = now(); outcomes = store.outcomes(now() - 24 * 3600_000); }
-    if (crew.size && now() - recordAt > 60_000) { recordAt = now(); const rows = store.rows(8000); records = Object.fromEntries(crew.bots.map((b) => [b.id, recordOf(rows, b.id, stats)])); }
+    if (crew.size && now() - recordAt > 60_000) { recordAt = now(); const rows = store.rows(8000), early = store.early(); records = Object.fromEntries(crew.bots.map((b) => [b.id, { ...recordOf(rows, b.id, stats), early: earlyOf(early, b.id, stats) }])); }
     const avg = (want) => { const s = stats(outcomes.filter((o) => Boolean(o.safe) === want).map((o) => ({ mint: o.mint, pct: PLAN_IDS.reduce((a, p) => a + o.y[p], 0) / PLAN_IDS.length }))); return { coins: s.coins, avg: round(s.avg, 1) }; };
     const flip = avg(true), live = champion ? proof(store.tradesOf('balance', champion.id), flip.avg) : null;
     const pr = stats(recent.filter((t) => t.book === 'practice')), bal = recent.filter((t) => t.book === 'balance');
     slow = {
       brain: {
         moments: n.n, coins: n.coins, first: LEARN.firstCoins, next: Math.max(LEARN.firstCoins, lastLessonCoins + LEARN.everyCoins), last: lastLessonCoins,
-        lessons: lessons.map((l) => ({ at: l.at, coins: l.exams[0].coins, avg: round(l.exams[0].avg, 1), flip: round(l.exams[0].flip, 1), passed: Boolean(l.winner) })).reverse(),
+        lessons: lessons.map((l) => ({ at: l.at, coins: l.exams[0].coins, avg: round(l.exams[0].avg, 1), flip: round(l.exams[0].flip, 1), passed: Boolean(l.winner), first: l.exams[0].passed })).reverse(),
         matters: lessons[0]?.matters || [], ideas: (lessons[0]?.exams || []).filter((e) => e.kind === 'idea').map((e) => ({ name: e.name, author: e.author, coins: e.coins, avg: round(e.avg, 1), passed: e.passed })),
+        candidate: candidate && { name: candidate.name, since: candidate.passedAt, need: LEARN.second.coins },
         champion: champion && { name: champion.name, kind: champion.kind, since: champion.crownedAt }, live: live && { coins: live.coins, avg: round(live.avg, 1), low: round(live.low, 1), need: live.need, proven: live.proven }
       },
       crew: crew.info(records), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },

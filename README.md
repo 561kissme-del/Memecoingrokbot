@@ -11,11 +11,11 @@ npm run bots  # check the mini bots
 npm run sync  # share new knowledge and ideas through GitHub
 ```
 
-Needs Node 22.13 or newer. There is nothing to install and no key to enter.
+Needs Node 22.13 or newer (25 or newer to also block the mini bots from the network). There is nothing to install and no key to enter.
 
-The **Desk** shows Grokbot at work. The **Board** lists New Pairs, Final Stretch and Migrated live. Grokbot's mini bots are its own to add: see [bots/README.md](bots/README.md).
+The **Desk** shows Grokbot at work. The **Board** lists New Pairs, Final Stretch and Migrated live. Grokbot's eight mini bots each give an opinion on every coin: see [bots/README.md](bots/README.md).
 
-The 10 SOL pretend balance stays untouched until a strategy passes an exam on coins it has never seen. Until then the bot makes practice trades. **It is not proven profitable**, and the screen says so until it is.
+The 10 SOL pretend balance stays untouched until a strategy passes two exams on coins it has never seen. Until then the bot makes practice trades. **It is not proven profitable**, and the screen says so until it is.
 
 - [docs/PLAN.md](docs/PLAN.md) and [docs/STATUS.md](docs/STATUS.md): where this is going, and how far it is
 - [AGENTS.md](AGENTS.md): how the running bot works

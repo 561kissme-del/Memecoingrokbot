@@ -9,17 +9,17 @@ Claude keeps this file updated during each work session.
 
 ## Current state
 
-A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost:8790. Claude's six minis were removed at the owner's request. **Grok Bot adds its own in `bots/`: see `bots/README.md`.** Nothing is proven profitable.
+A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost:8790. Grok Bot's eight mini bots run in it: see `bots/README.md`. Nothing is proven profitable.
 
 ## What works
 
 - Launches and migrations from PumpPortal. Prices read from Solana about once a second, up to 260 accounts, with the 19 busiest coins streamed.
 - The Board: New Pairs, Final Stretch and Migrated, with search, sort, market cap filter and a safe-only switch per column, remembered between visits.
-- Eight safety checks. Mint authority, freeze authority and Token-2022 add-ons are read from the chain. Missing facts block a buy.
+- Eight safety checks. Mint authority, freeze authority and Token-2022 add-ons are read from the chain. The creator's share is read from the chain too, because Jupiter often leaves it out. A missing mint, holder, pool or creator fact blocks a buy. A missing bundle figure does not: it is shown as "no bundle reported".
 - 10 SOL pretend balance behind one risk gate, plus a kill switch that survives restarts.
 - A real sell quote is required before every buy.
-- Mini bot loader: time limits, error isolation, vetoes, early sells, and a record of whether each bot's scores help.
-- A learner that tests itself on coins it has never seen, and the `ideas/` folder.
+- Grok Bot's eight mini bots, in a separate locked process. A stuck bot is shut down without delaying prices or sales. Records show whether each bot's scores help, and whether early sales beat holding.
+- A learner with two exams on coins it has never seen, and the `ideas/` folder.
 
 ## Next
 
@@ -62,6 +62,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 <!-- Date and time, phase, commands run, live data observed, and results. -->
 
+- 2026-12-31, review fixes (issue 16): `npm test`, 46 of 46 pass, including a bot that loops forever and one that tries to read files, write, use the network and start programs. Live: all 8 bots reported on 19 coin moments in about a minute with 0 errors, from the locked process. Creator share read for 80 live coins in 344 ms; Jupiter was silent on 52 of them, and one of those creators held 48%.
 - 2026-12-31 15:33 ET, Grok Bot mini bots: `npm run bots`, all 8 bots load and report with 0 errors. `npm test`, 37 of 37 pass. Live run on port 8795 for about 90 s: feed live, about 105 coins watched, 31 reviews per bot, 0 bot errors, 0 setup problems. Practice buys still opened (2 seen). RUG gave 2 BLOCK vetoes out of 31 reviews; BRAIN gave 0 SKIP vetoes (it says BUY or stays quiet, unless another bot vetoed).
 
 - 2026-12-31: `npm test`, 37 of 37 pass, covering every risk limit, the sell quote and the bot rules. Live: 90 coins re-read every 0.9 s, all three columns filled, three throwaway bots reported on live coins without errors.
@@ -72,6 +73,8 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 <!-- Any change to hard safety rules, who approved it, and the commit. -->
 
 - 2026-12-31: tightened. Daily loss limit 15% to 5%, bet size 4% to 1.5% of the balance, plus exposure, drawdown, cooldowns, minimum pool, token add-ons and sell quote from `hardLimits`.
+
+- 2026-12-31: tightened. Creator share read from the chain, a second exam before the balance is used, mini bots locked in their own process, no buys while they do not answer.
 
 **Not fully enforced yet:**
 

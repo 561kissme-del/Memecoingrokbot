@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 export const WSOL = 'So11111111111111111111111111111111111111112';
 const PUMP = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P';
 const AMM = 'pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA';
+const ATA_PROGRAM = 'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL';
+export const TOKEN = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', TOKEN_2022 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
 const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 
 export function decode58(text) {
@@ -59,6 +61,9 @@ export function poolAddress(mint) {
   return encode58(programAddress([Buffer.from('pool'), Buffer.from([0, 0]), authority, decode58(mint), decode58(WSOL)], AMM));
 }
 
+/** Where a wallet keeps a coin. */
+export const walletAddress = (owner, mint, program) => encode58(programAddress([decode58(owner), decode58(program), decode58(mint)], ATA_PROGRAM));
+
 /** Price in SOL per whole coin (pump.fun coins have 6 decimals). Null once the curve is finished, or when the coin is not paired with SOL. */
 export function readCurve(data) {
   if (data.length < 49 || data[48] === 1) return null;
@@ -90,7 +95,7 @@ export function readMint(data) {
     if (!HARMLESS.has(type) && !emptyHook) risky.push(type);
     p += 4 + size;
   }
-  return { mintOff: data.readUInt32LE(0) === 0, freezeOff: data.readUInt32LE(46) === 0, risky };
+  return { supply: Number(data.readBigUInt64LE(36)), mintOff: data.readUInt32LE(0) === 0, freezeOff: data.readUInt32LE(46) === 0, risky };
 }
 
 export const readAmount = (data) => (data.length >= 72 ? data.readBigUInt64LE(64) : null);

@@ -1,7 +1,7 @@
 // npm run bots: loads every file in /bots and lets it judge one real-looking coin.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadCrew } from './crew.js';
+import { loadCrew } from './crew-host.js';
 import { featuresOf } from './features.js';
 
 const t = Date.now(), s = Array.from({ length: 180 }, (_, i) => ({ t: t - (180 - i) * 1000, p: 8e-8 * (1 + i / 300 + Math.sin(i / 9) / 40), l: 40 + i / 20 + Math.sin(i / 9), m: false }));
@@ -15,4 +15,6 @@ for (const b of crew.info()) console.log(`${b.errors ? 'FAIL' : 'ok  '} ${b.id} 
 if (veto) console.log(`Veto by ${veto.id}`);
 crew.problems.forEach((p) => console.log(`FAIL ${p}`));
 if (!crew.size && !crew.problems.length) console.log('No bots yet. See bots/README.md');
-process.exit(crew.problems.length || crew.info().some((b) => b.errors) ? 1 : 0);
+const failed = crew.problems.length || crew.info().some((b) => b.errors);
+crew.close();
+process.exit(failed ? 1 : 0);

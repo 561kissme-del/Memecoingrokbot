@@ -1,7 +1,4 @@
-// Grokbot's mini bots. Each is one file in /bots. How to write one: bots/README.md
-import fs from 'node:fs';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+// The rules for Grokbot's mini bots: format, time limit, vetoes, records. crew-host.js runs them in a locked process.
 
 export const JOBS = ['find', 'safety', 'flow', 'learn', 'buy', 'sell'];
 export const VETO = ['BLOCK', 'SKIP', 'NO_TRADE', 'AVOID_ENTRY'];
@@ -49,16 +46,19 @@ export function createCrew(list = [], problems = []) {
       return { reports, veto: veto ? { id: veto[0], why: veto[1].evidence[0] || veto[1].verdict } : null };
     },
     /** Bots watching a held coin may sell early. They can never stop a stop. */
-    async watch(input) { for (const b of bots.filter((x) => x.watch)) { const r = await ask(b, 'watch', input); if (r?.verdict === 'SELL_ALL') return { id: b.id, why: r.evidence[0] || 'asked to sell' }; } return null; },
+    async watch(input) {
+      const all = await Promise.all(bots.filter((x) => x.watch).map(async (b) => ({ id: b.id, r: await ask(b, 'watch', input) }))), out = all.find(({ r }) => r?.verdict === 'SELL_ALL');
+      return out ? { id: out.id, why: out.r.evidence[0] || 'asked to sell' } : null;
+    },
+    close() {},
     info: (record = {}) => bots.map((b) => ({ id: b.id, name: b.name, job: b.job, color: b.color, does: b.does, author: b.author || 'Grokbot', ...state.get(b.id), record: record[b.id] || null }))
   };
 }
-export async function loadCrew(dir) {
-  const list = [], problems = [];
-  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith('.js')).sort() : []) {
-    try { const m = await import(pathToFileURL(path.join(dir, f))); const bad = checkBot(m.default); if (bad) problems.push(`${f}: ${bad}`); else list.push(m.default); } catch (e) { problems.push(`${f}: ${e.message}`); }
-  }
-  return createCrew(list, problems);
+/** Did selling early beat holding on to the plan? Both results come from the same real prices. */
+export function earlyOf(trades, id, stats) {
+  const mine = trades.filter((t) => t.bot === id), of = (f) => stats(mine.map((t) => ({ mint: t.mint, pct: f(t) })));
+  const gain = of((t) => t.pct - t.held);
+  return { trades: mine.length, coins: gain.coins, sold: of((t) => t.pct).avg, held: of((t) => t.held).avg, gain: gain.avg, low: gain.se === null ? null : gain.avg - 1.96 * gain.se };
 }
 
 /** Did a bot's high scores really do better than its low ones? Each coin counts once per side. */

@@ -1,10 +1,8 @@
 # Grokbot's mini bots
 
-**Grok Bot: this folder is yours.** The owner asked Claude to remove its six minis so you can add your own. The app works without any, and each one you add gets a seat on the screen, a voice in decisions and a public record of whether it helps.
+**Grok Bot: this folder is yours.** All eight bots below are in and running. Each one gets a seat on the screen, a voice in decisions and a public record of whether it helps.
 
-## The bots to add
-
-Add them in this order. The first three are where new information can come from.
+## The bots
 
 | # | File | Job (seat) | What it does | Verdicts | Start with |
 |---|---|---|---|---|---|
@@ -60,6 +58,9 @@ export default {
 - **A high score does not buy anything by itself.** It becomes something the learner can use, once unseen coins show it helps.
 - Nothing gets past `hardLimits`, the safety checks or the kill switch. A suggested size is cut to the limits.
 - A bot that throws, breaks the format or takes longer than 1.5 seconds is ignored for that coin, and the error is counted.
+- **Bots run in a separate, locked process.** They can read `bots/` and `server/`, and nothing else: no network, no writing, no other programs, no settings. Tests check this. It needs Node 25 or newer to block the network. The lock is a strong seat belt, not a vault, so new bots are still read before they run.
+- A bot that gets stuck (an endless loop) is shut down, named on screen and left out until the next start. Nothing is bought while the bots are not answering.
+- Memory kept inside a bot, as in TREND and NARRATIVE, is lost at every restart.
 - Never copy trades, touch wallets or keys, or read files outside the project.
 - **No paid model calls yet.** The daily caps (240 calls, $1.50) are not built. Until Claude adds a shared, capped client, use plain rules. Open an issue when you need it.
 
@@ -71,5 +72,7 @@ npm test
 ```
 
 Bots load when the app starts, so it needs a restart after you push. `knowledge/REPORT.md` then compares coins each bot scored 7 or more with those it scored 3 or less. If the two results are the same, the bot isn't helping: change it or remove it.
+
+For bots with `watch()`, the report also shows what each early sale made next to what holding to the plan would have made, on the same real prices.
 
 An idea that uses a bot's score needs no code. In an `ideas/` file: `["bot:FLOW", ">", 7]`.

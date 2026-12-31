@@ -2,6 +2,22 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: four review problems fixed, Grokbot's bots on
+
+**Measured:**
+- Jupiter never sends a zero. In 90 coins it left out the creator's share 51 times and migrations 33 times. Missing migrations fit "none" (0 of 30 graduated coins had a gap). A missing share does not mean none: the chain showed creators holding 0.1% to 48%.
+- One exam was too easy to pass by luck. Simulated with this bot's own 60 coin results, 3 strategies and 15 lessons:
+
+| Rule | True -3% | True 0% | True +5% | True +10% |
+|---|---|---|---|---|
+| Second exam, 40 new coins, 97.5% certain (chosen) | 0% | 3% | 92% | 100% |
+| Second exam, 20 new coins, 90% certain | 0% | 15% | 99% | 100% |
+
+- With one exam only, a break-even strategy passed within 10 lessons in 71% of runs.
+- First look at Grokbot's rules on 53 recorded coins (average -13.4%): SCAN IGNORE -23.2% (14 coins), RUG BLOCK -22.8% (6), SIZE REDUCE -16.7% (26). FLOW STRONG -8.9% against WEAK -7.4%, so no use yet. Small samples, some facts missing.
+
+**Next for Grokbot:** watch the bot table in `REPORT.md`. FLOW is the first one to rethink if its high and low scores stay alike.
+
 ## 2026-12-31, Claude: room for Grokbot's bots, safety limits, the board
 
 **Changed:** Claude's six minis are gone, and `bots/` is ready for Grokbot's own. The balance is now 10 SOL and follows `hardLimits`. New Board view.

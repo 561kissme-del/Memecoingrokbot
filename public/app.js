@@ -61,7 +61,7 @@ function show(s) {
   const b = s.brain;
   text($('standing'), s.killed ? `Buying is stopped: ${s.killed.why}. Grokbot keeps selling, watching and learning.`
     : s.problems.length ? `Needs fixing: ${s.problems[0]}`
-    : !b.champion ? 'The balance waits until a strategy proves itself on coins it has never seen. Practice trades run meanwhile.'
+    : !b.champion ? 'The balance waits until a strategy passes two exams on coins it has never seen. Practice trades run meanwhile.'
       : `${b.champion.name} is trading. Live: ${b.live.coins ? `${pct(b.live.avg)} a coin over ${b.live.coins} of ${b.live.need} coins, ${b.live.proven ? 'proven' : 'not proven yet'}` : 'no finished trades yet'}.`);
   fact('f-practice', s.practice); fact('f-flip', s.flip); fact('f-refused', s.refused);
 
@@ -89,7 +89,7 @@ function show(s) {
   text($('n-brain'), s.studying ? 'Studying' : `${b.coins.toLocaleString()} coins studied`);
   $('bar').style.transform = `scaleX(${Math.max(0, Math.min(1, (b.coins - b.last) / (b.next - b.last)))})`;
   const newest = b.lessons.at(-1);
-  text($('b-note'), !newest ? `First lesson at ${b.first} coins` : `${newest.passed ? 'Passed' : 'Failed'} the last exam: ${newest.coins ? `${pct(newest.avg)} a coin, coin flip ${pct(newest.flip)}` : 'found nothing worth buying'}. Next at ${b.next} coins.`);
+  text($('b-note'), !newest ? `First lesson at ${b.first} coins` : `${b.candidate ? `${b.candidate.name} is facing the second exam. Last first exam` : newest.first || newest.passed ? 'Passed the last exam' : 'Failed the last exam'}: ${newest.coins ? `${pct(newest.avg)} a coin, coin flip ${pct(newest.flip)}` : 'found nothing worth buying'}. Next at ${b.next} coins.`);
   const big = Math.max(5, ...b.lessons.map((l) => Math.abs(l.avg)));
   list($('exams'), b.lessons, (l) => l.at, () => el('i'), (n, l) => {
     const h = Math.max(2, (Math.abs(l.avg) / big) * 21); n.title = `${new Date(l.at).toLocaleString()}: ${pct(l.avg)} on ${l.coins} unseen coins`;
@@ -116,7 +116,7 @@ function show(s) {
 let seated = null;
 function seats(crew) {
   const key = JSON.stringify(crew.map((c) => [c.id, c.job, c.color]));
-  crew.forEach((c) => { const n = document.querySelector(`[data-mini="${c.id}"]`); if (n) n.title = `${c.name}: ${c.does}${c.last ? ` Last: ${c.last.sym} ${c.last.score}/10, ${c.last.verdict}.` : ''}${c.lastError ? ` Error: ${c.lastError}` : ''}`; });
+  crew.forEach((c) => { const n = document.querySelector(`[data-mini="${c.id}"]`); if (n) n.title = `${c.name}: ${c.does}${c.record?.early?.trades ? ` Early sales: ${pct(c.record.early.sold)} a coin, ${pct(c.record.early.held)} if held (${c.record.early.coins} coins).` : ''}${c.last ? ` Last: ${c.last.sym} ${c.last.score}/10, ${c.last.verdict}.` : ''}${c.lastError ? ` Error: ${c.lastError}` : ''}`; });
   if (key === seated) return;
   seated = key;
   $('crewnote').hidden = crew.length > 0;

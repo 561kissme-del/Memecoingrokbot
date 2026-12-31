@@ -5,7 +5,7 @@ import { PLANS } from '../server/config.js';
 import { featuresOf, flows, NAMES, priceAt } from '../server/features.js';
 import { guard, readAudit } from '../server/guard.js';
 import { checkIdea, loadIdeas } from '../server/ideas.js';
-import { decide, judge, lesson, passes, predict, proof, split, stats, train } from '../server/learner.js';
+import { confirms, decide, judge, lesson, passes, predict, proof, split, stats, train } from '../server/learner.js';
 import { openSim, stepSim, stopPrice } from '../server/sim.js';
 import { openStore } from '../server/store.js';
 import { checkBot, createCrew, recordOf } from '../server/crew.js';
@@ -38,7 +38,7 @@ test('features are always numbers', () => {
   assert.deepEqual(Object.keys(x), NAMES); for (const k of NAMES) assert.ok(Number.isFinite(x[k]), k);
 });
 const LIMITS = loadStrategy(new URL('../strategy', import.meta.url).pathname).limits;
-const CHAIN = { mintOff: true, freezeOff: true, risky: [] }, ASSET = { liquidity: 9000, audit: { topHoldersPercentage: 20, devBalancePercentage: 1 } };
+const CHAIN = { mintOff: true, freezeOff: true, risky: [], devPct: 0 }, ASSET = { liquidity: 9000, audit: { topHoldersPercentage: 20, devBalancePercentage: 1, devMints: 1 } };
 test('the guard waits for facts and refuses dangerous coins', () => {
   assert.equal(guard(null, LIMITS).state, 'waiting');
   assert.equal(guard(readAudit(ASSET, null), LIMITS).state, 'waiting');
@@ -47,6 +47,12 @@ test('the guard waits for facts and refuses dangerous coins', () => {
   for (const chain of [{ mintOff: false }, { freezeOff: false }, { risky: [12] }]) assert.equal(guard(readAudit(ASSET, { ...CHAIN, ...chain }), LIMITS).state, 'unsafe');
   for (const audit of [{ topHoldersPercentage: 80 }, { devBalancePercentage: 30 }, { devMints: 606, devMigrations: 2 }]) assert.equal(guard(readAudit({ ...ASSET, audit: { ...ASSET.audit, ...audit } }, CHAIN), LIMITS).state, 'unsafe');
   assert.equal(guard(readAudit({ ...ASSET, liquidity: 2999 }, CHAIN), LIMITS).state, 'unsafe');
+});
+test('a missing creator share never counts as zero', () => {
+  assert.equal(guard(readAudit(ASSET, { ...CHAIN, devPct: null }), LIMITS).state, 'waiting');
+  assert.equal(guard(readAudit(ASSET, { ...CHAIN, devPct: 12 }), LIMITS).state, 'unsafe');
+  const { devMints, ...audit } = ASSET.audit; assert.equal(guard(readAudit({ ...ASSET, audit }, CHAIN), LIMITS).state, 'waiting');
+  assert.equal(guard(readAudit({ ...ASSET, audit: { ...ASSET.audit, devMints: 429 } }, CHAIN), LIMITS).state, 'unsafe');
 });
 test('hidden token rules are read from the chain', () => {
   const mint = (...ext) => { const b = Buffer.alloc(166 + ext.reduce((a, [, d]) => a + 4 + d.length, 0)); let p = 166; for (const [t, d] of ext) { b.writeUInt16LE(t, p); b.writeUInt16LE(d.length, p + 2); Buffer.from(d).copy(b, p + 4); p += 4 + d.length; } return b; };
@@ -81,7 +87,7 @@ test('bots are checked, timed and kept from breaking anything', async () => {
 });
 test('the learner can use a bot, even one that joined later', () => {
   const rows = rowsWith(900, () => 0).map((r, i) => { const v = i < 200 ? undefined : rnd() * 10, y = (v > 6 ? 30 : -20) + (rnd() - 0.5) * 30; return { ...r, x: v === undefined ? r.x : { ...r.x, 'bot:FLOW': v }, y: { scalp: y, swing: y, runner: y } }; });
-  const r = lesson({ rows, champion: null, now: 1 }); assert.equal(r.matters[0].f, 'bot:FLOW'); assert.ok(r.winner);
+  const r = lesson({ rows, champion: null, now: 1 }); assert.equal(r.matters[0].f, 'bot:FLOW'); assert.ok(r.candidate); assert.equal(r.winner, null);
   const rec = recordOf(rows, 'FLOW', stats); assert.ok(rec.high.avg > 20 && rec.low.avg < -10);
 });
 test('five buys of one coin are one piece of evidence', () => { const s = stats([...Array(5).fill({ mint: 'a', pct: 100 }), { mint: 'b', pct: -50 }]); assert.equal(s.coins, 2); assert.equal(s.avg, 25); });
@@ -91,12 +97,26 @@ test('the exam holds only coins newer than the lesson', () => {
 });
 test('it finds a pattern that is really there', () => {
   const r = lesson({ rows: rowsWith(900, (x) => (x.buyShare30 > 60 ? 25 : -20) + (rnd() - 0.5) * 40), champion: null, now: 1 });
-  assert.equal(r.matters[0].f, 'buyShare30'); assert.ok(r.winner); assert.ok(r.exams[0].avg > 10);
+  assert.equal(r.matters[0].f, 'buyShare30'); assert.ok(r.candidate); assert.equal(r.winner, null); assert.ok(r.exams[0].avg > 10);
 });
 test('it rarely passes pure luck', () => {
   let passed = 0;
-  for (let i = 0; i < 25; i++) if (lesson({ rows: rowsWith(400, () => (rnd() - 0.5) * 120 - 5), champion: null, now: i }).winner) passed++;
+  for (let i = 0; i < 25; i++) if (lesson({ rows: rowsWith(400, () => (rnd() - 0.5) * 120 - 5), champion: null, now: i }).candidate) passed++;
   assert.ok(passed <= 3, `${passed} of 25 lucky passes`);
+});
+const picky = { kind: 'idea', id: 'e', name: 'Picky', plan: 'swing', when: [['buyShare30', '>', 50]], addedAt: 0 };
+test('the second exam uses only new coins, is judged once, and decides who may trade', () => {
+  const make = (win) => rowsWith(400, (x) => (x.buyShare30 > 50 ? win : -10) + rnd()), good = make(8), bad = make(-3), cut = good[250].t, candidate = { ...picky, passedAt: cut };
+  const picks = (rows) => rows.filter((r) => r.t > cut && r.x.buyShare30 > 50).length;
+  const some = good.slice(0, 290), early = lesson({ rows: some, champion: null, candidate, now: 9 });
+  assert.equal(early.second.coins, picks(some)); assert.equal(early.second.done, false); assert.equal(early.winner, null); assert.equal(early.candidate.id, 'e');
+  const pass = lesson({ rows: good, champion: null, candidate, now: 9 }); assert.equal(pass.second.coins, picks(good)); assert.ok(pass.second.coins >= 40); assert.equal(pass.winner.id, 'e'); assert.equal(pass.candidate, null);
+  const fail = lesson({ rows: bad, champion: null, candidate, ideas: [picky], now: 9 }); assert.equal(fail.second.done, true); assert.equal(fail.second.passed, false); assert.equal(fail.winner, null);
+  assert.equal(lesson({ rows: good, champion: null, failed: { e: cut }, ideas: [picky], now: 9 }).exams[1].coins, picks(good)); // a failed idea starts again from zero
+});
+test('a break-even strategy rarely gets through the second exam, a good one usually does', () => {
+  const share = (edge) => { let n = 0; for (let i = 0; i < 300; i++) if (confirms(judge(picky, rowsWith(100, (x) => (x.buyShare30 > 50 ? edge : -15) + (rnd() - 0.5) * 80)))) n++; return n / 300; };
+  const even = share(0), good = share(15); assert.ok(even > 0 && even < 0.07, `break-even ${even}`); assert.ok(good > 0.6, `good ${good}`);
 });
 test('one lucky coin does not pass the exam', () => { const j = judge({ kind: 'idea', plan: 'swing', when: [['age', '>', -1]] }, rowsWith(40, () => -2).map((r, i) => (i ? r : { ...r, y: { scalp: 900, swing: 900, runner: 900 } }))); assert.ok(j.avg > 0); assert.equal(passes(j), false); });
 test('an idea is judged only on coins seen after it was written', () => {

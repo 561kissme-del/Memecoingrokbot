@@ -102,6 +102,9 @@ export function judge(brain, rows) {
 
 export const passes = (j) => j.coins >= LEARN.minPickCoins && j.avgNoBest > 0 && j.avg > j.flip && j.se !== null && j.avg - 1.28 * j.se > 0;
 
+/** The second exam: only coins that appeared after the first pass, looked at once, with a higher bar. */
+export const confirms = (j) => j.coins >= LEARN.second.coins && j.avgNoBest > 0 && j.avg > j.flip && j.se !== null && j.avg - LEARN.second.z * j.se > 0;
+
 /** Oldest coins teach, the next ones set the bar, the newest ones are the exam and are never trained on. */
 export function split(rows) {
   const first = new Map();
@@ -116,7 +119,7 @@ export function split(rows) {
   };
 }
 
-export function lesson({ rows, champion, ideas = [], now }) {
+export function lesson({ rows, champion, candidate = null, failed = {}, ideas = [], now }) {
   const { teach, tune, exam, examFrom } = split(rows);
   const models = {}, gains = {};
   for (const plan of PLAN_IDS) {
@@ -137,16 +140,28 @@ export function lesson({ rows, champion, ideas = [], now }) {
   student.threshold = bar?.threshold ?? Infinity;
   const exams = [{ brain: student, ...judge(student, exam) }];
   for (const idea of ideas) {
-    const fresh = rows.filter((r) => r.t > idea.addedAt); // an idea is judged only on coins seen after it was written
+    const fresh = rows.filter((r) => r.t > Math.max(idea.addedAt, failed[idea.id] || 0)); // an idea is judged only on coins seen after it was written, or after it last failed
     exams.push({ brain: idea, ...judge(idea, fresh) });
   }
   const reigning = champion ? judge(champion, exam.filter((r) => r.t > (champion.trainedUntil || champion.addedAt || 0))) : null;
-  const winner = exams.filter(passes).filter((e) => !reigning || reigning.coins < 5 || e.avg > reigning.avg).sort((x, y) => y.avgNoBest - x.avgNoBest)[0] || null;
+  // One strategy at a time faces the second exam. It is judged once, so waiting for a lucky moment does not work.
+  let winner = null, second = null, waiting = candidate;
+  if (candidate) {
+    const fresh = rows.filter((r) => r.t > candidate.passedAt), j = judge(candidate, fresh), old = champion && judge(champion, fresh);
+    const done = j.coins >= LEARN.second.coins, gaveUp = !done && j.flipCoins >= LEARN.second.giveUpAfter;
+    second = { id: candidate.id, name: candidate.name, ...j, done: done || gaveUp, passed: done && confirms(j) && !(old && old.coins >= 5 && old.avg >= j.avg) };
+    if (second.passed) winner = candidate;
+    if (second.done) waiting = null;
+  }
+  if (!waiting && !winner) {
+    const best = exams.filter(passes).filter((e) => e.brain.id !== champion?.id && e.brain.id !== second?.id && (!reigning || reigning.coins < 5 || e.avg > reigning.avg)).sort((x, y) => y.avgNoBest - x.avgNoBest)[0];
+    if (best) waiting = { ...best.brain, passedAt: now };
+  }
   const sum = Object.values(gains).reduce((a, b) => a + b, 0) || 1;
   return {
     at: now, rows: rows.length, coins: new Set(rows.map((r) => r.mint)).size, examCoins: new Set(exam.map((r) => r.mint)).size,
     student, exams: exams.map(({ brain, ...j }) => ({ id: brain.id, name: brain.name, kind: brain.kind, author: brain.author, ...j, passed: passes(j) })), reigning,
-    winner: winner?.brain || null, matters: Object.entries(gains).map(([f, g]) => ({ f, share: g / sum })).sort((x, y) => y.share - x.share).slice(0, 8)
+    winner, candidate: waiting, second, matters: Object.entries(gains).map(([f, g]) => ({ f, share: g / sum })).sort((x, y) => y.share - x.share).slice(0, 8)
   };
 }
 

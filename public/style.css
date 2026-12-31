@@ -91,7 +91,7 @@ dialog form { float: right; } dialog form button { padding: 6px 12px; border-rad
 @media (max-width: 1100px) {
   #board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .col { height: 80dvh; }
   #desk { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-template-areas: none; }
-  #desk > * { grid-area: auto !important; } .hero, .stage { grid-column: 1 / -1 !important; } .stage { order: -1; height: 420px; } .hero { order: -2; padding: 18px 22px; }
+  #desk > * { grid-area: auto !important; } #desk > .hero, #desk > .stage { grid-column: 1 / -1 !important; } .stage { order: -1; height: 420px; } .hero { order: -2; padding: 18px 22px; }
   .panel:not(.hero) { height: 270px; }
 }
 @media (max-width: 680px) {

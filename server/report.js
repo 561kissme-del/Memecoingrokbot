@@ -10,7 +10,8 @@ export function reportText(r, now = Date.now()) {
   const l = r.lessons, b = r.brain;
   const lines = ['# What Grokbot knows right now', '', `Written by the bot itself on ${new Date(now).toISOString().slice(0, 16).replace('T', ' ')} UTC. Do not edit: it is overwritten after every lesson.`,
     'All money is pretend. Results are per coin, after fees, slippage and a 1 second delay each way.', '', '## Where it stands', '',
-    `- **Trading the balance:** ${b.champion ? `${b.champion.name} (${b.champion.kind})` : 'nobody yet. No strategy has passed the exam, so the balance waits.'}`,
+    `- **Trading the balance:** ${b.champion ? `${b.champion.name} (${b.champion.kind})` : 'nobody yet. No strategy has passed both exams, so the balance waits.'}`,
+    b.candidate ? `- **Facing the second exam:** ${b.candidate.name}, needs ${b.candidate.need} new coins` : null,
     b.live ? `- **Live result:** ${pct(b.live.avg)} a coin over ${b.live.coins} coins, worst likely case ${pct(b.live.low)}. ${b.live.proven ? 'PROVEN.' : `Not proven (needs ${b.live.need} coins and a worst case above 0).`}` : null,
     `- **Balance:** ${r.equity.toFixed(3)} SOL, strategy ${r.strategy}`, `- **Studied:** ${b.moments} moments on ${b.coins} safe coins`,
     `- **Coin flip** (buying every safe moment, last 24 h): ${pct(r.flip.avg)} a coin over ${r.flip.coins} coins`,
@@ -19,7 +20,7 @@ export function reportText(r, now = Date.now()) {
   if (l) {
     lines.push('## Last lesson', '', `${l.coins} coins studied. The exam used the newest ${l.examCoins} coins, which the model never saw.`, '', '| Strategy | By | Coins bought | Won | Per coin | Without its best | Coin flip | Passed |', '|---|---|---|---|---|---|---|---|');
     for (const e of l.exams) lines.push(`| ${e.name} | ${e.author || 'the learner'} | ${e.coins} | ${e.coins ? `${e.won.toFixed(0)}%` : '-'} | ${e.coins ? pct(e.avg) : '-'} | ${e.coins ? pct(e.avgNoBest) : '-'} | ${pct(e.flip)} | ${e.passed ? 'yes' : 'no'} |`);
-    lines.push('', `To pass: at least ${LEARN.minPickCoins} coins, a profit even without its best coin, better than the coin flip, and about 90% certain to be above zero.`, '', '## What the model looks at most', '');
+    lines.push('', `First exam: at least ${LEARN.minPickCoins} coins, a profit even without its best coin, better than the coin flip, and about 90% certain to be above zero.`, `Second exam: the same on ${LEARN.second.coins} coins that appeared after the first pass, judged once, and about 97.5% certain. Only then may it trade the balance.`, l.second ? `Last second exam: ${l.second.name}, ${pct(l.second.avg)} a coin on ${l.second.coins} coins, ${l.second.done ? (l.second.passed ? 'passed' : 'failed') : 'still running'}.` : '', '', '## What the model looks at most', '');
     for (const m of l.matters) lines.push(`- ${FEATURES[m.f] || m.f} (\`${m.f}\`): ${(m.share * 100).toFixed(0)}%`);
     lines.push('');
   } else lines.push('## Last lesson', '', `None yet. The first one starts at ${LEARN.firstCoins} coins.`, '');
@@ -27,7 +28,8 @@ export function reportText(r, now = Date.now()) {
   if (!r.crew.length) lines.push('None yet. See `bots/README.md`.', '');
   else lines.push('A useful bot has a clearly better result on its high scores than on its low ones.', '', '| Bot | Desk | Reports | Errors | Vetoes | Coins it scored 7+ | Coins it scored 3 or less |', '|---|---|---|---|---|---|---|',
     ...r.crew.map((b) => `| ${b.name} (\`${b.id}\`) | ${b.job} | ${b.reports} | ${b.errors}${b.lastError ? `: ${b.lastError.replaceAll('|', '/')}` : ''} | ${b.vetoes} | ${b.record?.high.coins ? `${pct(b.record.high.avg)} over ${b.record.high.coins}` : '-'} | ${b.record?.low.coins ? `${pct(b.record.low.avg)} over ${b.record.low.coins}` : '-'} |`), '');
-  if (r.crewProblems.length) lines.push('Could not be loaded:', '', ...r.crewProblems.map((p) => `- ${p}`), '');
+  for (const b of r.crew) { const e = b.record?.early; if (e?.trades) lines.push(`**${b.name}'s early sales:** ${pct(e.sold)} a coin, against ${pct(e.held)} if held to the plan (${e.coins} coins). ${e.low > 0 ? 'Selling early helps.' : 'Not certain yet.'}`, ''); }
+  if (r.crewProblems.length) lines.push('Problems:', '', ...r.crewProblems.map((p) => `- ${p}`), '');
   if (r.ideaProblems.length) lines.push('## Ideas that could not be read', '', ...r.ideaProblems.map((p) => `- ${p}`), '');
   lines.push('## Exits it can choose', '', ...Object.values(PLANS).map((p) => `- **${p.name}:** stop ${p.stop * 100}%, trail ${p.trail * 100}%, target +${p.take * 100}%, at most ${p.maxMs / 60_000} min`), '');
   return lines.join('\n');

@@ -3,7 +3,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PORT } from './config.js';
-import { loadCrew } from './crew.js';
+import { loadCrew } from './crew-host.js';
 import { createEngine } from './engine.js';
 import { loadIdeas } from './ideas.js';
 import { writeReport } from './report.js';
@@ -64,6 +64,6 @@ const push = setInterval(() => {
 }, 200);
 
 server.listen(PORT, '127.0.0.1', () => { engine.start(); setInterval(report, 30 * 60_000).unref(); console.log(`Grokbot is running on http://localhost:${PORT}`); });
-const quit = () => { clearInterval(push); engine.stop(); store.close(); process.exit(0); };
+const quit = () => { clearInterval(push); engine.stop(); crew.close(); store.close(); process.exit(0); };
 process.on('SIGINT', quit);
 process.on('SIGTERM', quit);
