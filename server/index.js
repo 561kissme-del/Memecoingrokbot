@@ -16,7 +16,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const store = openStore(process.env.GROKBOT_DB || path.join(ROOT, 'data', 'grokbot.db'));
 const KNOWLEDGE = process.env.GROKBOT_KNOWLEDGE || path.join(ROOT, 'knowledge');
 const report = () => { try { writeReport(KNOWLEDGE, engine.report()); } catch (e) { console.error('[report]', e.message); } };
-const strategy = loadStrategy(path.join(ROOT, 'strategy')), crew = await loadCrew(process.env.GROKBOT_BOTS || path.join(ROOT, 'bots'));
+const strategy = loadStrategy(path.join(ROOT, 'strategy')), crew = await loadCrew(process.env.GROKBOT_BOTS || path.join(ROOT, 'bots'), { notebook: store.notebook });
 [...strategy.problems, ...crew.problems].forEach((p) => console.error(`[setup] ${p}`));
 const engine = createEngine({ store, strategy, crew, getIdeas: () => loadIdeas(path.join(ROOT, 'ideas'), store), onLesson: () => setTimeout(report, 3000) });
 const screens = new Set();

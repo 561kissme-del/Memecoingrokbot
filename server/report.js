@@ -6,6 +6,8 @@ import { FEATURES } from './features.js';
 
 const pct = (v) => (v === null || v === undefined || !Number.isFinite(v) ? '-' : `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`);
 
+const HELPS = { helps: 'helps', backwards: 'works backwards', unclear: 'no clear difference yet', same: 'always says the same', early: 'too early' };
+
 export function reportText(r, now = Date.now()) {
   const l = r.lessons, b = r.brain;
   const lines = ['# What Grokbot knows right now', '', `Written by the bot itself on ${new Date(now).toISOString().slice(0, 16).replace('T', ' ')} UTC. Do not edit: it is overwritten after every lesson.`,
@@ -26,9 +28,10 @@ export function reportText(r, now = Date.now()) {
   } else lines.push('## Last lesson', '', `None yet. The first one starts at ${LEARN.firstCoins} coins.`, '');
   lines.push("## Grokbot's mini bots", '');
   if (!r.crew.length) lines.push('None yet. See `bots/README.md`.', '');
-  else lines.push('A useful bot has a clearly better result on its high scores than on its low ones.', '', '| Bot | Desk | Reports | Errors | Vetoes | Coins it scored 7+ | Coins it scored 3 or less |', '|---|---|---|---|---|---|---|',
-    ...r.crew.map((b) => `| ${b.name} (\`${b.id}\`) | ${b.job} | ${b.reports} | ${b.errors}${b.lastError ? `: ${b.lastError.replaceAll('|', '/')}` : ''} | ${b.vetoes} | ${b.record?.high.coins ? `${pct(b.record.high.avg)} over ${b.record.high.coins}` : '-'} | ${b.record?.low.coins ? `${pct(b.record.low.avg)} over ${b.record.low.coins}` : '-'} |`), '');
+  else lines.push('Average result per coin after each verdict, kindest first, with the number of coins. A useful bot has clearly better results behind its kind verdicts. A judgement needs two verdicts with 20 coins each.', '', '| Bot | Desk | Reports | Errors | Vetoes | What its verdicts were followed by | Verdict on the bot |', '|---|---|---|---|---|---|---|',
+    ...r.crew.map((b) => `| ${b.name} (\`${b.id}\`) | ${b.job} | ${b.reports} | ${b.errors}${b.lastError ? `: ${b.lastError.replaceAll('|', '/')}` : ''} | ${b.vetoes} | ${(b.record?.verdicts || []).map((v) => `${v.verdict} ${pct(v.avg)} (${v.coins})`).join(', ') || '-'} | ${HELPS[b.record?.helps?.state || 'early']} |`), '');
   for (const b of r.crew) { const e = b.record?.early; if (e?.trades) lines.push(`**${b.name}'s early sales:** ${pct(e.sold)} a coin, against ${pct(e.held)} if held to the plan (${e.coins} coins). ${e.low > 0 ? 'Selling early helps.' : 'Not certain yet.'}`, ''); }
+  if (r.memory) lines.push('## Memory', '', `- ${r.memory.seen} coins from ${r.memory.creators} creators, ${r.memory.repeatCreators} of them seen more than once`, `- ${r.memory.rugs} coins crashed 70% or more inside two minutes, ${r.memory.migrated} migrated`, '');
   if (r.crewProblems.length) lines.push('Problems:', '', ...r.crewProblems.map((p) => `- ${p}`), '');
   if (r.ideaProblems.length) lines.push('## Ideas that could not be read', '', ...r.ideaProblems.map((p) => `- ${p}`), '');
   lines.push('## Exits it can choose', '', ...Object.values(PLANS).map((p) => `- **${p.name}:** stop ${p.stop * 100}%, trail ${p.trail * 100}%, target +${p.take * 100}%, at most ${p.maxMs / 60_000} min`), '');

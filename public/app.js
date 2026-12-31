@@ -69,7 +69,7 @@ function show(s) {
   $('feed').classList.toggle('on', f.live);
   text($('feed').lastElementChild, f.live ? `${f.watching} coins, each read every ${((f.cycleMs || 1000) / 1000).toFixed(1)} s, ${f.streaming} streamed live` : `No live prices${f.error ? `: ${f.error}` : ''}`);
   $('kill').setAttribute('aria-pressed', Boolean(s.killed)); text($('kill'), s.killed ? 'Allow buying' : 'Stop buying');
-  seats(s.crew);
+  seats(s.crew); drawCrew();
 
   text($('n-scout'), `${s.count.seen.toLocaleString()} found`);
   list($('tiles'), s.fresh.slice(0, 9), (c) => c.mint, () => button('tile', el('span', 'coin'), el('strong'), el('span')), (n, c) => {
@@ -113,6 +113,32 @@ function show(s) {
   if (s.recent[0]) lastSale(s.recent[0]);
   list($('squares'), [...s.recent].reverse(), (t) => t.id, () => el('i'), (n, t) => { n.className = t.book; n.title = `${t.sym} ${pct(t.pct)}${t.book === 'practice' ? ', practice' : ''}`; n.style.setProperty('--c', t.pct > 0 ? WIN : LOSS); n.style.setProperty('--o', Math.min(1, 0.45 + Math.abs(t.pct) / 50)); });
 }
+// ---- the Bots screen: does each bot's opinion match what happened?
+const STATE = { helps: 'Helps', backwards: 'Works backwards', unclear: 'No clear difference yet', same: 'Always says the same', early: 'Too early to tell' };
+function makeBot(c) {
+  const n = el('article', 'bot', el('div', 'bothead', el('span', 'mini'), el('div', '', el('h3', '', c.name), el('p', '', c.does)), el('strong', 'state')), el('ul', 'said'), el('p', 'note'));
+  n.dataset.bot = c.id; return n;
+}
+function drawCrew() {
+  if (view !== 'crew' || !S) return;
+  const m = S.memory, mem = [['Coins remembered', m.seen], ['Creators', m.creators], ['Creators seen again', m.repeatCreators], ['Crashed in 2 minutes', m.rugs]];
+  list($('memory'), mem, (v) => v[0], (v) => el('div', '', el('dt', '', v[0]), el('dd')), (n, v) => text(n.lastChild, v[1].toLocaleString('en-US')));
+  for (const c of S.crew) {
+    const n = document.querySelector(`[data-bot="${c.id}"]`), r = c.record; if (!n) continue;
+    const v = r?.verdicts || [], h = r?.helps || { state: 'early' }, big = Math.max(20, ...v.map((x) => Math.abs(x.avg)));
+    const st = n.querySelector('.state'); text(st, STATE[h.state]); st.dataset.s = h.state;
+    st.title = h.best ? `${h.best} coins did ${signed(h.gap)} points ${h.gap >= 0 ? 'better' : 'worse'} than ${h.worst} coins, give or take ${h.wide.toFixed(1)}.` : 'Needs two different verdicts with 20 coins each.';
+    list(n.querySelector('.said'), v, (x) => x.verdict, () => el('li', '', el('b'), el('i', '', el('i')), el('span'), el('em')), (row2, x) => {
+      const word = x.verdict.replaceAll('_', ' ').toLowerCase(), [b, bar, val, k] = row2.children;
+      text(b, word[0].toUpperCase() + word.slice(1)); bar.firstChild.style.transform = `scaleX(${Math.abs(x.avg) / big})`; bar.firstChild.className = x.avg >= 0 ? 'up' : 'down';
+      text(val, pct(x.avg)); val.className = x.avg >= 0 ? 'win' : 'loss'; text(k, `${x.coins} coin${x.coins === 1 ? '' : 's'}`);
+    });
+    const e = r?.early, parts = [v.length ? null : 'No finished coins yet.', c.vetoes ? `Said no to a buy ${c.vetoes} time${c.vetoes === 1 ? '' : 's'}.` : null,
+      e?.trades ? `Selling early made ${pct(e.sold)} a coin, holding ${pct(e.held)} (${e.coins} coins).` : null, c.notes ? `${c.notes} notes in memory.` : null, c.errors ? `${c.errors} error${c.errors === 1 ? '' : 's'}: ${c.lastError}` : null];
+    text(n.querySelector('.note'), parts.filter(Boolean).join(' '));
+  }
+}
+
 let seated = null;
 function seats(crew) {
   const key = JSON.stringify(crew.map((c) => [c.id, c.job, c.color]));
@@ -122,6 +148,7 @@ function seats(crew) {
   $('crewnote').hidden = crew.length > 0;
   const list = [];
   document.querySelectorAll('.seat').forEach((seat) => seat.replaceChildren(...crew.filter((c) => c.job === seat.dataset.job).map((c) => { const el2 = el('span', 'mini'); el2.dataset.mini = c.id; el2.setAttribute('role', 'img'); el2.setAttribute('aria-label', c.name); list.push({ id: c.id, job: c.job, color: c.color, el: el2 }); return el2; })));
+  $('cards').replaceChildren(...crew.map((c) => { const n = makeBot(c); list.push({ id: `${c.id}-card`, job: c.job, color: c.color, el: n.querySelector('.mini') }); return n; }));
   bots.seat(list);
 }
 const NAMES = { age: 'Coin age', mcap: 'Market cap', ret10: 'Move in 10 s', ret30: 'Move in 30 s', ret60: 'Move in 1 min', ret180: 'Move in 3 min', fromHigh: 'Drop from its high', fromLow: 'Rise from its low', buy30: 'SOL bought, 30 s', sell30: 'SOL sold, 30 s', buyShare30: 'Share of buying, 30 s', buyShare120: 'Share of buying, 2 min', active30: 'Busy seconds', speedUp: 'Volume speeding up', bigTrade: 'Biggest trade', wobble: 'Price wobble', liquidity: 'SOL in the pool', migrated: 'Has migrated', topPct: 'Top holders', devPct: 'Creator holds', holders: 'Number of holders', botPct: 'Bots hold', devMints: 'Coins by this creator', devRate: 'Creator success rate' };
@@ -138,15 +165,16 @@ const byMint = (box, mint) => [...$(box).children].find((n) => n.dataset.mint ==
 let talkUntil = 0, guardAt = 0, tapeAt = 0;
 function happened(e, live = true) {
   if (e.kind !== 'filled') { const row = el('li', '', el('time', '', new Date(e.t).toLocaleTimeString('en-GB')), el('span', '', e.text)); row.title = e.text; $('log').prepend(row); while ($('log').children.length > 40) $('log').lastChild.remove(); }
-  if (e.job === 'safety' && (!live || Date.now() - guardAt > 900)) {
+  if (e.checks && (!live || Date.now() - guardAt > 900)) {
     guardAt = Date.now(); icon($('g-icon'), e); text($('g-sym'), e.sym); text($('g-why'), e.text.replace(/^.*? (passes|refused: )/, (m, w) => (w === 'passes' ? 'passes' : ''))); text($('g-state'), e.kind === 'safe' ? 'Safe' : 'Refused'); $('g-state').className = e.kind === 'safe' ? 'win' : 'loss';
     list($('switches'), e.checks, (c) => c[0], () => el('li', '', el('i'), el('span')), (n, c) => { n.className = c[1] ? 'on' : 'off'; text(n.children[1], c[0]); });
-  } else if (e.job === 'safety') return;
+  } else if (e.checks) return;
   if (!live) return;
   const big = ['buy', 'sell', 'lesson', 'demote', 'migrate', 'kill'].includes(e.kind);
   if (big || Date.now() > talkUntil) { text($('speech'), e.text); talkUntil = Date.now() + (big ? 3200 : 1500); }
   const base = { job: e.job, icon: e.icon, sym: e.sym, urgent: big };
   if (e.kind === 'new' || e.kind === 'migrate') bots.act({ ...base, target: () => byMint('tiles', e.mint), carry: 'in', label: e.kind === 'migrate' ? 'Migrated' : e.sym });
+  else if (e.kind === 'rug') bots.act({ ...base, target: () => byMint('tiles', e.mint), carry: 'in', label: 'Crashed', tone: LOSS });
   else if (e.job === 'safety') bots.act({ ...base, target: () => $('g-icon'), carry: 'out', label: e.kind === 'safe' ? 'Safe' : 'Refused', tone: e.kind === 'safe' ? undefined : LOSS });
   else if (e.kind === 'read') { if (Date.now() - tapeAt < 700) return; tapeAt = Date.now(); bots.act({ ...base, target: () => byMint('charts', e.mint), carry: 'in', label: `${Math.round(e.v * 100)}% buying` }); }
   else if (e.kind === 'buy') bots.act({ ...base, target: () => byMint('holding', e.mint), carry: 'out', label: e.book === 'practice' ? 'Practice' : sols(e.sol) });
@@ -166,6 +194,8 @@ async function openCoin(mint) {
   text($('d-span'), 'Price over the last 10 minutes, or since Grokbot found it');
   $('d-checks').replaceChildren(...(c.checks.length ? c.checks.map((k) => el('li', '', el('b', k.ok ? '' : 'loss', k.id), el('span', k.ok ? 'note' : '', k.detail))) : [el('li', 'note', c.why)]));
   $('d-reports').replaceChildren(...Object.entries(c.reports).map(([id, k]) => el('li', '', el('b', '', S.crew.find((b) => b.id === id)?.name || id), el('span', 'note', `${k.score}/10 ${k.verdict}. ${k.evidence.join('. ')}`))));
+  const past = c.history?.creator, known2 = past?.seen ? `${past.seen} earlier coin${past.seen === 1 ? '' : 's'} seen, ${past.rugs} crashed, ${past.migrated} migrated` : 'no earlier coins seen yet';
+  $('d-reports').prepend(el('li', '', el('b', past?.rugs ? 'loss' : '', 'Creator past'), el('span', 'note', known2)));
   $('d-link').href = `https://pump.fun/coin/${encodeURIComponent(mint)}`;
   if (!$('coin').open) $('coin').showModal();
 }
@@ -220,10 +250,11 @@ function drawBoard() {
     if (!list2.length) { if (!c.rows.querySelector('.empty')) c.rows.replaceChildren(el('p', 'empty', '')); text(c.rows.firstChild, all.length ? 'No coin matches your filters.' : 'No coins here right now.'); } else { c.rows.querySelector('.empty')?.remove(); list(c.rows, list2, (k) => k.mint, makeRow, fillRow); }
   }
 }
-function setView(v) { view = v; for (const k of ['desk', 'board']) { $(k).hidden = k !== v; $(`t-${k}`).setAttribute('aria-selected', k === v); $(`t-${k}`).tabIndex = k === v ? 0 : -1; } document.body.dataset.view = v; localStorage.setItem('view', v); drawBoard(); }
-for (const k of ['desk', 'board']) $(`t-${k}`).addEventListener('click', () => setView(k));
-document.querySelector('.tabs').addEventListener('keydown', (e) => { if (!e.key.startsWith('Arrow')) return; const v = view === 'desk' ? 'board' : 'desk'; setView(v); $(`t-${v}`).focus(); });
-setView(localStorage.getItem('view') === 'board' ? 'board' : 'desk');
+const VIEWS = ['desk', 'board', 'crew'];
+function setView(v) { view = v; for (const k of VIEWS) { $(k).hidden = k !== v; $(`t-${k}`).setAttribute('aria-selected', k === v); $(`t-${k}`).tabIndex = k === v ? 0 : -1; } document.body.dataset.view = v; localStorage.setItem('view', v); drawBoard(); drawCrew(); }
+for (const k of VIEWS) $(`t-${k}`).addEventListener('click', () => setView(k));
+document.querySelector('.tabs').addEventListener('keydown', (e) => { if (!e.key.startsWith('Arrow')) return; const v = VIEWS[(VIEWS.indexOf(view) + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? 2 : 1)) % 3]; setView(v); $(`t-${v}`).focus(); });
+setView(VIEWS.includes(localStorage.getItem('view')) ? localStorage.getItem('view') : 'desk');
 
 const source = new EventSource('/api/live');
 source.onmessage = (m) => {

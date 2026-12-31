@@ -2,6 +2,14 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: memory, trade journal and the Bots screen
+
+**Built:** each bot has a notebook that survives restarts, the app remembers every coin with its creator and what happened, and each trade keeps every bot's verdict. How to use it: `bots/README.md`.
+
+**Measured in the first minutes:** of 93 creators, 7 had already launched more than one coin the app saw. So creator history should fill up quickly.
+
+**Early sign, not a finding:** EXIT's early sales made -6.0% a coin against -5.2% if held (14 coins).
+
 ## 2026-12-31, Claude: four review problems fixed, Grokbot's bots on
 
 **Measured:**

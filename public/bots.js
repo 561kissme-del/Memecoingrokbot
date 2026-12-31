@@ -122,12 +122,31 @@ export function createBots(canvas, stage) {
     if (j && u !== null && u > 0.12) { const f = u * N, n = Math.min(N - 1, Math.floor(f)), a = pts[n], b = pts[n + 1]; arm.token = [mix(a[0], b[0], f - n), mix(a[1], b[1], f - n), j.e]; } else arm.token = null;
   }
 
+  function drawMinis(cx, cy, live, dt) {
+    for (const m of small) {
+      if (!m.el.offsetParent) continue;
+      const r = m.el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > H) continue;
+      m.hop += dt;
+      const q = Math.min(1, m.hop / 0.55), up = live * Math.sin(q * Math.PI) * 5, sq = live * (q < 1 ? Math.sin(q * TAU) * 0.13 : 0);
+      const mx = r.left + 20, my = r.top + 19 - up, c = m.color.match(/\w\w/g).map((h) => parseInt(h, 16));
+      const look = q < 1 ? [0.2, 0.75] : [Math.max(-1, Math.min(1, (cx - mx) / 300)) * 0.7, Math.max(-1, Math.min(1, (cy - my) / 300)) * 0.6];
+      m.look = m.look.map((v, i) => mix(v, look[i], 1 - Math.exp(-dt * 10)));
+      // little feet, so a mini reads as its own small worker
+      g.strokeStyle = rgb(c, 0.8); g.lineWidth = 4; g.lineCap = 'round';
+      for (const s of [-1, 1]) { g.beginPath(); g.moveTo(mx + s * 7, my + 11); g.quadraticCurveTo(mx + s * 11, my + 19, mx + s * (16 + sq * 14), my + 15 + Math.sin(clock * 2.2 * live + s) * 1.2); g.stroke(); }
+      g.save(); g.translate(mx, my); g.scale(1 + sq, 1 - sq); ball(0, 0, 15.5, c); eyes(0, 0, 15.5, m.look, 0.14, clock % 4.3 > 4.18 ? 0.12 : 1); g.restore();
+      if (m.job === 'learn' && studying) { g.strokeStyle = m.color; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 19, clock * 5, clock * 5 + 1.8); g.stroke(); }
+    }
+  }
+
   function frame(ms) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (ms - last) / 1000 || 0); last = ms;
-    if (document.hidden || !stage.offsetParent) { if (canvas.width && !document.hidden) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); } return; }
+    if (document.hidden) return;
     clock += dt;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    if (!stage.offsetParent) { drawMinis(W / 2, H * 0.4, calm.matches ? 0 : 1, dt); return; } // another screen is open
     const b = stage.getBoundingClientRect(), R = Math.max(40, Math.min(74, b.height * 0.155, b.width * 0.13));
     const live = calm.matches ? 0 : 1;
     const cx = b.left + b.width / 2 + Math.sin(clock * 0.5) * 6 * live, cy = b.top + b.height * 0.47 + Math.sin(clock * 1.1) * 5 * live;
@@ -148,20 +167,7 @@ export function createBots(canvas, stage) {
     }
     for (const p of pops) { p.t += dt; const q = p.t / 0.5; if (q >= 1) continue; g.globalAlpha = 1 - q; g.strokeStyle = p.c; g.lineWidth = 2; g.beginPath(); g.arc(p.p[0], p.p[1], 8 + 20 * outBack(Math.min(1, q)), 0, TAU); g.stroke(); g.globalAlpha = 1; }
     pops = pops.filter((p) => p.t < 0.5);
-    for (const m of small) {
-      const r = m.el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > H) continue;
-      m.hop += dt;
-      const q = Math.min(1, m.hop / 0.55), up = live * Math.sin(q * Math.PI) * 5, sq = live * (q < 1 ? Math.sin(q * TAU) * 0.13 : 0);
-      const mx = r.left + 20, my = r.top + 19 - up, c = m.color.match(/\w\w/g).map((h) => parseInt(h, 16));
-      const look = q < 1 ? [0.2, 0.75] : [Math.max(-1, Math.min(1, (cx - mx) / 300)) * 0.7, Math.max(-1, Math.min(1, (cy - my) / 300)) * 0.6];
-      m.look = m.look.map((v, i) => mix(v, look[i], 1 - Math.exp(-dt * 10)));
-      // little feet, so a mini reads as its own small worker
-      g.strokeStyle = rgb(c, 0.8); g.lineWidth = 4; g.lineCap = 'round';
-      for (const s of [-1, 1]) { g.beginPath(); g.moveTo(mx + s * 7, my + 11); g.quadraticCurveTo(mx + s * 11, my + 19, mx + s * (16 + sq * 14), my + 15 + Math.sin(clock * 2.2 * live + s) * 1.2); g.stroke(); }
-      g.save(); g.translate(mx, my); g.scale(1 + sq, 1 - sq); ball(0, 0, 15.5, c); eyes(0, 0, 15.5, m.look, 0.14, clock % 4.3 > 4.18 ? 0.12 : 1); g.restore();
-      if (m.job === 'learn' && studying) { g.strokeStyle = m.color; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 19, clock * 5, clock * 5 + 1.8); g.stroke(); }
-    }
+    drawMinis(cx, cy, live, dt);
   }
   requestAnimationFrame(frame);
   return { act, feel, seat(list) { small = list.map((m) => ({ hop: 9, look: [0, 0], ...small.find((o) => o.id === m.id), ...m })); }, study(v) { studying = v; } };

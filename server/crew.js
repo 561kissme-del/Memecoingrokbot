@@ -1,4 +1,6 @@
 // The rules for Grokbot's mini bots: format, time limit, vetoes, records. crew-host.js runs them in a locked process.
+import { createMemory } from './memory.js';
+
 
 export const JOBS = ['find', 'safety', 'flow', 'learn', 'buy', 'sell'];
 export const VETO = ['BLOCK', 'SKIP', 'NO_TRADE', 'AVOID_ENTRY'];
@@ -22,13 +24,13 @@ export function cleanReport(r) {
 }
 const inTime = (p, ms) => { let timer; return Promise.race([p, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`took longer than ${ms} ms`)), ms); })]).finally(() => clearTimeout(timer)); };
 
-export function createCrew(list = [], problems = []) {
-  const bots = [], state = new Map();
-  for (const b of list) { const bad = checkBot(b) || (state.has(b.id) ? 'id is used twice' : null); if (bad) { problems.push(`${b?.id || 'a bot'}: ${bad}`); continue; } bots.push(b); state.set(b.id, { reports: 0, vetoes: 0, errors: 0, lastError: null, last: null }); }
+export function createCrew(list = [], problems = [], memoryFor = () => createMemory()) {
+  const bots = [], state = new Map(), notebooks = new Map();
+  for (const b of list) { const bad = checkBot(b) || (state.has(b.id) ? 'id is used twice' : null); if (bad) { problems.push(`${b?.id || 'a bot'}: ${bad}`); continue; } bots.push(b); notebooks.set(b.id, memoryFor(b.id)); state.set(b.id, { reports: 0, vetoes: 0, errors: 0, lastError: null, last: null }); }
   async function ask(b, method, input) {
     const s = state.get(b.id);
     try {
-      const r = cleanReport(await inTime(Promise.resolve().then(() => b[method](structuredClone(input))), LIMIT_MS));
+      const r = cleanReport(await inTime(Promise.resolve().then(() => b[method]({ ...structuredClone(input), memory: notebooks.get(b.id) })), LIMIT_MS));
       if (r) { s.reports++; s.last = { sym: input.coin.sym, mint: input.coin.mint, score: r.score, verdict: r.verdict }; }
       return r;
     } catch (e) { s.errors++; s.lastError = String(e.message).slice(0, 160); return null; }
@@ -61,9 +63,19 @@ export function earlyOf(trades, id, stats) {
   return { trades: mine.length, coins: gain.coins, sold: of((t) => t.pct).avg, held: of((t) => t.held).avg, gain: gain.avg, low: gain.se === null ? null : gain.avg - 1.96 * gain.se };
 }
 
-/** Did a bot's high scores really do better than its low ones? Each coin counts once per side. */
+/** Does a bot's opinion match what happened? Every studied coin counts, bought or not. Each coin counts once per verdict. */
 export function recordOf(rows, id, stats) {
-  const k = `bot:${id}`, out = (r) => ({ mint: r.mint, pct: (r.y.scalp + r.y.swing + r.y.runner) / 3 });
-  const has = rows.filter((r) => r.x[k] !== undefined), hi = stats(has.filter((r) => r.x[k] >= 7).map(out)), lo = stats(has.filter((r) => r.x[k] <= 3).map(out));
-  return { moments: has.length, high: { coins: hi.coins, avg: hi.avg }, low: { coins: lo.coins, avg: lo.avg } };
+  const k = `bot:${id}`, out = (r) => ({ mint: r.mint, pct: (r.y.scalp + r.y.swing + r.y.runner) / 3 }), mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+  const has = rows.filter((r) => r.x[k] !== undefined), side = (f) => { const s = stats(has.filter(f).map(out)); return { coins: s.coins, avg: s.avg }; };
+  const groups = new Map();
+  for (const r of has) if (r.said?.[id]) (groups.get(r.said[id]) || groups.set(r.said[id], []).get(r.said[id])).push(r);
+  const verdicts = [...groups].map(([verdict, g]) => { const s = stats(g.map(out)); return { verdict, score: mean(g.map((r) => r.x[k])), coins: s.coins, avg: s.avg, se: s.se }; }).sort((a, b) => b.score - a.score);
+  return { moments: has.length, coins: stats(has.map(out)).coins, high: side((r) => r.x[k] >= 7), low: side((r) => r.x[k] <= 3), verdicts, helps: opinion(verdicts) };
+}
+/** Compares the kindest and the harshest verdict that each have enough coins. */
+export function opinion(verdicts, need = 20) {
+  const enough = verdicts.filter((v) => v.coins >= need && v.se !== null);
+  if (enough.length < 2) return { state: verdicts.length === 1 && verdicts[0].coins >= need ? 'same' : 'early' };
+  const a = enough[0], b = enough.at(-1), gap = a.avg - b.avg, wide = 1.96 * Math.hypot(a.se, b.se);
+  return { state: gap - wide > 0 ? 'helps' : gap + wide < 0 ? 'backwards' : 'unclear', gap, wide, best: a.verdict, worst: b.verdict };
 }

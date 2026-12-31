@@ -4,16 +4,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanReport, VETO } from './crew.js';
+import { createMemory } from './memory.js';
 
 const SERVER = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(SERVER);
 const COUNTS = ['reports', 'errors', 'vetoes'];
 const NO_ANSWER = { reports: {}, veto: { id: 'CREW', why: 'the mini bots did not answer' } }; // no answer is never a yes
 
-export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5 } = {}) {
+export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5, notebook = null } = {}) {
   const dir = fs.existsSync(folder) ? fs.realpathSync(folder) : folder;
   let files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort() : [];
   let child = null, busyFile = null, info = [], loadProblems = [], restarts = 0, seq = 0, closed = false, down = false;
+  const books = new Map(), saved = notebook?.load() || {};
+  const bookOf = (id) => { if (!books.has(id)) books.set(id, createMemory(saved[id], (k, v, expires) => notebook?.save(id, k, v, expires))); return books.get(id); };
+  /** Saves what the bots wrote down. Sizes and limits are checked again here. */
+  function keep(notes) {
+    if (!Array.isArray(notes)) return;
+    for (const [id, k, v, expires] of notes.slice(-2000)) {
+      if (!info.some((b) => b.id === id)) continue;
+      try { if (v === undefined || v === null && !expires) bookOf(id).delete(k); else bookOf(id).set(k, v, { ttlMs: expires - Date.now() }); } catch { /* not saved */ }
+    }
+  }
   const off = [], waiting = new Map(), before = new Map(); // before: counts from earlier processes
+
+  const notesNow = () => { for (const id of Object.keys(saved)) bookOf(id); return Object.fromEntries([...books].map(([id, b]) => [id, b.dump()])); };
 
   function start() {
     if (!files.length) { info = []; return Promise.resolve(); }
@@ -28,6 +41,7 @@ export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5 } = 
         if ('at' in m) { busyFile = m.at; return; }
         if (Array.isArray(m.info)) info = m.info;
         if (m.ready) { clearTimeout(slow); loadProblems = m.problems; child = own; done(); return; }
+        keep(m.notes);
         const w = waiting.get(m.id);
         if (w) { waiting.delete(m.id); clearTimeout(w.timer); w.done(m.out); }
       });
@@ -43,7 +57,7 @@ export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5 } = 
         if (++restarts > maxRestarts) { down = true; off.push('The mini bots kept crashing, so they are off until the next start. Nothing is bought while they are off.'); done(); return; }
         start().then(done);
       });
-      own.send({ dir, files }, () => {});
+      own.send({ dir, files, notes: notesNow() }, () => {});
     });
   }
   /** Ends a frozen process. The bot that was running is left out from now on. */
@@ -74,7 +88,7 @@ export async function loadCrew(folder, { deadlineMs = 3500, maxRestarts = 5 } = 
       return { reports, veto: veto ? { id: veto[0], why: veto[1].evidence[0] || veto[1].verdict } : null };
     },
     async watch(input) { const out = await call('watch', input); return out && info.some((b) => b.id === out.id) ? { id: out.id, why: String(out.why).slice(0, 160) } : null; },
-    info: (record = {}) => info.map((b) => ({ ...b, ...Object.fromEntries(COUNTS.map((k) => [k, b[k] + (before.get(b.id)?.[k] || 0)])), record: record[b.id] || null })),
+    info: (record = {}) => info.map((b) => ({ ...b, ...Object.fromEntries(COUNTS.map((k) => [k, b[k] + (before.get(b.id)?.[k] || 0)])), record: record[b.id] || null, notes: bookOf(b.id).size().keys })),
     close() { process.off('exit', kill); kill(); }
   };
 }

@@ -48,9 +48,30 @@ export default {
 - `features`: 24 measurements, listed in `server/features.js`. `-1` or `-999` means unknown.
 - `audit`: holders, topPct, devPct, bundlePct, botPct, devMints, devMigrations, liquidity, volume5m, buys5m, sells5m
 - `prices`: up to 600 recent `{ t, price, sol }`
+- `history`: what the app remembers from **other** coins. Any part is `null` when there is nothing to look up.
+  - `creator`: `{ seen, rugs, migrated, bestPeak, coins }`, where `coins` holds the creator's last 5 (`sym`, `name`, `rugged`, `stage`, `peakMcap`, `lastMcap`, `firstSeen`)
+  - `sameName` and `sameLink`: `{ seen, rugs, migrated, bestPeak }` for coins first seen before this one was launched
+- `memory`: your bot's own notebook, see below
 - `reports`: what the others said. Filled only for bots with `last: true`.
 
 **`watch()`** is optional, takes the same input plus `trade: { pct, heldSeconds, plan }`, and runs about every 3 seconds for each held coin. Return a full report with `SELL_ALL` to sell.
+
+## Memory
+
+Each bot has a notebook that survives restarts. Works in `review()` and `watch()`, no `await` needed:
+
+```js
+memory.set('theme:frogs', { rose: 4, seen: 9 }, { ttlMs: 3600_000 }); // kept 7 days if you give no time, 30 at most
+memory.get('theme:frogs');   // the value, or null
+memory.list('theme:');       // [{ key, value }]
+memory.delete('theme:frogs');
+```
+
+- Limits per bot: 2,000 notes, 256 KB in total, 4,096 characters a note, 100 a key. When full, the oldest note goes. A note that is too big throws.
+- Other bots' notebooks are not handed to you. The app does the saving, so bots still cannot touch files.
+- **What `rugs` means:** the coin lost 70% or more inside two minutes, starting from $5K or more, while the app was watching. It is a measured crash, not proof of bad intent. A slow slide does not count, and neither does a crash after the app stopped watching.
+- **It started empty on 2026-12-31**, so for a while most creators have no past. `seen: 0` means unknown, not safe.
+- The outcome of the coin you are judging is never in there.
 
 ## What a bot can and cannot do
 
@@ -60,7 +81,7 @@ export default {
 - A bot that throws, breaks the format or takes longer than 1.5 seconds is ignored for that coin, and the error is counted.
 - **Bots run in a separate, locked process.** They can read `bots/` and `server/`, and nothing else: no network, no writing, no other programs, no settings. Tests check this. It needs Node 25 or newer to block the network. The lock is a strong seat belt, not a vault, so new bots are still read before they run.
 - A bot that gets stuck (an endless loop) is shut down, named on screen and left out until the next start. Nothing is bought while the bots are not answering.
-- Memory kept inside a bot, as in TREND and NARRATIVE, is lost at every restart.
+- Plain variables inside a bot, as in TREND and NARRATIVE today, are lost at every restart. Use `memory`.
 - Never copy trades, touch wallets or keys, or read files outside the project.
 - **No paid model calls yet.** The daily caps (240 calls, $1.50) are not built. Until Claude adds a shared, capped client, use plain rules. Open an issue when you need it.
 
@@ -71,7 +92,7 @@ npm run bots   # loads every bot and shows what it says about an example coin
 npm test
 ```
 
-Bots load when the app starts, so it needs a restart after you push. `knowledge/REPORT.md` then compares coins each bot scored 7 or more with those it scored 3 or less. If the two results are the same, the bot isn't helping: change it or remove it.
+Bots load when the app starts, so it needs a restart after you push. The **Bots** screen and `knowledge/REPORT.md` then show what followed each of its verdicts, bought or not. With 20 coins behind two different verdicts, it is called helpful, unclear or backwards. If it stays unclear, change it or remove it.
 
 For bots with `watch()`, the report also shows what each early sale made next to what holding to the plan would have made, on the same real prices.
 

@@ -3,6 +3,7 @@
 import { Worker } from 'node:worker_threads';
 import { BOOK, FEED, LEARN, MOMENT, PLANS, PLAN_IDS } from './config.js';
 import { createCrew, earlyOf, recordOf } from './crew.js';
+import { follow } from './history.js';
 import { createFeed, jup, mintFacts, sellQuote } from './feed.js';
 import { featuresOf, flows, priceAt } from './features.js';
 import { guard, readAudit } from './guard.js';
@@ -45,7 +46,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     return c;
   }
   const busy = (c) => c.moments.length > 0 || open.some((o) => o.mint === c.mint) || shadows.some((h) => h.mint === c.mint);
-  function forget(c) { if (busy(c)) return false; feed.drop(c.mint); coins.delete(c.mint); return true; }
+  function forget(c) { if (busy(c)) return false; rememberCoins([c]); feed.drop(c.mint); coins.delete(c.mint); return true; }
 
   function makeRoom() {
     const t = now();
@@ -100,7 +101,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       }
       if (m.void) { count.voided++; c.moments.splice(c.moments.indexOf(m), 1); continue; }
       if (PLAN_IDS.every((k) => m.y[k] !== undefined)) {
-        store.addMoment({ mint: c.mint, sym: c.sym, t: m.t, end: t, safe: m.safe, x: m.x, y: m.y });
+        store.addMoment({ mint: c.mint, sym: c.sym, t: m.t, end: t, safe: m.safe, x: m.x, y: m.y, said: m.said });
         c.moments.splice(c.moments.indexOf(m), 1);
       }
     }
@@ -136,21 +137,23 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       crew.review(inputFor(c, x)).then(({ reports, veto }) => { // the clock starts after the bots have answered, so slow bots pay for being slow
         for (const [id, rep] of Object.entries(reports)) x[`bot:${id}`] = rep.score;
         c.reports = reports;
-        study(c, x, safe);
+        c.said = Object.fromEntries(Object.entries(reports).map(([id, rep]) => [id, rep.verdict]));
+        study(c, x, safe, c.said);
         think(c, x, veto);
       }).catch((e) => console.error('[crew]', e));
     }
   }
-  function study(c, x, safe) {
+  function study(c, x, safe, said = null) {
     if (c.taken >= MOMENT.maxPerCoin || coins.get(c.mint) !== c || c.lost) return;
     c.taken++;
     const t = now();
-    c.moments.push({ t, x, safe, y: {}, sims: Object.fromEntries(PLAN_IDS.map((k) => [k, openSim(PLANS[k], t, MOMENT.usd)])) });
+    c.moments.push({ t, x, safe, said, y: {}, sims: Object.fromEntries(PLAN_IDS.map((k) => [k, openSim(PLANS[k], t, MOMENT.usd)])) });
   }
   const stage = (c) => (c.migrated ? 'migrated' : (c.progress ?? 0) >= 55 ? 'stretch' : 'new');
   const inputFor = (c, x, trade = null) => ({
     coin: { mint: c.mint, sym: c.sym, name: c.name, stage: stage(c), progress: c.migrated ? 100 : c.progress ?? null, ageMinutes: (now() - c.bornAt) / 60_000, links: c.audit?.links || {} },
-    now: now(), solUsd: sol.usd, features: x, audit: c.audit, prices: c.s.slice(-600).map((v) => ({ t: v.t, price: v.p, sol: v.l })), trade
+    now: now(), solUsd: sol.usd, features: x, audit: c.audit, prices: c.s.slice(-600).map((v) => ({ t: v.t, price: v.p, sol: v.l })), trade,
+    history: store.history({ mint: c.mint, dev: c.dev, name: c.name, links: c.audit?.links, first: Math.min(c.firstAt, c.bornAt) })
   });
 
   // ---- trader
@@ -188,7 +191,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   }
   function buy(c, plan, which, size, brain) {
     if (which === 'balance') { book.cash -= size; remember(book, c.mint, now()); }
-    open.push({ mint: c.mint, migrated: c.migrated, sym: c.sym, icon: c.icon, book: which, sol: size, brain, planId: plan, sim: openSim(PLANS[plan], now(), size * sol.usd) });
+    open.push({ mint: c.mint, migrated: c.migrated, sym: c.sym, icon: c.icon, book: which, sol: size, brain, said: c.reports ? Object.fromEntries(Object.entries(c.reports).map(([id, r]) => [id, { verdict: r.verdict, score: r.score }])) : null, planId: plan, sim: openSim(PLANS[plan], now(), size * sol.usd) });
     say('buy', 'buy', c, `${which === 'balance' ? 'Buying' : 'Practice buy:'} ${c.sym} with ${size.toFixed(3)} SOL, plan ${PLANS[plan].name}`, { book: which, sol: round(size, 3), plan });
     save();
   }
@@ -212,7 +215,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     open.splice(open.indexOf(o), 1);
     const pnl = (o.sol * done.pct) / 100;
     if (o.book === 'balance') { book.cash += o.sol + pnl; remember(book, o.mint, now(), done.why === 'stop'); book.curve.push([now(), round(equity(), 4)]); if (book.curve.length > 2000) book.curve.splice(1, 1); }
-    const id = store.addTrade({ book: o.book, brain: o.brain, mint: o.mint, sym: c.sym, icon: c.icon, plan: o.planId, usd: o.sol * sol.usd, entry: o.sim.entry, exit: done.exit, pct: done.pct, pnl: pnl * sol.usd, opened: o.sim.openedAt, closed: done.closedAt, why: done.why, bot: done.why === 'bot' ? o.by : null });
+    const id = store.addTrade({ book: o.book, brain: o.brain, mint: o.mint, sym: c.sym, icon: c.icon, plan: o.planId, usd: o.sol * sol.usd, entry: o.sim.entry, exit: done.exit, pct: done.pct, pnl: pnl * sol.usd, opened: o.sim.openedAt, closed: done.closedAt, why: done.why, bot: done.why === 'bot' ? o.by : null, said: o.said });
     if (done.why === 'bot' && o.held) shadows.push({ id, mint: o.mint, sim: o.held, done: o.heldDone });
     say('sell', 'sell', c, `Sold ${c.sym}: ${done.pct >= 0 ? '+' : ''}${done.pct.toFixed(1)}%, ${WHY[done.why]}`, { book: o.book, pct: round(done.pct, 1), why: done.why });
     if (o.book === 'balance' && champion && o.brain === champion.id) {
@@ -273,6 +276,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       if (a.id === WSOL) { if (a.usdPrice > 0) sol = { usd: a.usdPrice, at: t }; continue; }
       const c = coins.get(a.id);
       if (!c) continue;
+      if (typeof a.dev === 'string') c.dev = a.dev;
       const first = c.guard.state === 'waiting';
       c.audit = readAudit(a, chain.get(c.mint) || null);
       c.guard = guard(c.audit, limits);
@@ -308,6 +312,18 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     }
   }
 
+  // ---- memory: what happened to every coin, so its creator can be recognised later
+  let savedAt = 0;
+  function rememberCoins(list) {
+    const t = now(), keep = list.filter((c) => c.s.length && c.sym !== '?').map((c) => { c.past = follow(c.past, c.s, t, sol.usd); return c; }).filter((c) => c.past);
+    if (keep.length) store.saveCoins(keep.map((c) => ({ mint: c.mint, sym: c.sym, name: c.name, dev: c.dev, born: Math.round(c.bornAt), first: c.firstAt, last: c.seenAt || t, stage: stage(c), guard: c.guard.state, why: c.guard.why, links: c.audit?.links, said: c.said, ...c.past })));
+  }
+  function watchCoins() { // every 5 s, so no two-minute crash slips through; saved twice a minute
+    const t = now();
+    for (const c of coins.values()) if (c.s.length && !c.lost) { const was = c.past?.rugged; c.past = follow(c.past, c.s, t, sol.usd); if (c.past?.rugged && !was) say('safety', 'rug', c, `${c.sym} crashed ${Math.round(c.past.worst2m)}% within 2 minutes`); }
+    if (t - savedAt > 30_000) { savedAt = t; rememberCoins([...coins.values()]); }
+  }
+
   function save() {
     store.set('seq', seq); store.set('book', book); store.set('count', count);
     store.set('open', open.filter((o) => o.book === 'balance').map((o) => ({ ...o, migrated: coins.get(o.mint)?.migrated ?? o.migrated })));
@@ -339,7 +355,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         candidate: candidate && { name: candidate.name, since: candidate.passedAt, need: LEARN.second.coins },
         champion: champion && { name: champion.name, kind: champion.kind, since: champion.crownedAt }, live: live && { coins: live.coins, avg: round(live.avg, 1), low: round(live.low, 1), need: live.need, proven: live.proven }
       },
-      crew: crew.info(records), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
+      crew: crew.info(records), memory: store.remembered(), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
       balance: { trades: bal.length, won: bal.filter((t) => t.pct > 0).length },
       recent: recent.slice(0, 120).map((t) => ({ id: t.id, book: t.book, sym: t.sym, icon: t.icon, mint: t.mint, plan: PLANS[t.plan].name, pct: round(t.pct, 1), pnl: round(t.pnl), why: t.why, closed: t.closed, held: t.closed - t.opened }))
     };
@@ -363,7 +379,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
 
   function coinDetail(mint) {
     const c = coins.get(mint);
-    return c ? { ...card(c), checks: c.guard.checks, reports: c.reports || {}, links: c.audit?.links || {}, line: spark(c, 600_000, 200), features: c.audit && c.s.length ? featuresOf(c, now(), sol.usd) : null } : null;
+    return c ? { ...card(c), checks: c.guard.checks, reports: c.reports || {}, history: store.history({ mint: c.mint, dev: c.dev, name: c.name, links: c.audit?.links, first: Math.min(c.firstAt, c.bornAt) }), links: c.audit?.links || {}, line: spark(c, 600_000, 200), features: c.audit && c.s.length ? featuresOf(c, now(), sol.usd) : null } : null;
   }
 
   return {
@@ -374,7 +390,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       timers.push(setInterval(quiet('board', boardCoins), 20_000), setInterval(watchHeld, 3000)); setTimeout(quiet('board', boardCoins), 3000);
       const a = quiet('audits', async () => { await audits(); status.audits = null; }), b = quiet('busy', busyCoins);
       a(); setTimeout(b, 1500);
-      timers.push(setInterval(a, 2500), setInterval(b, 45_000), setInterval(makeRoom, 5000), setInterval(readTape, 1000), setInterval(() => maybeStudy(), 5000), setInterval(save, 10_000),
+      timers.push(setInterval(a, 2500), setInterval(b, 45_000), setInterval(makeRoom, 5000), setInterval(readTape, 1000), setInterval(watchCoins, 5000), setInterval(() => maybeStudy(), 5000), setInterval(save, 10_000),
         setInterval(() => {
           const t = now(), held = open.map((o) => o.mint);
           const rest = [...coins.values()].filter((c) => c.guard.state === 'safe' && !held.includes(c.mint)).map((c) => [c.mint, flows(c.s, t - 30_000, t).n + c.moments.length * 5]).sort((x, y) => y[1] - x[1]).map((x) => x[0]);
@@ -382,8 +398,8 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
           if (book.day !== day(t)) Object.assign(book, { day: day(t), dayStart: equity() });
         }, 2000));
     },
-    stop() { timers.forEach(clearInterval); feed.stop(); worker?.terminate(); save(); },
-    readTape, audits, watchHeld, // called by the tests
+    stop() { timers.forEach(clearInterval); feed.stop(); worker?.terminate(); rememberCoins([...coins.values()]); save(); },
+    readTape, audits, watchHeld, watchCoins, // called by the tests
     board: () => [...coins.values()].filter((c) => c.s.length && c.sym !== '?').map(row), snapshot, coinDetail, events: (since) => events.filter((e) => e.id > since),
     kill(v) { if (v && !book.killed) book.killed = { at: now(), why: 'you switched it on' }; if (!v) { book.killed = null; book.peak = equity(); } save(); }, study: () => maybeStudy(true),
     report: () => ({ ...slowParts(), count, equity: equity(), strategy: strategy.version, crewProblems: crew.problems, champion, lessons: store.lessons(1)[0] || null, ideas, ideaProblems })

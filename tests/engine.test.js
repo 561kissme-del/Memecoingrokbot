@@ -14,7 +14,7 @@ function desk({ champion = always, audit = {}, chain = {}, bots = [], sell = asy
   if (champion) store.set('champion', champion);
   const feed = { start() {}, stop() {}, add: (m, mig) => added.push([m, mig]), drop() {}, setHot() {}, fast: () => false, accounts: () => 1, status: () => ({ live: true, watching: 1 }) };
   const engine = createEngine({ store, strategy: loadStrategy(new URL('../strategy', import.meta.url).pathname), crew: createCrew(bots), quote: sell, chainFacts: async (ms) => new Map(ms.map((m) => [m.mint, { mintOff: true, freezeOff: true, risky: [], devPct: 1, ...chain }])), getIdeas: () => ({ ideas: [], problems: [] }), now: () => t, makeFeed: (h) => { hooks = h; return feed; },
-    ask: async () => [{ id: WSOL, usdPrice: 100 }, { id: MINT, symbol: 'FAKE', holderCount: 50, liquidity: 9000, audit: { topHoldersPercentage: 20, devBalancePercentage: 1, devMints: 1, ...audit } }] });
+    ask: async () => [{ id: WSOL, usdPrice: 100 }, { id: MINT, symbol: 'FAKE', dev: 'DEV1', holderCount: 50, liquidity: 9000, audit: { topHoldersPercentage: 20, devBalancePercentage: 1, devMints: 1, ...audit } }] });
   const price = (p, seconds = 1) => { for (let i = 0; i < seconds; i++) { t += 1000; l += i % 2 ? -0.4 : 0.6; hooks.onPrice(MINT, t, p, l, false); } };
   const ready = async () => { hooks.onCreate({ mint: MINT, symbol: 'FAKE', name: 'Fake' }); price(1e-6, 40); await engine.audits(); engine.readTape(); await new Promise((r) => setTimeout(r, 15)); };
   return { engine, store, price, ready, added, hooks: () => hooks };
@@ -83,4 +83,12 @@ test('an early sale is compared with holding to the plan', async () => {
   const d = desk({ bots: [mini({ id: 'EXIT', watch: says(1, 'SELL_ALL') })] }); await d.ready(); d.price(1e-6, 3); await d.engine.watchHeld(); d.price(1e-6, 3);
   assert.equal(d.store.early().length, 0); d.price(2.5e-6, 4);
   const [t] = d.store.early(); assert.equal(t.bot, 'EXIT'); assert.ok(t.pct < 0 && t.held > 100, JSON.stringify(t));
+});
+test('a trade remembers what every bot said, and the coin is remembered with its creator', async () => {
+  let heard; const d = desk({ bots: [mini({ id: 'FLOW', review: (i) => { heard = i.history; return { score: 8, verdict: 'STRONG', confidence: 1, evidence: [] }; } })] });
+  d.store.saveCoins([{ mint: 'past', sym: 'P', name: 'Past', dev: 'DEV1', born: 1, first: 1, last: 2, stage: 'new', guard: 'safe', why: '', links: {}, firstMcap: 1, peakMcap: 9000, lowAfterPeak: 1, lastMcap: 1, worst2m: 90, rugged: true }]);
+  await d.ready(); d.price(1e-6, 3); d.price(1e-7, 6); d.engine.watchCoins();
+  assert.equal(heard.creator.rugs, 1); assert.deepEqual(JSON.parse(d.store.trades()[0].said).FLOW, { verdict: 'STRONG', score: 8 });
+  assert.equal(d.store.history({ mint: 'next', dev: 'DEV1', name: '', links: {}, first: 9e12 }).creator.rugs, 2);
+  d.price(1e-7, 1300); assert.equal(d.store.rows()[0].said.FLOW, 'STRONG');
 });

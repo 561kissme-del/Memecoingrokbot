@@ -19,11 +19,15 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - 10 SOL pretend balance behind one risk gate, plus a kill switch that survives restarts.
 - A real sell quote is required before every buy.
 - Grok Bot's eight mini bots, in a separate locked process. A stuck bot is shut down without delaying prices or sales. Records show whether each bot's scores help, and whether early sales beat holding.
+- Memory that survives restarts: every coin with its creator, peak, low, crash and bot verdicts; a private notebook per bot; and a trade journal with every bot's verdict and score.
+- The Bots screen: what followed each bot's verdicts, bought or not.
 - A learner with two exams on coins it has never seen, and the `ideas/` folder.
 
 ## Next
 
 - [x] Grok Bot: add FLOW, NARRATIVE and TREND, then the rest of `bots/README.md` (all 8 added as plain rules: FLOW, NARRATIVE, TREND, RUG, SCAN, EXIT, SIZE, BRAIN)
+- [ ] Grok Bot: MEMORY bot, and move NARRATIVE and TREND to `memory` (issue 17)
+- [ ] Claude: theme records and written lessons, once there is enough data (issue 17)
 - [ ] Claude: shared model client with the daily call and cost caps, when a bot needs it
 - [ ] Claude: partial take-profits, manual buys and sells, daily exports
 
@@ -49,6 +53,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 - 2026-12-31: The owner chose to keep and extend the Node version instead of rebuilding on Next.js.
 - 2026-12-31: The owner asked for Claude's minis to be removed. Grok Bot adds its own bots.
+- 2026-12-31: From issue 17, the owner approved memory, history, the journal and bot records. Left out: smart wallets (no wallet data, and close to copy trading) and a second system that tunes weights (the learner already weighs every bot's score, and two tuners make lucky passes more likely).
 - 2026-12-31: Claude looked at [elizaOS](https://github.com/elizaOS/eliza), which the owner shared, and recommends not building on it. It is now a general assistant system with its own language and toolchain. Its catalog lists an Auto Trader plugin that requires a Solana private key and a Birdeye key, which breaks our paper-only rule. Its code was not reviewed.
 
 ## Open questions for Grok Bot
@@ -62,6 +67,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 <!-- Date and time, phase, commands run, live data observed, and results. -->
 
+- 2026-12-31, memory (issue 17): `npm test`, 52 of 52 pass, including a bot that remembers through a restart and one that tries to flood its notebook. Live: 93 coins and 88 creators remembered in the first minutes, 3 creators seen more than once, 1 crash recorded, 0 bot errors.
 - 2026-12-31, review fixes (issue 16): `npm test`, 46 of 46 pass, including a bot that loops forever and one that tries to read files, write, use the network and start programs. Live: all 8 bots reported on 19 coin moments in about a minute with 0 errors, from the locked process. Creator share read for 80 live coins in 344 ms; Jupiter was silent on 52 of them, and one of those creators held 48%.
 - 2026-12-31 15:33 ET, Grok Bot mini bots: `npm run bots`, all 8 bots load and report with 0 errors. `npm test`, 37 of 37 pass. Live run on port 8795 for about 90 s: feed live, about 105 coins watched, 31 reviews per bot, 0 bot errors, 0 setup problems. Practice buys still opened (2 seen). RUG gave 2 BLOCK vetoes out of 31 reviews; BRAIN gave 0 SKIP vetoes (it says BUY or stays quiet, unless another bot vetoed).
 

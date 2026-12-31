@@ -7,7 +7,7 @@ import { featuresOf } from './features.js';
 const t = Date.now(), s = Array.from({ length: 180 }, (_, i) => ({ t: t - (180 - i) * 1000, p: 8e-8 * (1 + i / 300 + Math.sin(i / 9) / 40), l: 40 + i / 20 + Math.sin(i / 9), m: false }));
 const audit = { topPct: 22, devPct: 2, bundlePct: 5, botPct: 4, devMints: 3, devMigrations: 1, holders: 140 };
 const coin = { mint: 'ExampleMint1111111111111111111111111111pump', sym: 'EXMPL', name: 'Example Coin', stage: 'stretch', progress: 71, ageMinutes: 12, links: { x: null, web: null, telegram: null } };
-const input = { coin, now: t, solUsd: 100, features: featuresOf({ s, audit, bornAt: t - 720_000, migrated: false }, t, 100), audit, prices: s.map(({ t, p, l }) => ({ t, price: p, sol: l })), trade: null };
+const input = { coin, now: t, solUsd: 100, history: { creator: { seen: 3, rugs: 1, migrated: 0, bestPeak: 21000, coins: [{ sym: 'OLD', name: 'Old Coin', rugged: true, stage: 'new', peakMcap: 21000, lastMcap: 1900, firstSeen: t - 3600_000 }] }, sameName: { seen: 0, rugs: 0, migrated: 0, bestPeak: null }, sameLink: null }, features: featuresOf({ s, audit, bornAt: t - 720_000, migrated: false }, t, 100), audit, prices: s.map(({ t, p, l }) => ({ t, price: p, sol: l })), trade: null };
 const crew = await loadCrew(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'bots'));
 const { reports, veto } = await crew.review(input);
 await crew.watch({ ...input, trade: { pct: 12, heldSeconds: 60, plan: 'swing' } });
