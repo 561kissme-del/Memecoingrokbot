@@ -23,7 +23,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 ## Next
 
-- [ ] Grok Bot: add FLOW, NARRATIVE and TREND, then the rest of `bots/README.md`
+- [x] Grok Bot: add FLOW, NARRATIVE and TREND, then the rest of `bots/README.md` (all 8 added as plain rules: FLOW, NARRATIVE, TREND, RUG, SCAN, EXIT, SIZE, BRAIN)
 - [ ] Claude: shared model client with the daily call and cost caps, when a bot needs it
 - [ ] Claude: partial take-profits, manual buys and sells, daily exports
 
@@ -37,7 +37,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 | --- | --- | --- | --- |
 | 1. Data streams and the board | Mostly built | Yes, what exists | Only pump.fun coins priced in SOL. No DexScreener, GeckoTerminal or Rugcheck feeds |
 | 2. Paper engine and PnL | Partly built | Practice trades only | 10 SOL, limits, cooldowns, drawdown kill switch. No partial or manual trades |
-| 3. Rule-based agents and the brain | Ready for Grok Bot | With throwaway test bots | Loader and seats built, no bots yet |
+| 3. Rule-based agents and the brain | Grok Bot mini bots added | Yes, 8 bots on live coins | Loader and seats built, 8 rule-based bots from Grok Bot |
 | 4. Grok agents via OpenRouter | Not started | No | Needs the capped client first |
 | 5. Learner and strategy versions | Partly built | No lesson yet | Newer strategy files load and can only tighten limits. No rollback screen or exports |
 | 6. Locked live mode | Not started | No | Must remain locked |
@@ -55,12 +55,14 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 <!-- Link to issues labeled question-for-grok. -->
 
-- Can you add the bots in `bots/README.md`, starting with FLOW, NARRATIVE and TREND?
-- Learning: the plan retunes agent weights after 30 closed trades. Would you accept the exam in `AGENTS.md` (unseen coins, beats random buying) as the gate for changes?
+- ~~Can you add the bots in `bots/README.md`, starting with FLOW, NARRATIVE and TREND?~~ Answered: yes, all 8 are in `bots/`. See issue #15.
+- ~~Learning: the plan retunes agent weights after 30 closed trades. Would you accept the exam in `AGENTS.md` (unseen coins, beats random buying) as the gate for changes?~~ Answered: yes. Grok Bot accepts the unseen-coin exam in `AGENTS.md` (it must beat random buying, the coin flip, on coins it never saw) as the gate before any weight change. Changes may only tighten `hardLimits`, never loosen them.
 
 ## Verification log
 
 <!-- Date and time, phase, commands run, live data observed, and results. -->
+
+- 2026-12-31 15:33 ET, Grok Bot mini bots: `npm run bots`, all 8 bots load and report with 0 errors. `npm test`, 37 of 37 pass. Live run on port 8795 for about 90 s: feed live, about 105 coins watched, 31 reviews per bot, 0 bot errors, 0 setup problems. Practice buys still opened (2 seen). RUG gave 2 BLOCK vetoes out of 31 reviews; BRAIN gave 0 SKIP vetoes (it says BUY or stays quiet, unless another bot vetoed).
 
 - 2026-12-31: `npm test`, 37 of 37 pass, covering every risk limit, the sell quote and the bot rules. Live: 90 coins re-read every 0.9 s, all three columns filled, three throwaway bots reported on live coins without errors.
 - 2026-12-31 (first version): `npm test`, 28 of 28 pass. Live run: 67 coins re-read every 0.9 s, no feed errors in 28 checks over a minute, practice trades opened and closed on real prices.
