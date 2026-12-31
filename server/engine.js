@@ -18,6 +18,9 @@ import { WSOL } from './solana.js';
 const round = (v, d = 2) => (v === null || v === undefined ? null : Math.round(v * 10 ** d) / 10 ** d);
 const day = (t) => new Date(t).toISOString().slice(0, 10);
 
+/** Bigger results move health more: 1 point per 10% won or lost, and never less than 1. */
+export const healthStep = (pct) => (pct > 0 ? 1 : -1) * Math.max(1, Math.round(Math.abs(pct) / 10));
+
 export function createEngine({ store, getIdeas, onLesson = () => {}, now = () => Date.now(), makeFeed = createFeed, ask = jup, chainFacts = mintFacts, quote = sellQuote, strategy, crew = createCrew(), buzz = noBuzz }) {
   const coins = new Map();
   const events = [];
@@ -251,7 +254,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     open.splice(open.indexOf(o), 1);
     const pnl = (o.sol * done.pct) / 100;
     if (o.book === 'balance') { book.cash += o.sol + pnl; remember(book, o.mint, now(), done.why === 'stop'); book.curve.push([now(), round(equity(), 4)]); if (book.curve.length > 2000) book.curve.splice(1, 1); }
-    const win = done.pct > 0; health.v = Math.max(0, Math.min(100, health.v + (win ? 1 : -1))); health[win ? 'won' : 'lost']++; health.last = win ? 1 : -1; store.set('health', health);
+    const win = done.pct > 0; health.last = healthStep(done.pct); health.v = Math.max(0, Math.min(100, health.v + health.last)); health[win ? 'won' : 'lost']++; store.set('health', health);
     const id = store.addTrade({ book: o.book, brain: o.brain, mint: o.mint, sym: c.sym, icon: c.icon, plan: o.planId, usd: o.sol * sol.usd, entry: o.sim.entry, exit: done.exit, pct: done.pct, pnl: pnl * sol.usd, opened: o.sim.openedAt, closed: done.closedAt, why: done.why, bot: done.why === 'bot' ? o.by : null, said: o.said, best: round((o.sim.peak / o.sim.entry - 1) * 100, 2) });
     practised.set(o.mint, { t: now(), stop: done.why === 'stop' });
     if (done.why === 'bot' && o.held) shadows.push({ id, mint: o.mint, sim: o.held, done: o.heldDone });

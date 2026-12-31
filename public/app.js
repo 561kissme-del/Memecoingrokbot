@@ -68,7 +68,7 @@ function show(s) {
   const h = s.health, hb = $('health');
   if (h) {
     text(hb.querySelector('b'), `${h.v}%`); hb.querySelector('i i').style.transform = `scaleX(${h.v / 100})`; hb.setAttribute('aria-valuenow', h.v); hb.dataset.low = h.v <= 25;
-    hb.title = `A win adds 1%, a loss takes 1%. ${h.won} won and ${h.lost} lost since ${new Date(h.since).toLocaleString()}, practice included. It counts wins, not money, and never decides a trade.`;
+    hb.title = `Every 10% won adds 1, every 10% lost takes 1, and each trade counts for at least 1. ${h.won} won and ${h.lost} lost since ${new Date(h.since).toLocaleString()}, practice included. It never decides a trade.`;
     if (drawn !== null && drawn !== h.v) { const n = el('em', h.v > drawn ? 'win' : 'loss', `${h.v > drawn ? '+' : '\u2212'}${Math.abs(h.v - drawn)}%`); hb.append(n); n.addEventListener('animationend', () => n.remove()); }
     drawn = h.v;
   }

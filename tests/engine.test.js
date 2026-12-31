@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createEngine } from '../server/engine.js';
+import { createEngine, healthStep } from '../server/engine.js';
 import { noBuzz } from '../server/buzz.js';
 import { createCrew } from '../server/crew.js';
 import { loadStrategy } from '../server/strategy.js';
@@ -107,13 +107,13 @@ test('real news gives a practice trade more time, and the stop still works', asy
   const d = desk({ champion: null, buzz: buzzing({ report: said('HOT', { hold: true }) }) }); await d.ready();
   const o = d.engine.snapshot().open; if (o.length) { assert.equal(d.store.get('open')?.length || 0, 0); assert.equal(o[0].plan, 'Runner'); d.price(1e-6, 3); d.price(5e-7, 4); assert.equal(d.engine.snapshot().open.length, 0); assert.equal(d.store.trades()[0].why, 'stop'); } else assert.fail('no practice trade was made');
 });
-test('health drops 1 for a loss, gains 1 for a win, stays within 0 and 100, and survives a restart', async () => {
+test('health follows wins and losses, stays within 0 and 100, and survives a restart', async () => {
   const lose = async (store) => { const d = desk({ store }); await d.ready(); d.price(1e-6, 3); d.price(1e-9, 4); return d; }, win = async (store) => { const d = desk({ store }); await d.ready(); d.price(1e-6, 3); d.price(2.5e-6, 4); return d; };
-  let d = await lose(); assert.equal(d.engine.snapshot().health.v, 99); d.engine.stop();
-  assert.equal(desk({ store: d.store }).engine.snapshot().health.v, 99);
+  let d = await lose(); assert.equal(d.engine.snapshot().health.v, 90); d.engine.stop(); // a total loss
+  assert.equal(desk({ store: d.store }).engine.snapshot().health.v, 90);
   d = await win(); assert.deepEqual([d.engine.snapshot().health.v, d.engine.snapshot().health.won], [100, 1]);
   const s = openStore(':memory:'); s.set('health', { v: 0, won: 0, lost: 100 }); assert.equal((await lose(s)).engine.snapshot().health.v, 0);
-  const u = openStore(':memory:'); u.set('health', { v: 40, won: 0, lost: 60 }); assert.equal((await win(u)).engine.snapshot().health.v, 41);
+  const u = openStore(':memory:'); u.set('health', { v: 40, won: 0, lost: 60 }); assert.equal((await win(u)).engine.snapshot().health.v, 40 + healthStep(u.trades()[0].pct));
 });
 test('practice does not go straight back into the same coin, not even after a restart', async () => {
   const d = desk({ champion: null }); await d.ready(); assert.equal(d.engine.snapshot().open.length, 1);
@@ -156,4 +156,7 @@ test('a stop still works while a seller wants to hold, and followed coins leave 
   const store = openStore(':memory:'); store.set('seller', { active: keep, candidate: null, last: null });
   const d = desk({ store }); await d.ready(); d.price(1e-6, 30); d.price(0.7e-6, 4); assert.equal(store.trades()[0].why, 'stop');
   d.price(0.5e-6, 10); assert.ok(store.checkCount().n >= 2);
+});
+test('bigger wins and losses move health more, small ones by 1', () => {
+  assert.deepEqual([50, 30, 10, 3, 140, -4, -12, -30, -100, 0].map(healthStep), [5, 3, 1, 1, 14, -1, -1, -3, -10, -1]);
 });

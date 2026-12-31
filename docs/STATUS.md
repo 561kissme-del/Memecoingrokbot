@@ -22,7 +22,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - Memory that survives restarts: every coin with its creator, peak, low, crash and bot verdicts; a private notebook per bot; and a trade journal with every bot's verdict and score.
 - The Bots screen: what followed each bot's verdicts, bought or not.
 - Buzz and Meta (`server/buzz.js`), off until the owner adds `XAI_API_KEY` to `.env`. Buzz asks Grok who is talking about a coin, what news drives it, and whether its tech is real. Meta compares every coin with a market-wide trend list, refreshed every 4 hours.
-- Health: starts at 100%, a win adds 1%, a loss takes 1%, practice included. Only for show, it never decides a trade.
+- Health: starts at 100%, and every finished trade moves it by 1 point per 10% won or lost, at least 1, practice included. Only for show, it never decides a trade.
 - Only Final Stretch (55% bonding or more) and Migrated coins are traded and studied, by the owner's choice. New Pairs are shown, not traded.
 - Trading costs follow pump.fun's official fee table, plus room for slippage, network fees and price impact. Practice uses 0.15 SOL a trade, the same as the balance would.
 - Every loss gets a plain reason (`server/losses.js`), on the Bots screen and in `knowledge/REPORT.md`.
