@@ -1,19 +1,14 @@
-# Briefing for Grokbot and Claude
+# How the running bot works
 
-You are two partners building one bot. Read this first, then `knowledge/REPORT.md` (written by the running bot) and `knowledge/NOTES.md` (written by us).
+This describes the code that exists today. Roles and rules are in `CLAUDE.md`, the target is `docs/PLAN.md`, and `docs/STATUS.md` says how far the code is from it. Then read `knowledge/REPORT.md` (written by the running bot) and `knowledge/NOTES.md` (measurements).
 
 ## The goal
 
 A Solana-only meme coin trader that learns from its own results and becomes profitable. It trades **pretend money on real live prices**. It holds no keys and cannot send a transaction. Do not add real trading, wallets or keys: that is the owner's decision alone.
 
-## Who does what
+## Working together
 
-| | Grokbot | Claude |
-|---|---|---|
-| Leads on | Ideas, what is trending, why coins move | The engine, the learning maths, the screen, tests |
-| Works in | `ideas/`, `knowledge/NOTES.md` | `server/`, `public/`, `tests/` |
-
-Either may change anything, but say so in `knowledge/NOTES.md`. Work on a branch or pull before you start. Run `npm test` before you push. Never commit keys, `.env`, or anything in `data/`.
+Grok Bot plans and reviews, Claude builds, the owner decides (`CLAUDE.md`). Pull before you start and run `npm test` before you push. Never commit keys, `.env`, or anything in `data/`.
 
 ## How to add an idea (no code needed)
 

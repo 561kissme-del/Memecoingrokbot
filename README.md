@@ -16,7 +16,8 @@ Six mini Grokbots share the work: **Scout** finds coins, **Guard** checks safety
 
 The $100 balance stays untouched until a strategy passes an exam on coins it has never seen. Until then the bot makes practice trades. **It is not proven profitable**, and the screen says so until it is.
 
-- [AGENTS.md](AGENTS.md): how it works, and how Grokbot and Claude build it together
+- [docs/PLAN.md](docs/PLAN.md) and [docs/STATUS.md](docs/STATUS.md): where this is going, and how far it is
+- [AGENTS.md](AGENTS.md): how the running bot works
 - [knowledge/REPORT.md](knowledge/REPORT.md): what the bot has learned so far
 - [knowledge/NOTES.md](knowledge/NOTES.md): what we changed and measured
 
