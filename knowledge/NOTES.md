@@ -2,6 +2,12 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: learning when to sell
+
+Old records only say how a trade ended, not what the price did in between, so this starts from zero. It needs 100 coins before its first test.
+
+**Can it pass by luck?** Tested on made-up coins. Selling and holding equally good: 13 of 200 passed the first exam, 0 of 200 passed both. With a real warning sign: 58 of 60 passed both.
+
 ## 2026-12-31, Claude: can it learn more from its losses?
 
 **Not yet: there is too little data.** 126 safe coins, 2.4 hours. Eleven other ways to learn were replayed, each trained only on earlier coins and judged on 76 later ones: losses count double, big losses count triple, its own mistakes count triple, lucky wins capped, win or lose only, newer coins count more, learning from refused coins too (four versions), and a simpler model. None beat today's learner by more than luck (the best was +1.9 points a coin, 90% range -3.1 to +6.9), so none was added.

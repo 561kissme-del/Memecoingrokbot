@@ -41,6 +41,7 @@ Put a JSON file in `ideas/`:
 2. **Lessons.** At 120 coins, then every 60 more. Small boosted trees learn from the oldest 55% of coins, the next 20% set how picky to be, and the newest 25% are the exam.
 3. **The first exam.** At least 20 coins bought, profitable even without its best coin, better than the coin flip, and about 90% certain to be above zero.
 4. **The second exam.** The same, but on 40 coins that appeared after the first pass, judged once, and about 97.5% certain. One strategy at a time. An idea that fails starts again on new coins only.
+   **Selling** is learned apart from buying. While a safe coin is followed, 13 checks record what selling then would pay and how holding ended. A seller must beat holding and beat selling everything at one fixed time, in both exams. It can only sell earlier; stops always work.
 5. **The balance.** Only a strategy that passed both may trade the 10 SOL balance. It is retired if it averages worse than -3% after 20 live coins.
 6. **Proof.** 100 live coins, beating the coin flip, with the 95% range above zero. Until then nobody says "profitable".
 
@@ -54,6 +55,6 @@ Put a JSON file in `ideas/`:
 
 ## Map
 
-- `server/feed.js` live prices. `engine.js` the working day. `guard.js` safety. `features.js` measurements. `sim.js` one pretend trade. `learner.js` lessons and exams. `crew.js` holds the rules for the mini bots, `crew-host.js` runs them in a locked process (`crew-child.js`). `grok.js` is the only door to paid Grok calls and holds the daily cap. `buzz.js` checks attention, news, trends and tech. `memory.js` is each bot's notebook. `history.js` and `store.js` remember coins, creators, names and links. `strategy.js` loads the limits. `risk.js` is the last gate before a buy. `report.js` writes the knowledge.
+- `server/feed.js` live prices. `engine.js` the working day. `guard.js` safety. `features.js` measurements. `sim.js` one pretend trade. `learner.js` lessons and exams. `seller.js` learns when to sell early. `crew.js` holds the rules for the mini bots, `crew-host.js` runs them in a locked process (`crew-child.js`). `grok.js` is the only door to paid Grok calls and holds the daily cap. `buzz.js` checks attention, news, trends and tech. `memory.js` is each bot's notebook. `history.js` and `store.js` remember coins, creators, names and links. `strategy.js` loads the limits. `risk.js` is the last gate before a buy. `report.js` writes the knowledge.
 - `public/bots.js` draws Grokbot and its mini bots. `public/app.js` fills the screen. Arms move only for real events.
 - `data/` is the local memory (SQLite), not in git.

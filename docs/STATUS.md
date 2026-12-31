@@ -27,6 +27,8 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - Trading costs follow pump.fun's official fee table, plus room for slippage, network fees and price impact. Practice uses 0.15 SOL a trade, the same as the balance would.
 - Every loss gets a plain reason (`server/losses.js`), on the Bots screen and in `knowledge/REPORT.md`.
 - The learner decides practice trades by itself: it relearns every 10 coins and only buys when it expects a profit. The two hand-written ideas are gone.
+- Learning when to sell (`server/seller.js`): collecting data, not used yet. It can only sell earlier than the plan, and needs two exams. Practice may use it after the first, the balance after both.
+- Long runs: odd messages, a silent launch line, a crashed bot process and a failed lesson are all survived.
 - A learner with two exams on coins it has never seen, and the `ideas/` folder.
 
 ## Next
@@ -60,6 +62,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 - 2026-12-31: The owner chose to keep and extend the Node version instead of rebuilding on Next.js.
 - 2026-12-31: The owner asked for Claude's minis to be removed. Grok Bot adds its own bots.
+- 2026-12-31: The owner chose learned selling as the next improvement, ahead of creator history and counting separate buyers.
 - 2026-12-31: The owner wants the bot to decide by itself, without hand-written strategies. Ideas in `ideas/` need the owner's OK.
 - 2026-12-31: The owner approved connecting `knowledge/x-scout.json`. Its first file was checked (all 11 links open, posts match the claims), so `server/scout.js` is on. Scout reports on a coin can warn or block, never raise a score.
 - 2026-12-31: The owner approved the X attention check with the $1.50 daily cap, and asked for news, trends and tech in it. It calls xAI directly, not OpenRouter first as planned, because X search is best documented there. Grok reports facts with links, code decides. It can block a buy or sell early, never approve a refused coin or delay a stop.
@@ -79,6 +82,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 
 - 2026-12-31 17:19 ET, Grok Bot MEMORY (issue 17): `npm run bots` and `npm test`, all bots load and 82 of 82 tests pass, including a restart test for NARRATIVE and TREND. Short live run on port 8796 with a separate database: MEMORY, NARRATIVE and TREND each reported 17 times, 0 errors from any bot. MEMORY made no vetoes in that run.
 
+- 2026-12-31, long-run check: `npm test`, 90 of 90 pass. Five minutes live with nine bots: no errors, and the bot process recovered within 4 seconds of being killed. With a day of data in a copy, the longest pause was under half a second. **Not verified: a real run of a full day.**
 - 2026-12-31, X scout: `npm test`, 78 of 78 pass. Live after a restart: 7 topics and 8 coin reports read from GitHub, Meta comparing coins with them, no errors.
 - 2026-12-31, health, loss reasons and self-deciding practice: `npm test`, 75 of 75 pass. Live after a restart: no bot or screen errors, 121 coins studied, first lesson done, nothing passed.
 - 2026-12-31, Buzz and Meta: `npm test`, 65 of 65 pass, covering the money cap, the call cap, a restart, a refused key, made-up links and hostile answers. A temporary copy ran with made-up Grok answers. **Not verified with real Grok answers: there is no key yet.**
