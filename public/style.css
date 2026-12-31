@@ -86,6 +86,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #topics { display: grid; gap: 8px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } #topics:empty { display: none; } #topics li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } #topics em { font-style: normal; color: var(--dim); } #topics em[data-s=rising] { color: var(--win); } #topics em[data-s=fading] { color: var(--loss); } #topics span { grid-column: 1 / -1; color: var(--dim); }
 
 /* the board */
+.chead h2 small { font-size: 12px; font-weight: 400; color: var(--dim); letter-spacing: 0; white-space: nowrap; }
 .tabs { display: flex; background: var(--panel); border-radius: 10px; padding: 3px; } .tabs button { height: 30px; padding: 0 14px; border-radius: 8px; color: var(--dim); font-weight: 500; } .tabs button:hover { color: var(--ink); } .tabs [aria-selected=true] { background: #2a2a2f; color: var(--ink); }
 #board { flex: 1; min-height: 0; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .col { background: var(--panel); border-radius: 14px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
 .chead { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; padding: 14px 14px 10px; } .chead h2 { font-size: 15px; grid-column: 1 / 4; } .chead b { font-weight: 500; color: var(--dim); text-align: right; }

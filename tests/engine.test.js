@@ -9,15 +9,15 @@ import { openStore } from '../server/store.js';
 
 const MINT = 'FakeMint1pump';
 const always = { kind: 'idea', id: 'always', name: 'Always', plan: 'swing', when: [['age', '>', -1]], addedAt: 0 };
-function desk({ champion = always, audit = {}, chain = {}, bots = [], buzz = noBuzz, sell = async (m, tokens) => tokens * 1e-6 * 0.98, store = openStore(':memory:') } = {}) {
+function desk({ champion = always, audit = {}, chain = {}, bots = [], buzz = noBuzz, stage = 'stretch', progress = 80, sell = async (m, tokens) => tokens * 1e-6 * 0.98, store = openStore(':memory:') } = {}) {
   let t = 1_800_000_000_000, hooks, l = 30;
   const added = [];
   if (champion) store.set('champion', champion);
   const feed = { start() {}, stop() {}, add: (m, mig) => added.push([m, mig]), drop() {}, setHot() {}, fast: () => false, accounts: () => 1, status: () => ({ live: true, watching: 1 }) };
   const engine = createEngine({ store, strategy: loadStrategy(new URL('../strategy', import.meta.url).pathname), crew: createCrew(bots), buzz, quote: sell, chainFacts: async (ms) => new Map(ms.map((m) => [m.mint, { mintOff: true, freezeOff: true, risky: [], devPct: 1, ...chain }])), getIdeas: () => ({ ideas: [], problems: [] }), now: () => t, makeFeed: (h) => { hooks = h; return feed; },
     ask: async () => [{ id: WSOL, usdPrice: 100 }, { id: MINT, symbol: 'FAKE', dev: 'DEV1', holderCount: 50, liquidity: 9000, audit: { topHoldersPercentage: 20, devBalancePercentage: 1, devMints: 1, ...audit } }] });
-  const price = (p, seconds = 1) => { for (let i = 0; i < seconds; i++) { t += 1000; l += i % 2 ? -0.4 : 0.6; hooks.onPrice(MINT, t, p, l, false); } };
-  const ready = async () => { hooks.onCreate({ mint: MINT, symbol: 'FAKE', name: 'Fake' }); price(1e-6, 39); price(champion ? 1e-6 : 1.05e-6); await engine.audits(); engine.readTape(); await new Promise((r) => setTimeout(r, 15)); };
+  const price = (p, seconds = 1) => { for (let i = 0; i < seconds; i++) { t += 1000; l += i % 2 ? -0.4 : 0.6; hooks.onPrice(MINT, t, p, l, stage === 'migrated', progress); } };
+  const ready = async () => { hooks.onCreate({ mint: MINT, symbol: 'FAKE', name: 'Fake' }); if (stage === 'migrated') hooks.onMigrate({ mint: MINT }); price(1e-6, 39); price(champion ? 1e-6 : 1.05e-6); await engine.audits(); engine.readTape(); await new Promise((r) => setTimeout(r, 15)); };
   return { engine, store, price, ready, added, hooks: () => hooks };
 }
 
@@ -135,4 +135,10 @@ test('it relearns between exams without being graded', async () => {
   const d = desk({ champion: null, store }); assert.equal(d.engine.relearn(), true);
   for (let i = 0; i < 100 && d.engine.snapshot().studying; i++) await new Promise((r) => setTimeout(r, 20));
   assert.notEqual(store.get('student').id, 'own'); assert.equal(store.lessons(5).length, 0); assert.equal(store.get('candidate') ?? null, null); assert.equal(d.engine.relearn(), false); d.engine.stop();
+});
+test('new pairs are never bought or studied, final stretch and migrated coins are', async () => {
+  for (const champion of [always, null]) for (const [stage, progress, n] of [['new', 20, 0], ['new', null, 0], ['stretch', 55, 1], ['migrated', null, 1]]) {
+    const d = desk({ champion, stage, progress }); await d.ready(); assert.equal(d.engine.snapshot().open.length, n, `${stage} ${progress}`);
+    if (!n) { d.price(1e-6, 1300); assert.equal(d.store.count().n, 0); }
+  }
 });

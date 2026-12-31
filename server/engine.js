@@ -22,6 +22,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const events = [];
   let seq = store.get('seq', 0), sol = { usd: 0, at: 0 }, studying = false, lastPractice = 0, worker = null;
   let champion = store.get('champion'), student = store.get('student'), candidate = store.get('candidate'), failed = store.get('failed', {}), ideas = [], ideaProblems = [];
+  const stretchFrom = strategy.raw?.prefilter?.finalStretchMinBondingPct ?? 55;
   const { limits, sizing } = strategy, start = sizing.startingBalanceSol ?? BOOK.startSol;
   const old = store.get('book'), book = old?.unit === 'SOL' ? old : newBook(start, now());
   const count = store.get('count') || { seen: 0, migrated: 0, refused: 0, checked: 0, voided: 0, since: now() };
@@ -131,6 +132,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     if (!sol.usd) return;
     for (const c of coins.values()) {
       if (!c.s.length || c.guard.state === 'waiting' || c.lost || t - (c.seenAt || 0) > 4000 || t - c.lastMoment < MOMENT.gapMs || t - c.firstAt < MOMENT.minAgeMs) continue;
+      if (stage(c) === 'new') continue; // the owner wants only Final Stretch and Migrated coins, so there is nothing to learn from the rest
       const last = c.s.at(-1);
       if (last.p * 1e9 * sol.usd < MOMENT.minMcap || flows(c.s, t - 30_000, t).n < MOMENT.minActive30) continue;
       c.lastMoment = t;
@@ -162,7 +164,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const t = now();
     c.moments.push({ t, x, safe, said, y: {}, sims: Object.fromEntries(PLAN_IDS.map((k) => [k, openSim(PLANS[k], t, BOOK.practiceSol * sol.usd)])) });
   }
-  const stage = (c) => (c.migrated ? 'migrated' : (c.progress ?? 0) >= 55 ? 'stretch' : 'new');
+  const stage = (c) => (c.migrated ? 'migrated' : (c.progress ?? 0) >= stretchFrom ? 'stretch' : 'new');
   const inputFor = (c, x, trade = null) => ({
     coin: { mint: c.mint, sym: c.sym, name: c.name, stage: stage(c), progress: c.migrated ? 100 : c.progress ?? null, ageMinutes: (now() - c.bornAt) / 60_000, links: c.audit?.links || {} },
     now: now(), solUsd: sol.usd, features: x, audit: c.audit, prices: c.s.slice(-600).map((v) => ({ t: v.t, price: v.p, sol: v.l })), trade,
@@ -206,6 +208,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     try { const out = await quote(c.mint, size / c.s.at(-1).p); return out !== null && out >= size * 0.85; } catch { return false; } finally { c.buying = false; }
   }
   function buy(c, plan, which, size, brain) {
+    if (stage(c) === 'new') return; // may have slipped back while the bots were thinking
     if (which === 'balance') { book.cash -= size; remember(book, c.mint, now()); }
     open.push({ mint: c.mint, migrated: c.migrated, sym: c.sym, icon: c.icon, book: which, sol: size, brain, said: c.reports ? Object.fromEntries(Object.entries(c.reports).map(([id, r]) => [id, { verdict: r.verdict, score: r.score }])) : null, planId: plan, sim: openSim(PLANS[plan], now(), size * sol.usd) });
     say('buy', 'buy', c, `${which === 'balance' ? 'Buying' : 'Practice buy:'} ${c.sym} with ${size.toFixed(3)} SOL, plan ${PLANS[plan].name}`, { book: which, sol: round(size, 3), plan });
