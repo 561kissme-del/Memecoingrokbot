@@ -1,0 +1,13 @@
+{
+  "name": "memecoingrokbot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Grokbot: a self-learning Solana meme coin trader with live prices and pretend money.",
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "test": "node --no-warnings --test tests/*.test.js",
+    "sync": "node --no-warnings server/sync.js"
+  },
+  "engines": { "node": ">=22.13" }
+}

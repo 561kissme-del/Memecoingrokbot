@@ -1,0 +1,7 @@
+{
+  "name": "Fresh migration with buyers",
+  "author": "Claude",
+  "why": "Pilot's wallet study found first buys right after migration did best. Needs real buying, not just the event.",
+  "plan": "swing",
+  "when": [["migrated", ">", 0.5], ["age", "<", 60], ["buyShare30", ">", 0.6], ["active30", ">", 10]]
+}

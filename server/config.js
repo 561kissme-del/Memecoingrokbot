@@ -1,0 +1,35 @@
+// Every number that shapes how Grokbot trades lives here.
+export const PORT = Number(process.env.PORT) || 8790;
+export const HTTP_RPC = process.env.SOLANA_HTTP || 'https://api.mainnet-beta.solana.com';
+export const WS_RPC = process.env.SOLANA_WS || 'wss://solana.publicnode.com';
+export const JUP = 'https://datapi.jup.ag';
+export const PUMPPORTAL = 'wss://pumpportal.fun/api/data';
+
+export const FEED = {
+  pollGapMs: 420,        // one batch of 100 accounts; the free server allows 40 calls per 10 s
+  maxAccounts: 260,      // everything watched is re-read about once a second
+  streamCoins: 19,       // free limit of the fast lane
+  keepMs: 21 * 60_000,   // price history kept per coin
+  gapVoidMs: 45_000      // a pretend trade with a longer hole in its prices is thrown away
+};
+
+export const COST = { pct: 0.016, flatUsd: 0.03, delayMs: 1000 }; // each way: fees and slippage, network fee, time for an order to land
+
+// Three ways to leave a trade. The learner decides which one suits a coin.
+export const PLANS = {
+  scalp: { name: 'Scalp', stop: 0.12, trail: 0.12, take: 0.25, maxMs: 45_000 },
+  swing: { name: 'Swing', stop: 0.20, trail: 0.25, take: 1.0, maxMs: 4 * 60_000 },
+  runner: { name: 'Runner', stop: 0.30, trail: 0.40, take: 4.0, maxMs: 20 * 60_000 }
+};
+export const PLAN_IDS = Object.keys(PLANS);
+
+export const MOMENT = { minAgeMs: 20_000, minMcap: 4000, minActive30: 4, gapMs: 60_000, maxPerCoin: 8, usd: 5 };
+
+export const BOOK = {
+  startUsd: 100, betPct: 0.04, maxOpen: 5, dayLossPct: 0.15,
+  practiceUsd: 5, practiceOpen: 4, practiceGapMs: 20_000
+};
+
+export const LEARN = { firstCoins: 120, everyCoins: 60, minPickCoins: 20, proofTrades: 100, demoteAfter: 20, demoteBelow: -3 };
+
+export const GUARD = { topPct: 45, devPct: 10, bundlePct: 30, serialMints: 100, serialRate: 0.03 };
