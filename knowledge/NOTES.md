@@ -2,6 +2,12 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: can it learn more from its losses?
+
+**Not yet: there is too little data.** 126 safe coins, 2.4 hours. Eleven other ways to learn were replayed, each trained only on earlier coins and judged on 76 later ones: losses count double, big losses count triple, its own mistakes count triple, lucky wins capped, win or lose only, newer coins count more, learning from refused coins too (four versions), and a simpler model. None beat today's learner by more than luck (the best was +1.9 points a coin, 90% range -3.1 to +6.9), so none was added.
+
+**Today's learner cannot rank coins yet:** its favourite quarter made -9.2% a coin and its least favourite quarter -7.1%. Every safe moment made -11.5%. Test again at about 500 safe coins.
+
 ## 2026-12-31, Claude: fees measured
 
 **Real quotes, buy then sell at once, before network fees:** about 2.6% on coins before migration, 2.3 to 2.7% on small migrated coins, about 1.9% above $1M. pump.fun takes 1.25% each way at first and less as a coin grows. That cannot be lowered.

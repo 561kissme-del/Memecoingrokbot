@@ -1,3 +1,4 @@
+import { matchTopic } from '../server/buzz.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createBuzz } from '../server/buzz.js';
@@ -30,3 +31,9 @@ test('results reach every coin without a key, and go stale by themselves', async
   t += 80 * 60_000; await b.tick(); assert.deepEqual(b.look({ mint: A, name: 'Mars Cat', sym: 'M' }), {}); assert.equal(b.status().scout.old, true);
 });
 test('a missing or broken file changes nothing', async () => { for (const get of [web('', 404), web('{oops'), web('9'.repeat(300_000)), async () => { throw new Error('offline'); }]) { const s = createScout({ get, now: () => T }); assert.equal(await s.tick(), false); assert.deepEqual(s.topics(), []); assert.ok(s.status().error); } });
+test('trends match whole words and phrases, never parts of a word', () => {
+  const topics = [{ name: 'New Year', stage: 'peaking', why: '', words: ['new year', '24/7'] }, { name: 'ETF', stage: 'rising', why: '', words: ['etf'] }];
+  const hit = (name, sym) => matchTopic({ name, sym }, topics)?.name ?? null;
+  assert.equal(hit('Happy NEW-YEAR 2027', 'HNY'), 'New Year'); assert.equal(hit('Cartoon 24/7', 'TOON'), 'New Year'); assert.equal(hit('Solana ETF', 'SETF'), 'ETF');
+  assert.equal(hit('Wetfish', 'WET'), null); assert.equal(hit('Brand new', 'YEAR'), null); assert.equal(hit(null, undefined), null);
+});

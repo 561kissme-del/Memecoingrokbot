@@ -25,7 +25,7 @@ const strategy = loadStrategy(path.join(ROOT, 'strategy')), crew = await loadCre
 const wish = Number(process.env.GROK_DAILY_USD), { dailyLlmMaxUsd, dailyLlmMaxCalls } = strategy.limits;
 const grok = createGrok({ key: (process.env.XAI_API_KEY || '').trim(), store, maxUsd: wish >= 0 && process.env.GROK_DAILY_USD ? Math.min(wish, dailyLlmMaxUsd) : dailyLlmMaxUsd, maxCalls: dailyLlmMaxCalls, model: process.env.GROK_MODEL || 'grok-4.7' });
 delete process.env.XAI_API_KEY; // nothing else needs it
-const engine = createEngine({ store, buzz: createBuzz({ grok, store, scout: process.env.GROKBOT_SCOUT === 'on' ? createScout() : null }), strategy, crew, getIdeas: () => loadIdeas(path.join(ROOT, 'ideas'), store), onLesson: () => setTimeout(report, 3000) });
+const engine = createEngine({ store, buzz: createBuzz({ grok, store, scout: createScout() }), strategy, crew, getIdeas: () => loadIdeas(path.join(ROOT, 'ideas'), store), onLesson: () => setTimeout(report, 3000) });
 const screens = new Set();
 
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };

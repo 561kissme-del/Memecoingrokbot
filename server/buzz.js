@@ -51,8 +51,9 @@ export function topicsFrom(list, proven) {
 }
 
 export function matchTopic(coin, topics) {
-  const has = new Set(`${coin.name || ''} ${coin.sym || ''}`.toLowerCase().split(/[^\p{L}\p{N}]+/u));
-  return topics.find((t) => t.words.some((w) => has.has(w))) || null;
+  const plain = (v) => ` ${String(v || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ')} `; // whole words only, so "etf" does not match "wetfish"
+  const name = plain(coin.name), sym = plain(coin.sym);
+  return topics.find((t) => t.words.some((w) => { const p = plain(w); return p.trim() && (name.includes(p) || sym.includes(p)); })) || null;
 }
 
 export function createBuzz({ grok, store, scout = null, now = Date.now }) {
