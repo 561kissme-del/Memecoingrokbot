@@ -1,15 +1,26 @@
 {
-  "at": "2027-01-01T07:33:49Z",
+  "at": "2027-01-01T08:04:21Z",
   "topics": [
     {
       "name": "Dex the monkey (animal runner)",
       "words": [
-        "dex the monkey",
-        "dex"
+        "dex the monkey"
       ],
       "stage": "rising",
-      "why": "The Dex monkey coin migrated about 35 minutes ago and is up about 149% in 1h to about $64k; posts call it a new 'monkey meta' after Punch.",
-      "url": "https://x.com/PumpFun1000x/status/2138899189149081667"
+      "why": "Posts say TikTok's Dex the monkey has died; the Dex coin is up about 159% in 1h to about $88k, pushed by large caller accounts.",
+      "url": "https://x.com/Loong998/status/2138906899345219661"
+    },
+    {
+      "name": "Agent-launched coins (SIR pad)",
+      "words": [
+        "margaret",
+        "sydney",
+        "sir replicator",
+        "agent4"
+      ],
+      "stage": "peaking",
+      "why": "A new SIR-pad coin, SYDNEY, is up about 121% in 1h to about $58k while Agent-4 keeps falling and MARGARET is flat.",
+      "url": "https://x.com/sir_replicator/status/2138908727839510634"
     },
     {
       "name": "Grok 5 launch",
@@ -18,8 +29,8 @@
         "grok inu",
         "grok5"
       ],
-      "stage": "rising",
-      "why": "X News (05:57 UTC): Grok 5 launched in beta; Grok Inu is up about 151% in 1h to about $66k.",
+      "stage": "peaking",
+      "why": "X News (05:57 UTC): Grok 5 launched in beta; Grok Inu is up about 21% in 1h near $69k with little new X talk.",
       "url": "https://x.com/i/trending/2138838906732740742"
     },
     {
@@ -40,28 +51,6 @@
       "stage": "rising",
       "why": "X News (06:30 UTC): the Solana $TROLL community is ringing in 2027 with momentum near a $29M market cap.",
       "url": "https://x.com/i/trending/2138253561494430110"
-    },
-    {
-      "name": "Agent-launched coins (SIR pad)",
-      "words": [
-        "agent4",
-        "agent-4",
-        "margaret",
-        "sir replicator"
-      ],
-      "stage": "fading",
-      "why": "Agent-4 fell about 60% and MARGARET about 43% in the last hour.",
-      "url": "https://x.com/sir_replicator/status/2138893334504788339"
-    },
-    {
-      "name": "First coin of 2027",
-      "words": [
-        "first coin of 2027",
-        "first2027"
-      ],
-      "stage": "fading",
-      "why": "The 'first coin of 2027' fell another 77% in 1h to about $8k, with no X posts in 30 minutes.",
-      "url": "https://x.com/thefirstcoin27/status/2138862889255543047"
     }
   ],
   "coins": [
@@ -69,13 +58,13 @@
       "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
       "people": "some",
       "direction": "growing",
-      "crowd": "spam",
+      "crowd": "mixed",
       "meme": "known",
       "catalyst": {
         "kind": "trend",
         "stage": "fresh",
-        "what": "Posts tie it to a 'monkey meta' after the earlier Punch coin; one calls Dex '2027's first animal runner'.",
-        "url": "https://x.com/PumpFun1000x/status/2138899189149081667"
+        "what": "Posts say Dex, a monkey popular on TikTok, has died; holders call it the 'OG' Dex coin and 'first animal runner of 2027'.",
+        "url": "https://x.com/Loong998/status/2138906899345219661"
       },
       "tech": {
         "claims": false,
@@ -89,8 +78,35 @@
         "what": "",
         "url": ""
       },
-      "summary": "Dex (the monkey), migrated about 35 minutes ago, up about 149% in 1h to about $64k market cap on $158k 1h volume; X posts are mostly caller accounts (19 authors in 90 minutes).",
-      "sure": 0.5
+      "summary": "Dex the monkey, migrated about 1h ago, up about 159% in 1h to about $88k market cap on $193k 1h volume; large caller accounts are pushing it (14 authors in 30 minutes).",
+      "sure": 0.55
+    },
+    {
+      "address": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "Another coin on the SIR agent launchpad; the sir_replicator account says it named MARGARET but not Sydney.",
+        "url": "https://x.com/sir_replicator/status/2138908727839510634"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "SYDNEY, migrated about 12 minutes ago, up about 121% in 1h to about $58k market cap; X posts are mostly caller accounts (18 authors in 1h), and one reply disputes that the @sydney_alive account is the dev.",
+      "sure": 0.45
     },
     {
       "address": "GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump",
@@ -116,13 +132,13 @@
         "what": "",
         "url": ""
       },
-      "summary": "Agent-4 is down about 60% in 1h to about $79k market cap; only 5 X posts by address in 30 minutes, mostly promo.",
+      "summary": "Agent-4 is down about 58% more in 1h to about $57k market cap; 1 X post by address in 30 minutes.",
       "sure": 0.6
     },
     {
       "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
       "people": "some",
-      "direction": "fading",
+      "direction": "steady",
       "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
@@ -143,14 +159,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "margaret is down about 43% in 1h to about $65k market cap on $232k 1h volume; most X talk is replies with the sir_replicator agent account plus callers.",
+      "summary": "margaret is up about 11% in 1h to about $75k market cap; X talk is caller recaps and replies with the sir_replicator account.",
       "sure": 0.55
     },
     {
       "address": "no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump",
-      "people": "few",
+      "people": "none",
       "direction": "steady",
-      "crowd": "spam",
+      "crowd": "unknown",
       "meme": "fresh",
       "catalyst": {
         "kind": "trend",
@@ -170,14 +186,14 @@
         "what": "Two checker accounts flag it: extreme volume against a small pool (wash-trading risk) and a bundler launch tool.",
         "url": "https://x.com/realTVibe/status/2138868237823520798"
       },
-      "summary": "'the curse is lifted' ($free) is flat in 1h near $99k market cap after its slide; only 3 caller posts in 30 minutes.",
-      "sure": 0.55
+      "summary": "'the curse is lifted' ($free) is up about 65% in 1h to about $103k market cap, but there were no X posts by address in 30 minutes.",
+      "sure": 0.5
     },
     {
       "address": "8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "mixed",
+      "people": "none",
+      "direction": "fading",
+      "crowd": "unknown",
       "meme": "fresh",
       "catalyst": {
         "kind": "big_account",
@@ -197,7 +213,7 @@
         "what": "A scanner account reports 6 of 7 launch wallets have already sold.",
         "url": "https://x.com/SolanaScann/status/2138862883685400979"
       },
-      "summary": "Mogwarts is up about 31% in 1h to about $38k market cap; 4 X posts from 2 accounts in 30 minutes.",
+      "summary": "Mogwarts is down about 35% in 1h to about $35k market cap; no X posts by address or ticker in 30 minutes.",
       "sure": 0.5
     },
     {
@@ -224,41 +240,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "Live Until 2027 is up about 4% in 1h near $325k market cap; recent posts are holders replying to big accounts with the address.",
+      "summary": "Live Until 2027 is up about 5% in 1h near $329k market cap; posts are a few holder accounts replying with the address.",
       "sure": 0.55
     },
     {
-      "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "bad_news",
-        "what": "A holder-scanner account grades it red / high risk (linked wallets 9.26%, liquidity about $10k).",
-        "url": "https://x.com/HolderCityX/status/2138899952323432711"
-      },
-      "summary": "2027 Inu is down about 35% in 1h to about $24k market cap; one X post (a risk scanner) in 30 minutes.",
-      "sure": 0.5
-    },
-    {
       "address": "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump",
-      "people": "few",
-      "direction": "growing",
-      "crowd": "spam",
+      "people": "none",
+      "direction": "steady",
+      "crowd": "unknown",
       "meme": "tired_copy",
       "catalyst": {
         "kind": "news",
@@ -278,8 +267,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Grok Inu is up about 151% in 1h to about $66k market cap, though only 1 X post by address in 30 minutes.",
-      "sure": 0.5
+      "summary": "Grok Inu is up about 21% in 1h to about $69k market cap; no X posts by address in 30 minutes.",
+      "sure": 0.45
     }
   ]
 }
