@@ -1,34 +1,33 @@
 {
-  "at": "2027-01-01T08:58:12Z",
+  "at": "2027-01-01T09:30:53Z",
   "topics": [
-    {
-      "name": "superdream (Pokémon Emerald with modern graphics)",
-      "words": [
-        "superdream"
-      ],
-      "stage": "rising",
-      "why": "A viral app launch post (about 1.8k likes) for an emulator that remasters Pokémon Emerald in real time; the superdream coin is up about 663% in 1h to about $56k.",
-      "url": "https://x.com/anshuc/status/2138884530094366986"
-    },
     {
       "name": "Dex the monkey (animal runner)",
       "words": [
         "dex the monkey"
       ],
-      "stage": "fading",
-      "why": "The Dex coin fell about 27% more in 1h to about $63k.",
-      "url": "https://x.com/Loong998/status/2138906899345219661"
+      "stage": "rising",
+      "why": "The Dex coin is up about 107% in 1h to about $124k after a fan account said it was switched to holder rewards.",
+      "url": "https://x.com/fandexmonkey/status/2138924751729066003"
     },
     {
       "name": "Agent-launched coins (SIR pad)",
       "words": [
         "margaret",
-        "sir replicator",
-        "agent4"
+        "sir replicator"
+      ],
+      "stage": "rising",
+      "why": "MARGARET is up about 175% in 1h to about $117k; replies to the sir_replicator account ask about copycat MARGARET coins.",
+      "url": "https://x.com/sir_replicator/status/2138926961934377379"
+    },
+    {
+      "name": "superdream (Pokémon Emerald with modern graphics)",
+      "words": [
+        "superdream"
       ],
       "stage": "fading",
-      "why": "SYDNEY fell about 51% in 1h to about $15k and MARGARET about 30%; Agent-4 bounced on thin volume.",
-      "url": "https://x.com/sir_replicator/status/2138912736952332430"
+      "why": "The superdream coin fell about 64% in 1h to about $13k.",
+      "url": "https://x.com/anshuc/status/2138884530094366986"
     },
     {
       "name": "Grok 5 launch",
@@ -38,115 +37,15 @@
         "grok5"
       ],
       "stage": "fading",
-      "why": "Grok Inu is down about 34% in 1h with no new X posts, hours after the Grok 5 beta news.",
+      "why": "Grok Inu is down about 21% in 1h near $42k, hours after the Grok 5 beta news.",
       "url": "https://x.com/i/trending/2138838906732740742"
-    },
-    {
-      "name": "PewDiePie's AI model Ajax",
-      "words": [
-        "ajax",
-        "pewdiepie"
-      ],
-      "stage": "rising",
-      "why": "X News (06:55 UTC): PewDiePie released Ajax, a local AI model he built over a year.",
-      "url": "https://x.com/i/trending/2138890509846516221"
-    },
-    {
-      "name": "$TROLL",
-      "words": [
-        "troll"
-      ],
-      "stage": "rising",
-      "why": "X News (06:30 UTC): the Solana $TROLL community is ringing in 2027 with momentum near a $29M market cap.",
-      "url": "https://x.com/i/trending/2138253561494430110"
     }
   ],
   "coins": [
     {
-      "address": "H11S9ps6F5r832gh3nSfPC3WNaZTusndqCQRZrARpump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "big_account",
-        "stage": "fresh",
-        "what": "At 06:26 UTC an app builder with about 27k followers launched superdream, an emulator that adds modern graphics to Pokémon Emerald (about 1.8k likes, 89k views). The coin lists that post as its link.",
-        "url": "https://x.com/anshuc/status/2138884530094366986"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "The superdream app is real and announced by its maker with install steps, but we did not test it. Nothing found shows the maker is involved with the coin.",
-        "url": "https://x.com/anshuc/status/2138884530094366986"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "superdream, migrated about 1.2h ago, up about 663% in 1h to about $56k market cap; X posts by address are mostly VIP and TG caller accounts (18 authors in 75 minutes).",
-      "sure": 0.5
-    },
-    {
-      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "known",
-      "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "Posts say Dex, a monkey popular on TikTok, has died; holders call it the 'OG' Dex coin and 'first animal runner of 2027'.",
-        "url": "https://x.com/Loong998/status/2138906899345219661"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Dex the monkey is down about 27% in 1h to about $63k market cap; a caller account says pump.fun switched it to holder rewards.",
-      "sure": 0.55
-    },
-    {
-      "address": "GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "no",
-        "what": "Launched on the SIR pad, where agents send the coin to wallets that never asked for it, so holder count is not organic demand. Its account claims a fully autonomous agent with no off switch; not verified.",
-        "url": "https://x.com/agent_4_sir/status/2138852411426934881"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Agent-4 is up about 35% in 1h to about $70k market cap on thin volume ($24k); only one caller account posted in 30 minutes.",
-      "sure": 0.5
-    },
-    {
       "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
       "people": "some",
-      "direction": "fading",
+      "direction": "growing",
       "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
@@ -167,13 +66,121 @@
         "what": "",
         "url": ""
       },
-      "summary": "margaret is down about 30% in 1h to about $59k market cap; a large trader account reports no snipers or insiders per a checker tool.",
+      "summary": "margaret is up about 175% in 1h to about $117k market cap; X talk mixes VIP callers with replies to the sir_replicator account, some asking whether copycat MARGARET coins with the wrong image are fakes.",
       "sure": 0.55
+    },
+    {
+      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "known",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "A Dex fan account says the coin was switched to holder rewards (27 likes).",
+        "url": "https://x.com/fandexmonkey/status/2138924751729066003"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Dex the monkey is up about 107% in 1h to about $124k market cap after a fan account said it was switched to holder rewards.",
+      "sure": 0.55
+    },
+    {
+      "address": "H3FH4rThQxTukzh9LDHqRtVQpbmohJ72twfMSyLvpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "齐夏 (a Chinese-name coin), migrated about 50 minutes ago, up about 13% in 1h to about $28k market cap on $93k 1h volume; X posts by address are almost all VIP and TG caller accounts.",
+      "sure": 0.4
+    },
+    {
+      "address": "H11S9ps6F5r832gh3nSfPC3WNaZTusndqCQRZrARpump",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "At 06:26 UTC an app builder with about 27k followers launched superdream, an emulator that adds modern graphics to Pokémon Emerald (about 1.8k likes, 89k views). The coin lists that post as its link.",
+        "url": "https://x.com/anshuc/status/2138884530094366986"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "The superdream app is real and announced by its maker with install steps, but we did not test it. Nothing found shows the maker is involved with the coin.",
+        "url": "https://x.com/anshuc/status/2138884530094366986"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "superdream fell about 64% in 1h to about $13k market cap; recent posts are one caller account.",
+      "sure": 0.55
+    },
+    {
+      "address": "GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "tired_copy",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "no",
+        "what": "Launched on the SIR pad, where agents send the coin to wallets that never asked for it, so holder count is not organic demand. Its account claims a fully autonomous agent with no off switch; not verified.",
+        "url": "https://x.com/agent_4_sir/status/2138852411426934881"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Agent-4 is down about 20% in 1h to about $50k market cap; only one caller account posted in 30 minutes.",
+      "sure": 0.5
     },
     {
       "address": "no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump",
       "people": "few",
-      "direction": "growing",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -194,14 +201,14 @@
         "what": "Two checker accounts flag it: extreme volume against a small pool (wash-trading risk) and a bundler launch tool.",
         "url": "https://x.com/realTVibe/status/2138868237823520798"
       },
-      "summary": "'the curse is lifted' ($free) is up about 29% in 1h to about $101k market cap; a large trader account reports no snipers and insiders at 1.1% per a checker tool, the rest is caller posts.",
+      "summary": "'the curse is lifted' ($free) is down about 15% in 1h to about $96k market cap; 1 caller post in 30 minutes.",
       "sure": 0.55
     },
     {
       "address": "8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump",
       "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
+      "direction": "steady",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "big_account",
@@ -221,13 +228,13 @@
         "what": "A scanner account reports 6 of 7 launch wallets have already sold.",
         "url": "https://x.com/SolanaScann/status/2138862883685400979"
       },
-      "summary": "Mogwarts is down about 24% in 1h to about $29k market cap; 3 posts from 2 accounts in 30 minutes.",
+      "summary": "Mogwarts is down about 12% in 1h near $30k market cap; recent posts are VIP caller accounts.",
       "sure": 0.5
     },
     {
       "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
       "people": "few",
-      "direction": "steady",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "known",
       "catalyst": {
@@ -248,35 +255,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Live Until 2027 is flat in 1h near $333k market cap; posts are a few holder accounts repeating the address.",
+      "summary": "Live Until 2027 is down about 14% in 1h to about $297k market cap; posts are a few holder accounts repeating the address.",
       "sure": 0.55
-    },
-    {
-      "address": "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump",
-      "people": "none",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "news",
-        "stage": "old",
-        "what": "Grok 5 game-building stream with xQc (X News 05:21 UTC); the coin is only linked by the Grok name.",
-        "url": "https://x.com/i/trending/2138602709280338296"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Grok Inu is down about 34% in 1h to about $47k market cap; no X posts by address in 30 minutes.",
-      "sure": 0.45
     }
   ]
 }
