@@ -1,25 +1,35 @@
 {
-  "at": "2027-01-01T22:02:13Z",
+  "at": "2027-01-01T22:37:04Z",
   "topics": [
     {
-      "name": "Large Meme (SIR pad)",
+      "name": "Self-spreading memes (Large Meme, 'this will spread')",
       "words": [
-        "large meme"
+        "large meme",
+        "this will spread"
       ],
       "stage": "rising",
-      "why": "Large Meme bounced about 56% in the last hour to a new high near $600k market cap; a Chinese-language explainer of the 'self-replicating meme' story is circulating.",
-      "url": "https://x.com/moudv8888/status/2139118619925905891"
+      "why": "Large Meme +103% 1h near $540k market cap, and a new coin pitched as 'a meme that spreads across Solana' is +175% 1h minutes after migrating.",
+      "url": "https://x.com/p15424/status/2139123949967749209"
     },
     {
-      "name": "SIR replicator copies (Herpes, self-replicating Fart)",
+      "name": "Claude Terminal (plain-words trading terminal)",
       "words": [
-        "herpes",
-        "self-replicating",
-        "self replicating"
+        "claude terminal",
+        "claudeterm"
       ],
-      "stage": "fading",
-      "why": "Herpes -50% and self-replicating Fart -21% in the last hour; replies ask the SIR account which copy is 'real'.",
-      "url": "https://x.com/slean0/status/2139118833390731281"
+      "stage": "rising",
+      "why": "New coin for a site that turns sentences into Solana trades and bots; about $71k 1h volume in its first 15 min, project says half of creator fees go to holders.",
+      "url": "https://x.com/claudeterm_xyz/status/2139127604472946828"
+    },
+    {
+      "name": "Smoke-free UK",
+      "words": [
+        "smoke-free",
+        "smokefree"
+      ],
+      "stage": "rising",
+      "why": "New coin +186% 1h about 25 min after migrating; buzz is call groups and audit bots, no news source found.",
+      "url": "https://x.com/SolanaKols/status/2139125983429173724"
     },
     {
       "name": "Grok 5 builds games (DIABLO, CreateMeAGame)",
@@ -28,15 +38,96 @@
         "grok5",
         "createmeagame"
       ],
-      "stage": "fading",
-      "why": "DIABLO -39% and CreateMeAGame -46% in the last hour; almost no new posts.",
-      "url": "https://x.com/GrindKing_x/status/2139111096246026307"
+      "stage": "peaking",
+      "why": "CreateMeAGame bounced 65% in 1h as holders praise improvements, while DIABLO is -11%; the Elon Musk repost is nearly 7 hours old.",
+      "url": "https://x.com/Ultrahodlerr/status/2139126475005841884"
     }
   ],
   "coins": [
     {
+      "address": "5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "'this will spread' ($MEME) is about $64.5k market cap, +175% 1h, about $100k 1h volume, pair about 0.2h old on pumpswap. 25 posts from 18 authors in 10 min, nearly all call groups; origin post from a 9k-follower account.",
+      "sure": 0.55
+    },
+    {
+      "address": "7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Smoke-free UK is about $70.3k market cap, +186% 1h, about $81k 1h volume, pair about 0.4h old on pumpswap. 23 posts from 14 authors in 25 min, call groups and audit bots; one audit bot lists bots at 43% and insiders at 3.6%.",
+      "sure": 0.5
+    },
+    {
+      "address": "2a3h56nrvmazsszXV94mooazRw8kkcDpAuxwMFzSpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site describes a plain-English Solana trading terminal (trades, bots, bridging, fee buybacks) with example code; not tested here. Name uses the Claude brand; no link to Anthropic was checked.",
+        "url": "https://www.claudeterminal.xyz/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Claude Terminal is about $32.6k market cap, +33% 1h, about $71k 1h volume, pair about 0.2h old on pumpswap. 25 posts from 16 authors in 9 min, mostly call groups plus the project account.",
+      "sure": 0.5
+    },
+    {
       "address": "H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump",
-      "people": "few",
+      "people": "some",
       "direction": "growing",
       "crowd": "mixed",
       "meme": "fresh",
@@ -55,11 +146,11 @@
       },
       "warning": {
         "kind": "scam_reports",
-        "what": "A post citing a scanner calls it 'cabaled' (41% of supply CEX-funded, bundle clusters). Unverified.",
-        "url": "https://x.com/allenson5002/status/2139093046415274320"
+        "what": "A holder-analysis account grades it RED / high risk: early launch buyers took 48.65% of supply. An earlier post called it 'cabaled'. Unverified.",
+        "url": "https://x.com/HolderCityX/status/2139126845291245729"
       },
-      "summary": "Large Meme is about $602.1k market cap, +56% 1h, about $253k 1h volume, pair about 4.2h old on pumpswap. 11 posts from 6 authors in 43 min, mostly call groups plus one explainer post; DexScreener now links an @LM_S1R account.",
-      "sure": 0.6
+      "summary": "Large Meme is about $540.7k market cap, +103% 1h, about $344k 1h volume, pair about 4.7h old on pumpswap. 17 posts from 14 authors in 33 min, mostly call groups.",
+      "sure": 0.65
     },
     {
       "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -85,8 +176,35 @@
         "what": "An earlier promoter post claimed Elon Musk backs it; no post by Musk mentioning it was found. Weak evidence, one small account.",
         "url": "https://x.com/tanogaming_14/status/2139081149150622196"
       },
-      "summary": "DIABLO by Grok5 is about $317.5k market cap, -39% 1h, about $101k 1h volume, pair about 9.5h old on pumpswap. Only 3 call-group posts in the last 45 min.",
+      "summary": "DIABLO by Grok5 is about $299.7k market cap, -11% 1h, about $110k 1h volume, pair about 10.1h old on pumpswap. 4 call-group posts in 45 min.",
       "sure": 0.55
+    },
+    {
+      "address": "8sxXWBdybdDgbT34Pea2Rj2L6vtvJUPkNEdgdNZopump",
+      "people": "few",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "tired_copy",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "old",
+        "what": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC).",
+        "url": "https://x.com/elonmusk/status/2139026951977181423"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "CreateMeAGame is about $44.7k market cap, +65% 1h, about $24k 1h volume, pair about 3.8h old on pumpswap. 4 posts from 3 authors in 26 min, holders praising site updates and one call group.",
+      "sure": 0.5
     },
     {
       "address": "E4LGPw8ARkeBbcbtT4u25JjGtsWsn1BWcMbMkHFJpump",
@@ -112,62 +230,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "SX3 is about $209.0k market cap, +1% 1h, about $46k 1h volume, pair about 4h old on pumpswap. 5 call-group posts from 3 authors in 29 min; the paid large-account push has stopped.",
+      "summary": "SX3 is about $216.8k market cap, +9% 1h, about $47k 1h volume, pair about 4.6h old on pumpswap. 4 call-group posts in 23 min.",
       "sure": 0.6
-    },
-    {
-      "address": "5g3K4qnjjTtMPhckmZWpsyGpP9HEGy656gszwYjjpump",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "mixed",
-      "meme": "known",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site loads a browser battle-royale game where pump.fun trades drive the match; it says trades are demo for now. Not played or verified here.",
-        "url": "https://pumpnite.lol"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Pumpnite is about $22.8k market cap, +15% 1h, about $39k 1h volume, pair about 23.1h old on pumpswap. 2 posts in 45 min, one from the project promising updates.",
-      "sure": 0.45
-    },
-    {
-      "address": "zhnT89oL6me6b2KJFogjQ47V2s8aksoUq4LtKLnGNaq",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Demo site lists this address and offers a browser demo of Solana OS with a Lean 4 payment app (demo wallet simulated). Not confirmed that the badge developer runs the coin.",
-        "url": "https://lean-badge.vercel.app/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "LeanBadge is about $25.6k market cap, +28% 1h, about $10k 1h volume, pair about 2.9h old on pumpswap. Only 1 post in the last 45 min.",
-      "sure": 0.55
     },
     {
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
@@ -193,62 +257,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Self-replicating Fart is about $54.2k market cap, -21% 1h, about $30k 1h volume, pair about 12.2h old on pumpswap. 7 posts from 4 authors in 33 min, the project account and replies to the SIR account.",
+      "summary": "Self-replicating Fart is about $68.8k market cap, +5% 1h, about $20k 1h volume, pair about 12.8h old on pumpswap. 6 posts from 4 authors in 34 min, mostly the project account.",
       "sure": 0.5
-    },
-    {
-      "address": "FAXTtQiLoDhQA7HgRt7i9oP1u2PRy7f5pGTsr1hHiML9",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "bad_news",
-        "what": "Price fell about 63% and then about 50% more in the following hour after migrating.",
-        "url": "https://api.dexscreener.com/tokens/v1/solana/FAXTtQiLoDhQA7HgRt7i9oP1u2PRy7f5pGTsr1hHiML9"
-      },
-      "summary": "Herpes is about $10.1k market cap, -50% 1h, about $17k 1h volume, pair about 1.5h old on pumpswap. 1 post in 45 min asking whether it is the 'real' Herpes; another coin named Herpes exists (9dZeCrbXKb7ahfMm4PG3bmGdRAZj7wUfKK1FeN2aSWKu).",
-      "sure": 0.6
-    },
-    {
-      "address": "8sxXWBdybdDgbT34Pea2Rj2L6vtvJUPkNEdgdNZopump",
-      "people": "none",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "big_account",
-        "stage": "old",
-        "what": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC).",
-        "url": "https://x.com/elonmusk/status/2139026951977181423"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "CreateMeAGame is about $26.1k market cap, -46% 1h, about $28k 1h volume, pair about 3.2h old on pumpswap. No posts with its address in the last 45 min.",
-      "sure": 0.55
     }
   ]
 }
