@@ -1,25 +1,36 @@
 {
-  "at": "2027-01-01T05:58:04Z",
+  "at": "2027-01-01T06:32:52Z",
   "topics": [
+    {
+      "name": "Agent-launched coins (SIR pad)",
+      "words": [
+        "agent4",
+        "agent-4",
+        "margaret",
+        "sir replicator"
+      ],
+      "stage": "rising",
+      "why": "A new coin named by the sir_replicator agent account (MARGARET) migrated about 20 minutes ago and is up about 238% in 1h to about $79k; Agent-4 from the same pad holds near $167k.",
+      "url": "https://x.com/sir_replicator/status/2138879230717186077"
+    },
     {
       "name": "First coin of 2027",
       "words": [
         "first coin of 2027",
         "first2027"
       ],
-      "stage": "rising",
-      "why": "The pump.fun coin launched at 05:00 UTC as 'the first coin of 2027' is up about 174% in 1h with about $470k 1h volume, the most traded coin we watch.",
+      "stage": "fading",
+      "why": "The 'first coin of 2027' is down about 34% in 1h to about $42k after its morning run, though 1h volume is still about $444k.",
       "url": "https://x.com/thefirstcoin27/status/2138862889255543047"
     },
     {
-      "name": "Autonomous agent coins (SIR pad)",
+      "name": "$TROLL",
       "words": [
-        "agent-4",
-        "agent4"
+        "troll"
       ],
       "stage": "rising",
-      "why": "Agent-4, launched on the SIR agent pad, is up another 227% in 1h to about $202k market cap.",
-      "url": "https://x.com/agent_4_sir/status/2138859986553860410"
+      "why": "X News (06:30 UTC): the Solana $TROLL community is ringing in 2027 with momentum near a $29M market cap.",
+      "url": "https://x.com/i/trending/2138253561494430110"
     },
     {
       "name": "Grok 5 games",
@@ -28,8 +39,8 @@
         "grok inu",
         "grok5"
       ],
-      "stage": "peaking",
-      "why": "X News (05:21 UTC): xQc and a Grok engineer built a 3D New Year's game with Grok 5 on a stream that peaked above 700k viewers; Grok Inu is up about 258% in 1h.",
+      "stage": "fading",
+      "why": "The Grok 5 New Year game stream story (X News 05:21 UTC) is cooling; Grok Inu is down about 35% in 1h with no new X posts by address.",
       "url": "https://x.com/i/trending/2138602709280338296"
     },
     {
@@ -39,18 +50,17 @@
         "curse lifted"
       ],
       "stage": "fading",
-      "why": "The $free coin from the 'curse is lifted' meme is down about 63% in the last hour after peaking near $513k.",
+      "why": "The $free coin from the meme is down about 56% more in the last hour.",
       "url": "https://x.com/skisznnw/status/2138818517239533770"
     },
     {
       "name": "Clavicular as Tom Riddle",
       "words": [
         "mogwarts",
-        "clav riddle",
-        "clavicular"
+        "clav riddle"
       ],
       "stage": "fading",
-      "why": "Mogwarts, from AutismCapital's Clavicular-as-Tom-Riddle joke, is down about 60% in the last hour.",
+      "why": "Mogwarts is down about 54% more in the last hour.",
       "url": "https://x.com/AutismCapital/status/2138728894308262288"
     }
   ],
@@ -58,7 +68,7 @@
     {
       "address": "EuZqVgiQfLCWhV4ZKHkUreYfBy7dTQN3hRe1GPZBpump",
       "people": "some",
-      "direction": "growing",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "tired_copy",
       "catalyst": {
@@ -79,13 +89,13 @@
         "what": "An X account reports the creator bought 31.3% of supply at launch (12.6 SOL) and has deployed 37 other high-risk tokens.",
         "url": "https://x.com/devs_hunterr/status/2138876573121962012"
       },
-      "summary": "The First Coin Of 2027, migrated 0.7h ago, up about 174% in 1h near $67k market cap; posts are mostly call channels, and one account warns about the creator's holdings and history.",
+      "summary": "The First Coin Of 2027, migrated 1.3h ago, down about 34% in 1h to about $42k market cap on $444k 1h volume; X posts by address are mostly caller and self-boost accounts (16 authors in 40 minutes).",
       "sure": 0.6
     },
     {
       "address": "GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump",
       "people": "some",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "spam",
       "meme": "tired_copy",
       "catalyst": {
@@ -106,14 +116,41 @@
         "what": "",
         "url": ""
       },
-      "summary": "Agent-4, migrated 1.9h ago, up about 227% in 1h to about $202k market cap; X posts by address slowed to 11 in 35 minutes.",
-      "sure": 0.55
+      "summary": "Agent-4, migrated 2.5h ago, up about 9% in 1h to about $167k market cap; X posts by address are mostly caller accounts (18 authors in 40 minutes).",
+      "sure": 0.6
+    },
+    {
+      "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "The sir_replicator account named the coin 'MARGARET' in a 06:05 UTC reply; it migrated about 20 minutes later.",
+        "url": "https://x.com/sir_replicator/status/2138879230717186077"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "The sir_replicator account posts as an agent that chooses and names coins (same style of SIR agent launch as Agent-4); not verified.",
+        "url": "https://x.com/sir_replicator/status/2138879230717186077"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "margaret, migrated about 20 minutes ago, up about 238% in 1h to about $79k market cap on $191k 1h volume; X talk is mostly replies to the sir_replicator account plus launch-radar bots.",
+      "sure": 0.5
     },
     {
       "address": "no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump",
-      "people": "some",
+      "people": "few",
       "direction": "fading",
-      "crowd": "mixed",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "trend",
@@ -133,14 +170,14 @@
         "what": "Two checker accounts flag it: extreme volume against a small pool (wash-trading risk) and a bundler launch tool.",
         "url": "https://x.com/realTVibe/status/2138868237823520798"
       },
-      "summary": "'the curse is lifted' is down about 63% in 1h to about $129k market cap; X posts are mostly caller victory laps.",
+      "summary": "'the curse is lifted' ($free) is down about 56% in 1h to about $93k market cap; recent X posts are from 4 promo and caller accounts.",
       "sure": 0.6
     },
     {
       "address": "8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump",
       "people": "few",
       "direction": "fading",
-      "crowd": "spam",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
         "kind": "big_account",
@@ -160,41 +197,14 @@
         "what": "A scanner account reports 6 of 7 launch wallets have already sold.",
         "url": "https://x.com/SolanaScann/status/2138862883685400979"
       },
-      "summary": "Mogwarts (Clav Riddle), down about 60% in 1h to about $57k market cap; X posts slowed to 7 in 35 minutes.",
+      "summary": "Mogwarts (Clav Riddle) is down about 54% in 1h to about $45k market cap; 6 X posts in 40 minutes.",
       "sure": 0.55
     },
     {
-      "address": "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump",
-      "people": "few",
-      "direction": "growing",
-      "crowd": "spam",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "news",
-        "stage": "fresh",
-        "what": "Grok 5 game-building stream with xQc (X News 05:21 UTC); the coin is only linked by the Grok name.",
-        "url": "https://x.com/i/trending/2138602709280338296"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Grok Inu, up about 258% in 1h to about $28k market cap after earlier falling over 80%; posts are from a handful of caller and promo accounts.",
-      "sure": 0.5
-    },
-    {
       "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-      "people": "some",
+      "people": "few",
       "direction": "fading",
-      "crowd": "mixed",
+      "crowd": "spam",
       "meme": "known",
       "catalyst": {
         "kind": "trend",
@@ -214,14 +224,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "Live Until 2027, a 4-day-old coin, down about 23% in 1h and 60% over 24h to about $329k market cap.",
+      "summary": "Live Until 2027, a 4-day-old coin, down about 8% in 1h and 59% over 24h to about $322k market cap; recent posts are mostly one account replying with the address.",
       "sure": 0.55
     },
     {
       "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
-      "people": "few",
-      "direction": "growing",
-      "crowd": "spam",
+      "people": "none",
+      "direction": "fading",
+      "crowd": "unknown",
       "meme": "tired_copy",
       "catalyst": {
         "kind": "none",
@@ -241,35 +251,35 @@
         "what": "A scanner account reports bundlers took 35.6% of supply and the top 10 hold 26% at migration.",
         "url": "https://x.com/BscKOLScanner/status/2138843531145855188"
       },
-      "summary": "2027 Inu, up about 124% in 1h to about $37k market cap on thin volume ($7k); only 3 X posts by address in 35 minutes.",
-      "sure": 0.5
+      "summary": "2027 Inu, up about 13% in 1h to about $37k market cap on thin volume ($9k); no X posts by address or ticker in the last 40 minutes.",
+      "sure": 0.45
     },
     {
-      "address": "Dyh9LVDTHzvV5WLTNNGvrVQSZLZAkrCU3JPXXKpjwqKY",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "fresh",
+      "address": "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump",
+      "people": "none",
+      "direction": "fading",
+      "crowd": "unknown",
+      "meme": "tired_copy",
       "catalyst": {
-        "kind": "big_account",
+        "kind": "news",
         "stage": "old",
-        "what": "Elon Musk quoted the Grok 5 SF racing game by Ethan Reid at 00:16 UTC (about 10.7k likes).",
-        "url": "https://x.com/i/status/2138791546082505005"
+        "what": "Grok 5 game-building stream with xQc (X News 05:21 UTC); the coin is only linked by the Grok name.",
+        "url": "https://x.com/i/trending/2138602709280338296"
       },
       "tech": {
-        "claims": true,
-        "state": "works",
-        "original": "yes",
-        "what": "The SF racing game exists: its creator posted a play link and Musk said the team will keep working on it. The coin itself is not the game.",
-        "url": "https://x.com/EthanReidMorro/status/2138781802521039251"
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
       },
       "warning": {
-        "kind": "impersonation",
-        "what": "Coin lists Ethan Reid's personal site and Musk's post as its links, but was not launched by him: X replies urge him to claim its pump.fun creator fees, and his posts do not mention the coin. A scanner also flags wash volume.",
-        "url": "https://x.com/rugproofish/status/2138824006208037086"
+        "kind": "none",
+        "what": "",
+        "url": ""
       },
-      "summary": "Unofficial SF racing fan coin, +10% in 1h near $14k market cap on low volume; 1 X post by address in 35 minutes.",
-      "sure": 0.6
+      "summary": "Grok Inu is down about 35% in 1h and 47% over 24h to about $24k market cap; no X posts by address in the last 40 minutes.",
+      "sure": 0.45
     }
   ]
 }
