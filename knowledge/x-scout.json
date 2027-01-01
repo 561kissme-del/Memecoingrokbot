@@ -1,6 +1,16 @@
 {
-  "at": "2026-12-31T23:59:45Z",
+  "at": "2027-01-01T00:30:38Z",
   "topics": [
+    {
+      "name": "CATOSHI bought by White Whale",
+      "words": [
+        "catoshi",
+        "satrush"
+      ],
+      "stage": "rising",
+      "why": "X News (00:09 UTC): the trader White Whale made his first memecoin purchase, the cat-themed CATOSHI tied to Solana's SatRush game, and the token rose over 500%.",
+      "url": "https://x.com/i/trending/2138788238907379943"
+    },
     {
       "name": "SHARKI shark meme",
       "words": [
@@ -11,6 +21,28 @@
       "url": "https://x.com/i/trending/2138381148468478128"
     },
     {
+      "name": "New Year 2027 coins",
+      "words": [
+        "2027",
+        "new year",
+        "happy new year"
+      ],
+      "stage": "peaking",
+      "why": "Midnight UTC has passed; a new '$2027' coin migrated at 00:03 UTC and drew 25 posts in its first half hour, while most earlier New Year coins fell over 90%.",
+      "url": "https://x.com/SolTokenScan/status/2138788173425631607"
+    },
+    {
+      "name": "pump.fun livestream coins",
+      "words": [
+        "livestream",
+        "trenchies",
+        "awaitproof"
+      ],
+      "stage": "peaking",
+      "why": "Coins promoted with 'dev live stream' posts (Swiss Inu, $2027, awaitproof) keep appearing; the same promo wording is reused across coins.",
+      "url": "https://x.com/BretPlaysX/status/2138794564374655031"
+    },
+    {
       "name": "Unicorn Fart Dust",
       "words": [
         "unicorn fart dust",
@@ -19,49 +51,67 @@
       "stage": "peaking",
       "why": "X News: UFD is described as topping meme coin sentiment at year end, with a community of about 34,000.",
       "url": "https://x.com/i/trending/2138727658255216959"
-    },
-    {
-      "name": "pump.fun livestream coins and AI streamers",
-      "words": [
-        "livestream",
-        "streamer",
-        "on air",
-        "trenchies",
-        "awaitproof"
-      ],
-      "stage": "peaking",
-      "why": "Coins promoted through pump.fun livestreams (Swiss Inu, awaitproof, Trenchies) drew bursts of posts this evening; Swiss Inu picked up again in the last hour while the others slowed.",
-      "url": "https://x.com/Lautarozzz1/status/2138785665173405750"
-    },
-    {
-      "name": "New Year 2027 countdown coins",
-      "words": [
-        "2027",
-        "new year",
-        "firework",
-        "fireworks",
-        "resolution"
-      ],
-      "stage": "peaking",
-      "why": "Fresh pump.fun coins keep launching on the New Year's Eve theme (e.g. Resolution, 100M Before 2027); most checked ones fell over 90% soon after launch.",
-      "url": "https://x.com/SolanaMemesScan/status/2138774467635790228"
-    },
-    {
-      "name": "Grok 5 posts by Elon Musk",
-      "words": [
-        "grok 5",
-        "grok5"
-      ],
-      "stage": "peaking",
-      "why": "Elon Musk posted several times about Grok 5 between 20:56 and 21:39 UTC, with thousands of likes each.",
-      "url": "https://x.com/elonmusk/status/2138741044728733747"
     }
   ],
   "coins": [
     {
+      "address": "HrZh7koZFedTSHng4bVmhULwejpmVdSKUYxaf2N5im1b",
+      "people": "some",
+      "direction": "unknown",
+      "crowd": "mixed",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "X News reports trader White Whale made his first memecoin buy in CATOSHI and the token rose over 500%.",
+        "url": "https://x.com/i/trending/2138788238907379943"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Catoshi Rush ($CATOSHI) on Raydium, about $530K market cap and up about 420% over 24h on DexScreener; 13 accounts in 25 posts, mostly its community takeover account and holders; X News ties it to the SatRush game.",
+      "sure": 0.6
+    },
+    {
+      "address": "G6vGkuDZwr5LkmXhenmZfYZAdd587eTcGYbhzK391y6T",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "scheduled_event",
+        "stage": "fresh",
+        "what": "New Year 2027; midnight UTC just passed and midnight in New York is 05:00 UTC.",
+        "url": "https://x.com/SolTokenScan/status/2138788173425631607"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "'2027' ($2027) migrated around 00:03 UTC; 25 posts from 17 accounts in its first half hour, mostly callers and reused livestream promo wording; about $90K market cap. A different coin also using the $2027 ticker launched earlier (DvdquA...).",
+      "sure": 0.55
+    },
+    {
       "address": "HtQPuYyfLv97vAVbHA6svukBgMQJtSSQbuPB3wZTpump",
       "people": "few",
-      "direction": "growing",
+      "direction": "fading",
       "crowd": "mixed",
       "meme": "unknown",
       "catalyst": {
@@ -82,12 +132,12 @@
         "what": "",
         "url": ""
       },
-      "summary": "INUVATION migrated around 23:39 UTC; 9 posts from 7 accounts, all in the last hour, mostly caller '2x' posts and signal bots; down about 95% from launch on DexScreener.",
+      "summary": "INUVATION migrated around 23:39 UTC; 9 posts from 7 accounts, none since 23:51 UTC; down about 95% from launch.",
       "sure": 0.5
     },
     {
       "address": "HW7E2SFJp3FPRQyhHBztUxKV1Np3TJeWC8FeFtXJJhzX",
-      "people": "few",
+      "people": "unknown",
       "direction": "unknown",
       "crowd": "unknown",
       "meme": "unknown",
@@ -109,41 +159,14 @@
         "what": "Coins with this exact name and ticker have been launched and migrated under at least three different mints in about 30 hours (this one, 5EuWnu... and DNL51f...), borrowing the 'fomo family' phrase used by the FOMO app's community; no link to the FOMO app's own @fomo account was found.",
         "url": "https://x.com/SolanaMemesScan/status/2138344538766733374"
       },
-      "summary": "'Fomofamily | Official Team' ($FOMO) migrated around 23:06 UTC, now about $45K market cap; only one scanner post found by address.",
-      "sure": 0.55
-    },
-    {
-      "address": "HVoyewqzyWadb4zar1XXu4JMiBhBrBJXWXwN54m1pump",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "scheduled_event",
-        "stage": "ahead",
-        "what": "New Year's Eve themed coin; midnight in New York is 05:00 UTC.",
-        "url": "https://www.fireworkstek.fun/"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Resolution ($RESOLUTION), New Year's themed and boosted on DexScreener; 8 posts from 6 accounts, none since 23:34 UTC, mostly bots and bare CA posts; down about 94% from launch.",
+      "summary": "'Fomofamily | Official Team' ($FOMO) migrated at 23:06 UTC, now about $54K market cap; X could not be re-checked this run (rate limit).",
       "sure": 0.5
     },
     {
       "address": "DfxxoThSv6CnoXwetWBp39s6XgcgcAusr2wdJaqvRWsS",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "mixed",
+      "people": "unknown",
+      "direction": "unknown",
+      "crowd": "unknown",
       "meme": "unknown",
       "catalyst": {
         "kind": "none",
@@ -163,89 +186,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Swiss Inu ($SI) on Raydium, boosted on DexScreener; 13 of 25 recent posts in the last hour, many from one account replying to others plus livestream promotion; up about 55% in the last hour after a drop.",
-      "sure": 0.55
-    },
-    {
-      "address": "3b8FifXNPsZWU6prjg8akA1q9dEo9wbuanaCX8rkX9e6",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "awaitproof ($AWAITPROOF) migrated around 21:51 UTC; 16 accounts in 19 posts, none since 23:00 UTC, mostly paid-call style posts.",
-      "sure": 0.5
-    },
-    {
-      "address": "airtuENFvfhJLXvRuHFcCe6RKGVmdYYbUEAFDEbRrTy",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Claims a launchpad where each coin gets an autonomous AI livestreamer; the site loaded with a live dashboard, but the stream itself was not watched.",
-        "url": "https://www.useonair.tech/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "On Air ($ONAIR) migrated around 22:17 UTC; only 4 posts and none since; down about 94% since launch.",
-      "sure": 0.5
-    },
-    {
-      "address": "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Claims a 24/7 cartoon livestream on pump.fun; one checker account called the stream real, but the listed site trenchies.tv returned 404.",
-        "url": "https://x.com/Larpcheckbot/status/2138673094562554164"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Trenchies ($TRENCHIES), top-boosted Solana token on DexScreener; 18 accounts in 25 posts in 24h but none since 17:33 UTC; a post citing RugCheck reports one wallet holding about 32% of supply; down about 67% over 24h.",
-      "sure": 0.55
+      "summary": "Swiss Inu ($SI) on Raydium, up about 94% in the last hour on DexScreener to about $17K market cap; X could not be re-checked this run (rate limit).",
+      "sure": 0.3
     }
   ]
 }
