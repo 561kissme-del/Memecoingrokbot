@@ -1,16 +1,16 @@
 {
-  "at": "2027-01-01T04:29:10Z",
+  "at": "2027-01-01T04:58:58Z",
   "topics": [
     {
-      "name": "Curse is lifted / banana cat",
+      "name": "The curse is lifted (first meme of 2027)",
       "words": [
         "the curse is lifted",
-        "curse",
+        "curse lifted",
         "banana cat"
       ],
-      "stage": "rising",
-      "why": "X News (02:01 UTC): banana-suit cat memes spread as a New Year meme to 'lift the curse'; the pump.fun coin 'the curse is lifted' ($free) rose about 346% in the last hour to about $380k market cap.",
-      "url": "https://x.com/i/trending/2138816147244163182"
+      "stage": "peaking",
+      "why": "An X post (02:04 UTC) called 'the curse is lifted' the first meme of 2027 and X News covered the banana cat 'lift the curse' memes; the $free coin is still up 133% in 1h but its post flow is now mostly template promos.",
+      "url": "https://x.com/skisznnw/status/2138818517239533770"
     },
     {
       "name": "Clavicular as Tom Riddle",
@@ -20,8 +20,19 @@
         "clavicular"
       ],
       "stage": "rising",
-      "why": "An AutismCapital post (20:08 UTC, about 6k likes) joked Clavicular should play Tom Riddle; the Mogwarts (Clav Riddle) coin launched from it and is up about 294% in 1h.",
+      "why": "An AutismCapital post (about 6k likes) joked Clavicular should play Tom Riddle; the Mogwarts coin is up another 75% in 1h to about $150k market cap.",
       "url": "https://x.com/AutismCapital/status/2138728894308262288"
+    },
+    {
+      "name": "Autonomous agent coins (SIR pad)",
+      "words": [
+        "agent-4",
+        "agent4",
+        "sir"
+      ],
+      "stage": "rising",
+      "why": "Agent-4, launched on the SIR agent pad, is up about 177% in 1h to about $68k market cap; its account calls it fully autonomous.",
+      "url": "https://x.com/agent_4_sir/status/2138859986553860410"
     },
     {
       "name": "Grok 5 beta launch and games",
@@ -31,17 +42,8 @@
         "diablo"
       ],
       "stage": "peaking",
-      "why": "X News: Grok 5 beta launched (03:59 UTC) and a Tesla engineer used it to build a Diablo-like game (03:30 UTC). The Grok 5 coin DIABLO is +17% in 1h while SF RACING fell another 43%.",
+      "why": "X News: Grok 5 beta launched (03:59 UTC) and a Tesla engineer used it to build a Diablo-like game (03:30 UTC). The Grok 5 coin DIABLO is +39% in 1h, while SF RACING keeps falling.",
       "url": "https://x.com/i/trending/2138838906732740742"
-    },
-    {
-      "name": "SHARKI shark meme",
-      "words": [
-        "sharki"
-      ],
-      "stage": "peaking",
-      "why": "X News story updated 04:11 UTC: trader wrld_sol is spotlighting SHARKI on pump.fun to start 2027.",
-      "url": "https://x.com/i/trending/2138381148468478128"
     },
     {
       "name": "2027 year coins",
@@ -51,7 +53,7 @@
         "2027 inu"
       ],
       "stage": "fading",
-      "why": "DexScreener at 04:28 UTC: Live Until 2027 -17% and 2027 Inu -27% in the last hour.",
+      "why": "DexScreener at 04:58 UTC: Live Until 2027 -16% and 2027 Inu -20% in the last hour.",
       "url": "https://api.dexscreener.com/token-profiles/latest/v1"
     }
   ],
@@ -65,8 +67,8 @@
       "catalyst": {
         "kind": "trend",
         "stage": "fresh",
-        "what": "Matches the New Year 'lift the curse' banana cat meme (X News 02:01 UTC).",
-        "url": "https://x.com/i/trending/2138816147244163182"
+        "what": "Named after the 'curse is lifted' New Year meme, called the first meme of 2027 in a 02:04 UTC post.",
+        "url": "https://x.com/skisznnw/status/2138818517239533770"
       },
       "tech": {
         "claims": false,
@@ -80,7 +82,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "'the curse is lifted' migrated 2.2h ago, up about 346% in 1h to about $380k market cap; 16 accounts posted its address in 16 minutes, mostly paid callers and bots, and it has a paid DexScreener listing.",
+      "summary": "'the curse is lifted' migrated 2.7h ago, up about 133% in 1h near $333k market cap with $568k 1h volume; 20 accounts posted its address in 40 minutes, many with template livestream promos.",
       "sure": 0.55
     },
     {
@@ -107,40 +109,13 @@
         "what": "",
         "url": ""
       },
-      "summary": "Mogwarts (Clav Riddle) migrated 0.7h ago, up about 294% in 1h near $100k market cap; X posts are mostly call channels and paid-listing bots, and one scanner lists 398 bundler wallets.",
+      "summary": "Mogwarts (Clav Riddle), migrated 1.2h ago, up about 75% in 1h to about $150k market cap; X posts are mostly paid callers and template promos.",
       "sure": 0.5
-    },
-    {
-      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "news",
-        "stage": "fresh",
-        "what": "X News (03:30 UTC): a Tesla engineer used Grok 5 to build a playable Diablo-like game; this coin's link to that game was not verified.",
-        "url": "https://x.com/i/trending/2138838906732740742"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site presents a browser game 'DIABLO by grok5' where you play as Elon Musk; the page loads a title screen, but gameplay and any link to xAI or Grok were not verified.",
-        "url": "https://diablogrok5.com"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Grok 5-themed pump.fun coin (not migrated), +17% in 1h near $10k market cap; posts are template livestream promos and bots.",
-      "sure": 0.45
     },
     {
       "address": "GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump",
       "people": "some",
-      "direction": "fading",
+      "direction": "growing",
       "crowd": "spam",
       "meme": "tired_copy",
       "catalyst": {
@@ -153,7 +128,7 @@
         "claims": true,
         "state": "unproven",
         "original": "no",
-        "what": "Another coin on the SIR pad (same platform as ROKO), where agents send the coin to wallets that never asked for it; its account says 6k people were 'absorbed', so holder count is not organic demand.",
+        "what": "Launched on the SIR pad, where agents send the coin to wallets that never asked for it, so holder count is not organic demand. Its account claims a fully autonomous agent with no off switch; not verified.",
         "url": "https://x.com/agent_4_sir/status/2138852411426934881"
       },
       "warning": {
@@ -161,8 +136,62 @@
         "what": "",
         "url": ""
       },
-      "summary": "Agent-4 migrated 0.4h ago, down about 21% in 1h near $19k market cap; X posts are template livestream promos and its own account.",
+      "summary": "Agent-4, migrated 0.9h ago, up about 177% in 1h to about $68k market cap; X posts are paid callers, template promos and its own account.",
       "sure": 0.5
+    },
+    {
+      "address": "9UHaPbDqQaWQARsHpAPLDYT6NEhQjh5mfdonJaEppump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Downpour's site is live and shows an airdrop badge pilot (about 8 passes and 314 indexed transactions at 04:58 UTC), so it exists but usage is tiny.",
+        "url": "https://downpour.computer/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Downpour, a 0.4h-old pump.fun coin (not migrated), up about 606% in 1h to about $12k market cap; an account with about 7k followers says it backs it, and the rest are template promos.",
+      "sure": 0.5
+    },
+    {
+      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "known",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "New Year 2027 theme; holders promote a 24/7 pump.fun and X Spaces livestream.",
+        "url": "https://x.com/M3meWizard/status/2138836821945528577"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Live Until 2027, a 4-day-old coin near $440k market cap, down about 16% in 1h and 43% over 24h; X posts mix holders and template promos.",
+      "sure": 0.55
     },
     {
       "address": "Dyh9LVDTHzvV5WLTNNGvrVQSZLZAkrCU3JPXXKpjwqKY",
@@ -188,66 +217,39 @@
         "what": "Coin lists Ethan Reid's personal site and Musk's post as its links, but was not launched by him: X replies urge him to claim its pump.fun creator fees, and his posts do not mention the coin. A scanner also flags wash volume.",
         "url": "https://x.com/rugproofish/status/2138824006208037086"
       },
-      "summary": "Unofficial SF racing fan coin, down another 43% in 1h to about $21k market cap; no X posts by address since 03:51 UTC.",
+      "summary": "Unofficial SF racing fan coin, down another 46% in 1h to about $13k market cap; only 1 X post by address in 90 minutes.",
       "sure": 0.65
     },
     {
-      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "known",
-      "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "New Year 2027 theme; holders promote a 24/7 pump.fun and X Spaces livestream.",
-        "url": "https://x.com/M3meWizard/status/2138836821945528577"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Live Until 2027, near $475k market cap, down about 17% in 1h; most X posts are word-for-word livestream promos.",
-      "sure": 0.55
-    },
-    {
-      "address": "HrZh7koZFedTSHng4bVmhULwejpmVdSKUYxaf2N5im1b",
+      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
       "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "known",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
       "catalyst": {
-        "kind": "big_account",
+        "kind": "news",
         "stage": "fresh",
-        "what": "X News: trader White Whale's first memecoin buy was CATOSHI; token rose over 500%.",
-        "url": "https://x.com/i/trending/2138788238907379943"
+        "what": "X News (03:30 UTC): a Tesla engineer used Grok 5 to build a playable Diablo-like game; this coin's link to that game was not verified.",
+        "url": "https://x.com/i/trending/2138838906732740742"
       },
       "tech": {
         "claims": true,
-        "state": "unknown",
+        "state": "unproven",
         "original": "unknown",
-        "what": "Claims a tie to the SatRush mining game; project site could not be opened.",
-        "url": ""
+        "what": "Site presents a browser game 'DIABLO by grok5' where you play as Elon Musk; the page loads a title screen, but gameplay and any link to xAI or Grok were not verified.",
+        "url": "https://diablogrok5.com"
       },
       "warning": {
         "kind": "none",
         "what": "",
         "url": ""
       },
-      "summary": "108-day-old cat coin, down about 22% in 1h to about $795k market cap; only bot posts by address in the last hour.",
-      "sure": 0.55
+      "summary": "Grok 5-themed pump.fun coin (not migrated), +39% in 1h near $9.5k market cap; only 2 X posts by address in 90 minutes.",
+      "sure": 0.45
     },
     {
       "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
-      "people": "some",
+      "people": "few",
       "direction": "fading",
       "crowd": "spam",
       "meme": "tired_copy",
@@ -269,7 +271,7 @@
         "what": "A scanner account reports bundlers took 35.6% of supply and the top 10 hold 26% at migration.",
         "url": "https://x.com/BscKOLScanner/status/2138843531145855188"
       },
-      "summary": "2027 Inu, migrated 0.8h ago, down about 27% in 1h near $18k market cap; X posts are template livestream promos.",
+      "summary": "2027 Inu, down about 20% in 1h near $16k market cap; X posts are template livestream promos.",
       "sure": 0.55
     }
   ]
