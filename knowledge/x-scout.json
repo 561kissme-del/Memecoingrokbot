@@ -1,36 +1,49 @@
 {
-  "at": "2027-01-01T14:39:32Z",
+  "at": "2027-01-01T15:07:04Z",
   "topics": [
     {
-      "name": "Opium Bird (YouTube lore)",
+      "name": "Self-replicating / SIR Replicator coins",
+      "words": [
+        "self-replicating",
+        "sir replicator",
+        "margaret",
+        "self-replicating fart"
+      ],
+      "stage": "rising",
+      "why": "Several coins launched via the SIR Replicator pad (MARGARET, self-replicating Fart) are making new highs and drawing many call posts.",
+      "url": "https://x.com/sendsolapp/status/2139014450317603242"
+    },
+    {
+      "name": "Grok / Elon game coins",
+      "words": [
+        "grok games",
+        "diablo by grok5",
+        "sf racing",
+        "grok 5"
+      ],
+      "stage": "rising",
+      "why": "Elon Musk posted that a game has 'banger game potential'; game-themed coins (SF Racing, DIABLO by Grok5, Grok Games Studio) are being tied to Grok and Elon.",
+      "url": "https://x.com/elonmusk/status/2138791546082505005"
+    },
+    {
+      "name": "Dex the Monkey",
+      "words": [
+        "dex the monkey",
+        "dex monkey"
+      ],
+      "stage": "rising",
+      "why": "Memorial story of a monkey known for cooking videos; a 128k-follower account posted about it and replies are rising.",
+      "url": "https://x.com/MaxelRowan/status/2139012633797779730"
+    },
+    {
+      "name": "Opium Bird",
       "words": [
         "opium bird",
         "opiumbird"
       ],
-      "stage": "rising",
-      "why": "The Opiumbird coin holds about $200k (+55% 1h); Opium Bird content is spreading beyond crypto (a Roblox 'Opium Bird bundle' post at 14:32 UTC).",
-      "url": "https://x.com/GorgeousBlox/status/2139006890223014233"
-    },
-    {
-      "name": "Self-replicating agent coins (SIR pad)",
-      "words": [
-        "self-replicating",
-        "spontaneous replicating fart",
-        "sir replicator"
-      ],
-      "stage": "rising",
-      "why": "self-replicating Fart climbed to about $105k (+76% 1h), its highest level so far; replies to @sr_fart ask about new listings.",
-      "url": "https://x.com/gawdabeg88702/status/2139007762839298140"
-    },
-    {
-      "name": "The Solana Grandpa",
-      "words": [
-        "solana grandpa",
-        "grandpa"
-      ],
-      "stage": "rising",
-      "why": "New coin about $37-45k market cap (+41% 1h) with about $121k-242k 1h volume, about 10 min after migration; posts are call groups.",
-      "url": "https://x.com/SolanaKols/status/2139007058007511280"
+      "stage": "peaking",
+      "why": "Older YouTube/TikTok meme revived for 2027; the new coin is off its high and posts now argue about who made the meme.",
+      "url": "https://x.com/Osner45Tp/status/2139013361438192073"
     },
     {
       "name": "xQc 'The Prompter' fan coin",
@@ -38,29 +51,19 @@
         "the prompter",
         "xqc"
       ],
-      "stage": "peaking",
-      "why": "Fan coin about streamer xQc prompting AI to make games; flat at about $30k. Its site says xQc is not involved.",
-      "url": "https://rageprompter.org"
-    },
-    {
-      "name": "Farty Bird game",
-      "words": [
-        "farty bird",
-        "fartybird"
-      ],
       "stage": "fading",
-      "why": "The FARTYBIRD coin collapsed about 99% to about $1.3k after a bundle scam alert.",
-      "url": "https://x.com/RugScoutX/status/2138989036161191983"
+      "why": "Call-group posts stopped after about 14:30 UTC and volume is low.",
+      "url": "https://x.com/helloowitsme_/status/2139006070479540622"
     },
     {
-      "name": "Year of the Sheep 2027",
+      "name": "Year of the Fire Goat 2027",
       "words": [
-        "happy ewe year",
+        "fire goat",
         "fire sheep"
       ],
       "stage": "fading",
-      "why": "The EWE coin is -15% 1h at about $17k.",
-      "url": "https://x.com/Deschy1230/status/2138987925291532795"
+      "why": "New Year zodiac coins got early posts; little new activity.",
+      "url": "https://x.com/Metavry/status/2138949470284890114"
     }
   ],
   "coins": [
@@ -71,113 +74,194 @@
       "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "Part of the SIR launchpad self-replicating coin trend; dev livestream and DexScreener ads/boosts are running.",
-        "url": "https://x.com/0xSyfer/status/2138994737767989518"
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "self-replicating Fart is about $164k market cap, +95% 1h, about $72k 1h volume, about 5h old. 21 authors in the last 25 posts: call-group gain posts, livestream promos and holders; one reply calls paid boosts 'scam vibes' (opinion only).",
+      "sure": 0.6
+    },
+    {
+      "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
+      "people": "some",
+      "direction": "steady",
+      "crowd": "spam",
+      "meme": "known",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "scam_reports",
+        "what": "An on-chain alert bot flags the coin as 'Risky': 35% of supply bundled at launch (1.4% still held).",
+        "url": "https://x.com/telltalesdev/status/2139011583749566876"
+      },
+      "summary": "Opiumbird is about $154k market cap, -7% 1h, about $80k 1h volume, about 3.5h old and well off its reported ~$326k high. 20 authors in the last 25 posts, mostly call groups and stream promos; replies dispute who made the meme.",
+      "sure": 0.6
+    },
+    {
+      "address": "6UJ1LNPveCJiw3jHrhs4327LT7BFjxGuDUCKSDKEpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "old",
+        "what": "DexScreener links this coin to an Elon Musk post (about 15h old) saying a game has 'banger game potential'. The post does not name SF Racing or any coin.",
+        "url": "https://x.com/elonmusk/status/2138791546082505005"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "SF RACING migrated under 1h ago and is about $77k market cap, +204% 1h, about $76k 1h volume. 17 authors in the last 24 posts, nearly all call-group and profit posts.",
+      "sure": 0.55
+    },
+    {
+      "address": "57MQ1E3GQNiLVkCxbws6ziQESrnhozpCf7JzpPBHpump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "known",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "The Prompter ($XQC) is about $38k market cap, +30% 1h, about $5k 1h volume. 16 authors in the last 25 posts, almost all private-Telegram call posts; no new posts found after about 14:30 UTC.",
+      "sure": 0.5
+    },
+    {
+      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "known",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Dex The Monkey is about $122k market cap, +50% 1h, about $33k 1h volume, about 8h old. 21 authors in 25 posts in about 30 min, mostly replies to @fandexmonkey plus promo/collab spam; one 128k-follower account posted the story.",
+      "sure": 0.55
+    },
+    {
+      "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "margaret (SIR Replicator pad) is about $196k market cap, +43% 1h, about $164k 1h volume, about 9h old. Posts mix VIP call groups with replies to @sir_replicator.",
+      "sure": 0.55
+    },
+    {
+      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
       },
       "tech": {
         "claims": true,
         "state": "unproven",
         "original": "unknown",
-        "what": "DexScreener profile claims it airdrops supply into thousands of wallets per hour; not verified on-chain.",
-        "url": "https://x.com/sr_fart"
+        "what": "Site presents a browser game ('Play as Elon Musk') that needs JavaScript; not played or checked.",
+        "url": "https://diablogrok5.com"
       },
       "warning": {
         "kind": "none",
         "what": "",
         "url": ""
       },
-      "summary": "self-replicating Fart is about $105k market cap, +76% 1h, 4.8h old. 24 authors in the last 25 posts, mostly holder replies to @sr_fart; one reply says the paid ads and boosts give 'big scam vibes' (opinion only).",
-      "sure": 0.55
-    },
-    {
-      "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "spam",
-      "meme": "known",
-      "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "Opium Bird lore is spreading (a Roblox bundle post); @pronouncenectar promoted the coin but later said they are not the lore's creator.",
-        "url": "https://x.com/GorgeousBlox/status/2139006890223014233"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "scam_reports",
-        "what": "@devs_hunterr posted that 48.6% of supply sits in bundled fresh wallets from one funding source; @allexanderwang calls it a scam. Not verified on-chain.",
-        "url": "https://x.com/devs_hunterr/status/2138971718848860501"
-      },
-      "summary": "Opiumbird is about $200k market cap, +55% 1h. 17 authors in the last 25 posts, mostly stream promos and call groups.",
-      "sure": 0.55
-    },
-    {
-      "address": "4az1CQzkA3sW9TgE8Pw6Her9SZppzCDG8vMgD61Epump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "spam",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "The Solana Grandpa migrated about 10 min ago, about $37k market cap (+41% 1h), about $121k 1h volume. 16 authors in the last 25 posts, nearly all call-group alerts; meme origin not found.",
-      "sure": 0.4
-    },
-    {
-      "address": "3RygPfq7DPmJCJZQtVcKKvzCaFjKw7Xi7sMuR39zpump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Kill The Sky ($KILL) claims on DexScreener to be a 3D game built with Grok (claim not checked). It reached about $65k then fell about 95% in 1h to about $1.2k.",
+      "summary": "DIABLO by Grok5 is about $92k market cap, -36% 1h, about $91k 1h volume, about 2.5h old. Posts mix call groups with replies; one post calls the team scammers and one says it 'larped an Elon' (opinions only, no evidence found).",
       "sure": 0.5
     },
     {
-      "address": "FYhEZmCWvvap18dhSnSwEKc6C9AYf7wuLWovQ9QGpump",
-      "people": "unknown",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "unknown",
+      "address": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
       "catalyst": {
         "kind": "none",
         "stage": "none",
@@ -185,100 +269,19 @@
         "url": ""
       },
       "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Rig fell about 87% in 1h to about $3k market cap, about 25 min after migration, with about $118k 1h volume. Not searched on X (rate limit).",
-      "sure": 0.35
-    },
-    {
-      "address": "Dz1PP5b9ZnyiGrowD6CWc8PmfFMkdABBdapmZt3apump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "trend",
-        "stage": "old",
-        "what": "Was linked to Geoffrey Huntley's Farty Bird game.",
-        "url": "https://x.com/GeoffreyHuntley/status/2138814303763640831"
-      },
-      "tech": {
         "claims": true,
-        "state": "works",
-        "original": "no",
-        "what": "The Farty Bird browser game page loads; it is a Flappy Bird-style game. No link between the game's author and the coin was confirmed.",
-        "url": "https://labs.ghuntley.com/games/farty-bird/"
-      },
-      "warning": {
-        "kind": "scam_reports",
-        "what": "At 13:21 UTC @RugScoutX reported a bundle/cluster holding about 75% of supply; the price then fell about 99% (from about $428k peak to about $1.3k market cap).",
-        "url": "https://x.com/RugScoutX/status/2138989036161191983"
-      },
-      "summary": "farty bird is about $1.3k market cap, -99% 1h; effectively collapsed.",
-      "sure": 0.75
-    },
-    {
-      "address": "CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2",
-      "people": "unknown",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
+        "state": "unproven",
         "original": "unknown",
-        "what": "",
-        "url": ""
+        "what": "Site says you describe a game and Grok builds and runs it, paid by trading fees; states it is independent and not connected to xAI or SpaceX. Not tested.",
+        "url": "https://grokgames.studio/"
       },
       "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
+        "kind": "bad_news",
+        "what": "The project says its earlier X account was suspended and it is appealing; it moved to a new 8-follower account.",
+        "url": "https://x.com/GGame_Studio/status/2139010105286803802"
       },
-      "summary": "Spontaneous Replicating Fart ($SRF) is about $21k market cap, -10% 1h. Not searched on X this run.",
-      "sure": 0.3
-    },
-    {
-      "address": "57MQ1E3GQNiLVkCxbws6ziQESrnhozpCf7JzpPBHpump",
-      "people": "unknown",
-      "direction": "steady",
-      "crowd": "unknown",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "Fan coin about streamer xQc starting many games by prompting AI models.",
-        "url": "https://rageprompter.org"
-      },
-      "tech": {
-        "claims": true,
-        "state": "works",
-        "original": "unknown",
-        "what": "rageprompter.org loads a 'bench' page tracking games xQc started with different AI models; its data was not checked.",
-        "url": "https://rageprompter.org"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "The Prompter ($XQC) is about $30k market cap, -1% 1h. Site says xQc is not involved. Not searched on X this run.",
-      "sure": 0.3
+      "summary": "Grok Games Studio is about $94k market cap, +40% 1h, about $12k 1h volume, about 10h old. Posts are mostly call groups, a paid DexScreener update and replies.",
+      "sure": 0.55
     }
   ]
 }
