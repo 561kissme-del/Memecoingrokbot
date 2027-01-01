@@ -1,6 +1,26 @@
 {
-  "at": "2027-01-01T11:27:16Z",
+  "at": "2027-01-01T12:01:48Z",
   "topics": [
+    {
+      "name": "Opium Bird (YouTube lore)",
+      "words": [
+        "opium bird",
+        "opiumbird"
+      ],
+      "stage": "rising",
+      "why": "An X account saying it is Pronounce Nectarine, the YouTuber behind the Opium Bird videos, posted about $Opium at 11:30 UTC; the Opiumbird coin is about $175k market cap, +627% 1h.",
+      "url": "https://x.com/pronouncenectar/status/2138961168735646100"
+    },
+    {
+      "name": "Farty Bird game",
+      "words": [
+        "farty bird",
+        "fartybird"
+      ],
+      "stage": "rising",
+      "why": "Coin tied to a Flappy-Bird-style browser game on labs.ghuntley.com; the FARTYBIRD coin is about $100k market cap, +294% 1h.",
+      "url": "https://labs.ghuntley.com/games/farty-bird/"
+    },
     {
       "name": "Self-replicating agent coins (SIR pad)",
       "words": [
@@ -8,8 +28,8 @@
         "self-transmitting disease",
         "sir replicator"
       ],
-      "stage": "rising",
-      "why": "self-replicating Fart is about $93k market cap (+50% 1h, about 3x since migration) and STD about $47k (+26% 1h).",
+      "stage": "peaking",
+      "why": "self-replicating Fart is about $75k (+14% 1h, down from about $120k); STD about $31k (-26% 1h).",
       "url": "https://x.com/sir_replicator/status/2138946579914727752"
     },
     {
@@ -18,8 +38,8 @@
         "dex the monkey"
       ],
       "stage": "fading",
-      "why": "The DEX memorial coin is -20% in 1h at about $146k; recent posts are mostly paid-group profit brags.",
-      "url": "https://x.com/chinapumprocket/status/2138957943043490043"
+      "why": "Large accounts such as Pubity (12:00 UTC) now report the death, but the DEX memorial coin is -18% 1h at about $121k.",
+      "url": "https://x.com/pubity/status/2138968503637971025"
     },
     {
       "name": "2027 New Year coins",
@@ -29,7 +49,7 @@
         "first coin of 2027"
       ],
       "stage": "fading",
-      "why": "Live Until 2027 is -5% 1h at about $321k; 2027 Inu -27% 1h; other New Year coins are flat under $5k.",
+      "why": "Live Until 2027 holds about $354k (+5.5% 1h); 2027 Inu -16% 1h; other New Year coins are flat under $5k.",
       "url": "https://x.com/AlisaWeb3/status/2138943710842749003"
     },
     {
@@ -40,16 +60,6 @@
       "stage": "rising",
       "why": "X News story (04:11 UTC) says a trader's shoutout has the SHARKI community active to start 2027.",
       "url": "https://x.com/i/trending/2138381148468478128"
-    },
-    {
-      "name": "$TROLL community",
-      "words": [
-        "troll",
-        "trollface"
-      ],
-      "stage": "peaking",
-      "why": "X News story (06:30 UTC) reports fresh inflows and whale buys for the trollface coin at New Year.",
-      "url": "https://x.com/i/trending/2138253561494430110"
     },
     {
       "name": "Grok 5 training",
@@ -63,15 +73,69 @@
   ],
   "coins": [
     {
-      "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
+      "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
       "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "known",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "X account @pronouncenectar, claiming to be the Opium Bird YouTuber, posted '$Opium' at 11:30 UTC (about 12k views, 65 replies). The coin's DexScreener link is a video on the Pronounce Nectarine YouTube channel; that the X account is the same person was not verified.",
+        "url": "https://x.com/pronouncenectar/status/2138961168735646100"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Opiumbird migrated about 25 min ago, about $175k market cap, +627% 1h, about $389k 1h volume. X posts are mostly call-group gain brags (16 authors in the last 25 posts).",
+      "sure": 0.5
+    },
+    {
+      "address": "Dz1PP5b9ZnyiGrowD6CWc8PmfFMkdABBdapmZt3apump",
+      "people": "few",
       "direction": "growing",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "trend",
         "stage": "fresh",
-        "what": "Part of the SIR launchpad self-replicating coin trend; migrated about 1.6h ago.",
+        "what": "Linked to Geoffrey Huntley's Farty Bird game, posted on X at 01:47 UTC (small reach: about 1.9k views).",
+        "url": "https://x.com/GeoffreyHuntley/status/2138814303763640831"
+      },
+      "tech": {
+        "claims": true,
+        "state": "works",
+        "original": "no",
+        "what": "The Farty Bird browser game page loads with solo and multiplayer modes; it is a Flappy Bird-style game. No link between the game's author and the coin was confirmed.",
+        "url": "https://labs.ghuntley.com/games/farty-bird/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "farty bird migrated about 30 min ago, about $100k market cap, +294% 1h. 10 authors in 3h, mostly call groups.",
+      "sure": 0.45
+    },
+    {
+      "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
+      "people": "few",
+      "direction": "steady",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "Part of the SIR launchpad self-replicating coin trend.",
         "url": "https://x.com/sir_replicator/status/2138952844116123704"
       },
       "tech": {
@@ -86,20 +150,74 @@
         "what": "",
         "url": ""
       },
-      "summary": "self-replicating Fart is about $93k market cap, +50% 1h, about $109k 1h volume. Recent posts are mostly call-group brags (18 authors in 3h); two single replies ask if it is a scam, with no evidence given.",
+      "summary": "self-replicating Fart is about $75k market cap, +14% 1h, below its roughly $120k high. Only 9 authors in the last 25 posts, mostly call groups; one account repeatedly calls it fake while pushing a rival 'OG' address (not verified).",
+      "sure": 0.45
+    },
+    {
+      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "news",
+        "stage": "fresh",
+        "what": "Pubity and other accounts report that Dex the monkey has died; the coin is promoted as a memorial.",
+        "url": "https://x.com/pubity/status/2138968503637971025"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "DEX is about $121k market cap, -18% 1h. Posts mix real condolences with call-group brags.",
       "sure": 0.55
+    },
+    {
+      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
+      "people": "unknown",
+      "direction": "steady",
+      "crowd": "unknown",
+      "meme": "known",
+      "catalyst": {
+        "kind": "scheduled_event",
+        "stage": "fresh",
+        "what": "The coin's thesis is a 24/7 pump.fun stream through all of 2027, starting at the New Year.",
+        "url": "https://2027fun.lol/"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site claims a year-long pump.fun livestream and X Spaces; the stream itself was not checked.",
+        "url": "https://2027fun.lol/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Live Until 2027 is about $354k market cap, +5.5% 1h. Not searched on X this run.",
+      "sure": 0.35
     },
     {
       "address": "4GKiQSEWPvEdHq9jtHgECk9ttHxMvrLEwmbArQBH1Gpw",
       "people": "few",
-      "direction": "growing",
-      "crowd": "mixed",
+      "direction": "fading",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "sir_replicator replied that STD is off its launchpad and its clones have put it into many wallets.",
-        "url": "https://x.com/sir_replicator/status/2138946579914727752"
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
       },
       "tech": {
         "claims": true,
@@ -113,122 +231,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "Self-Transmitting Disease is about $47k market cap, +26% 1h. Only 6 authors in 3h, mostly bot alerts.",
-      "sure": 0.45
-    },
-    {
-      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "news",
-        "stage": "fresh",
-        "what": "Posts since about 05:00 UTC report that Dex the TikTok monkey died; the coin is promoted as a memorial.",
-        "url": "https://x.com/OlayDoIt/status/2138914095445221743"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "DEX is about $146k market cap, -20% 1h. Recent posts are mostly paid-group profit brags (16 authors in the last 25 posts).",
-      "sure": 0.55
-    },
-    {
-      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "known",
-      "catalyst": {
-        "kind": "scheduled_event",
-        "stage": "fresh",
-        "what": "The coin's thesis is a 24/7 pump.fun stream through all of 2027, starting at the New Year.",
-        "url": "https://2027fun.lol/"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site claims a year-long pump.fun livestream and X Spaces; the site loads, the stream itself was not checked.",
-        "url": "https://2027fun.lol/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Live Until 2027 is about $321k market cap, -5% 1h. Recent posts are mostly one account replying the same promo line to many users (9 authors in 3h).",
-      "sure": 0.5
-    },
-    {
-      "address": "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "atomscreener.fun loads a memecoin screener page; its data was not tested.",
-        "url": "https://atomscreener.fun"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "ATOMS is about $9k market cap. X posts (16 authors in 3h) are mostly 'buy' and follow-back replies to @atomscoin.",
-      "sure": 0.4
-    },
-    {
-      "address": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Sydney Alive is a SIR pad coin, about $5k market cap, down from a reported $62k peak. A bot reported its launch bundle (5 wallets) fully sold at about 09:00 UTC; no posts since 09:39 UTC.",
+      "summary": "Self-Transmitting Disease is about $31k market cap, -26% 1h. Only 6 authors in 3h, one posting repeatedly.",
       "sure": 0.45
     },
     {
       "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
-      "people": "few",
+      "people": "unknown",
       "direction": "fading",
-      "crowd": "spam",
+      "crowd": "unknown",
       "meme": "tired_copy",
       "catalyst": {
         "kind": "none",
@@ -248,15 +258,15 @@
         "what": "",
         "url": ""
       },
-      "summary": "2027 Inu is about $16k market cap, -27% 1h; not searched on X this run (no new posts found on the previous run).",
-      "sure": 0.35
+      "summary": "2027 Inu is about $16k market cap, -16% 1h. Not searched on X this run.",
+      "sure": 0.3
     },
     {
-      "address": "5r6EheS7XrpsTdpkwiSx7H6xv7sx4Aw6S79rjCBEpump",
+      "address": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
       "people": "unknown",
-      "direction": "fading",
+      "direction": "steady",
       "crowd": "unknown",
-      "meme": "known",
+      "meme": "unknown",
       "catalyst": {
         "kind": "none",
         "stage": "none",
@@ -275,7 +285,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "This Is Bunny is about $6k market cap, -79% 1h on DexScreener, about 1h after migration. Not searched on X this run.",
+      "summary": "Sydney Alive is about $6k market cap, +12% 1h. Earlier a bot reported its 5-wallet launch bundle fully sold. Not searched on X this run.",
       "sure": 0.3
     }
   ]
