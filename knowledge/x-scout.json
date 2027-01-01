@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T21:00:27Z",
+  "at": "2027-01-01T21:29:17Z",
   "topics": [
     {
       "name": "SIR replicator 'self-replicating' coins (Large Meme, Herpes)",
@@ -9,18 +9,9 @@
         "self-replicating",
         "self replicating"
       ],
-      "stage": "peaking",
-      "why": "Large Meme holds about $360k market cap with about $320k 1h volume; the new Herpes coin migrated about 25 min ago with about $134k 1h volume, but older replicator coins (FART, SRO) are falling.",
-      "url": "https://x.com/whashywash/status/2139100735870763413"
-    },
-    {
-      "name": "Nvidia Nemotron AI model",
-      "words": [
-        "nemotron"
-      ],
       "stage": "fading",
-      "why": "The pump.fun Nemotron coin collapsed about 98% in the last hour despite the Nvidia AI-model news.",
-      "url": "https://x.com/i/trending/2139071195207098526"
+      "why": "Large Meme -30% and Herpes -63% in the last hour; posts are now a handful of call groups.",
+      "url": "https://x.com/TwingoR2/status/2139111565873893595"
     },
     {
       "name": "Grok 5 builds games (DIABLO, CreateMeAGame)",
@@ -30,15 +21,34 @@
         "createmeagame"
       ],
       "stage": "peaking",
-      "why": "DIABLO +22% and CreateMeAGame +26% in the last hour, but posts are almost all call groups and the Elon Musk repost is over 5 hours old.",
-      "url": "https://x.com/Sol_Ficra/status/2139103612190249246"
+      "why": "DIABLO about flat (-5% 1h) near $390k market cap and CreateMeAGame +11%; buzz is almost all call-group posts and the Elon Musk repost is over 5 hours old.",
+      "url": "https://x.com/GrindKing_x/status/2139111096246026307"
+    },
+    {
+      "name": "Lean Badge (Solana Breakpoint badge signing in Lean 4)",
+      "words": [
+        "leanbadge",
+        "lean badge"
+      ],
+      "stage": "rising",
+      "why": "The LeanBadge coin bounced about 70% in the last hour on low volume; a holder says the dev locked 12% and lists the address on the website and GitHub.",
+      "url": "https://x.com/greenbackschool/status/2139105496749785510"
+    },
+    {
+      "name": "Nvidia Nemotron AI model",
+      "words": [
+        "nemotron"
+      ],
+      "stage": "fading",
+      "why": "The pump.fun Nemotron coin stays about 99% down from its peak.",
+      "url": "https://x.com/i/trending/2139071195207098526"
     }
   ],
   "coins": [
     {
       "address": "H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump",
-      "people": "some",
-      "direction": "steady",
+      "people": "few",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -59,35 +69,8 @@
         "what": "A post citing a scanner calls it 'cabaled' (41% of supply CEX-funded, bundle clusters). Unverified.",
         "url": "https://x.com/allenson5002/status/2139093046415274320"
       },
-      "summary": "Large Meme is about $359.0k market cap, +5% 1h, about $323k 1h volume, pair about 3.1h old on pumpswap. 20 posts from 11 authors in 30 min, mostly call groups posting milestones.",
+      "summary": "Large Meme is about $308.8k market cap, -30% 1h, about $194k 1h volume, pair about 3.6h old on pumpswap. 12 posts from 5 authors in 44 min, all call groups.",
       "sure": 0.65
-    },
-    {
-      "address": "FAXTtQiLoDhQA7HgRt7i9oP1u2PRy7f5pGTsr1hHiML9",
-      "people": "few",
-      "direction": "growing",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Herpes is about $19.5k market cap, -23% 1h, about $134k 1h volume, pair about 0.4h old on pumpswap. 14 posts from 9 authors in 19 min, some replying to the SIR replicator account; another coin named Herpes also migrated (9dZeCrbXKb7ahfMm4PG3bmGdRAZj7wUfKK1FeN2aSWKu).",
-      "sure": 0.5
     },
     {
       "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -113,7 +96,7 @@
         "what": "An earlier promoter post claimed Elon Musk backs it; no post by Musk mentioning it was found. Weak evidence, one small account.",
         "url": "https://x.com/tanogaming_14/status/2139081149150622196"
       },
-      "summary": "DIABLO by Grok5 is about $498.9k market cap, +22% 1h, about $72k 1h volume, pair about 8.5h old on pumpswap. 10 posts from 8 authors in 43 min, nearly all VIP call-group posts.",
+      "summary": "DIABLO by Grok5 is about $393.5k market cap, -5% 1h, about $74k 1h volume, pair about 9h old on pumpswap. 10 posts from 8 authors in 35 min, all call-group posts.",
       "sure": 0.55
     },
     {
@@ -140,7 +123,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "SX3 is about $206.2k market cap, +0% 1h, about $50k 1h volume, pair about 3h old on pumpswap. 15 posts from 9 authors in 44 min: the project account and call groups; the paid large-account push has slowed.",
+      "summary": "SX3 is about $198.8k market cap, -3% 1h, about $47k 1h volume, pair about 3.4h old on pumpswap. 9 posts from 5 authors in 22 min: the project, one large promo account and call groups.",
       "sure": 0.6
     },
     {
@@ -167,14 +150,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "CreateMeAGame is about $61.4k market cap, +26% 1h, about $34k 1h volume, pair about 2.2h old on pumpswap. Only 3 posts from 2 authors in the last 45 min.",
+      "summary": "CreateMeAGame is about $44.5k market cap, +11% 1h, about $34k 1h volume, pair about 2.6h old on pumpswap. 5 posts from 3 authors in the last 45 min, call groups and lists.",
       "sure": 0.55
     },
     {
       "address": "zhnT89oL6me6b2KJFogjQ47V2s8aksoUq4LtKLnGNaq",
       "people": "few",
-      "direction": "fading",
-      "crowd": "spam",
+      "direction": "steady",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
         "kind": "none",
@@ -194,20 +177,47 @@
         "what": "",
         "url": ""
       },
-      "summary": "LeanBadge is about $19.3k market cap, -54% 1h, about $21k 1h volume, pair about 1.8h old on pumpswap. Only 4 call-group posts in 45 min.",
-      "sure": 0.6
+      "summary": "LeanBadge is about $29.0k market cap, +70% 1h, about $10k 1h volume, pair about 2.3h old on pumpswap. 3 posts from 3 authors in 27 min; one holder says the dev locked 12% of supply (unverified).",
+      "sure": 0.55
     },
     {
-      "address": "6v5tQ1GXJ7gB9zBzMRpsHnTcYDw6b3sFTnSWZGm6pump",
-      "people": "some",
-      "direction": "fading",
+      "address": "5g3K4qnjjTtMPhckmZWpsyGpP9HEGy656gszwYjjpump",
+      "people": "few",
+      "direction": "steady",
       "crowd": "spam",
+      "meme": "known",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site loads a browser battle-royale game where pump.fun trades drive the match; it says trades are demo for now. Not played or verified here.",
+        "url": "https://pumpnite.lol"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Pumpnite is about $41.5k market cap, +40% 1h, about $39k 1h volume, pair about 22.6h old on pumpswap. 14 posts from only 3 authors in 32 min, mostly one account replying to others.",
+      "sure": 0.45
+    },
+    {
+      "address": "FAXTtQiLoDhQA7HgRt7i9oP1u2PRy7f5pGTsr1hHiML9",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
-        "kind": "news",
-        "stage": "fresh",
-        "what": "Report (18:16 UTC) that Nvidia will unveil its own AI model next week.",
-        "url": "https://x.com/BullTheoryio/status/2139063109625237719"
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
       },
       "tech": {
         "claims": false,
@@ -218,23 +228,23 @@
       },
       "warning": {
         "kind": "bad_news",
-        "what": "Price fell about 98% in the last hour (market cap about $1.2k) while call groups were still posting 10x gains.",
-        "url": "https://api.dexscreener.com/tokens/v1/solana/6v5tQ1GXJ7gB9zBzMRpsHnTcYDw6b3sFTnSWZGm6pump"
+        "what": "Price fell about 63% in the last hour, under an hour after migrating.",
+        "url": "https://api.dexscreener.com/tokens/v1/solana/FAXTtQiLoDhQA7HgRt7i9oP1u2PRy7f5pGTsr1hHiML9"
       },
-      "summary": "Nemotron (pump.fun) is about $1.2k market cap, -98% 1h, about $145k 1h volume, pair about 2.1h old on pumpswap. 25 posts from 17 authors in 29 min, all call-group profit posts.",
-      "sure": 0.75
+      "summary": "Herpes is about $9.3k market cap, -63% 1h, about $147k 1h volume, pair about 0.9h old on pumpswap. Only 3 posts in the last 45 min; another coin named Herpes also exists (9dZeCrbXKb7ahfMm4PG3bmGdRAZj7wUfKK1FeN2aSWKu).",
+      "sure": 0.6
     },
     {
-      "address": "GJK5PQrm8N2nuLJgQTS9ovezKvd2YNRLZKEvD974pump",
-      "people": "none",
+      "address": "6v5tQ1GXJ7gB9zBzMRpsHnTcYDw6b3sFTnSWZGm6pump",
+      "people": "unknown",
       "direction": "fading",
-      "crowd": "unknown",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
-        "kind": "big_account",
-        "stage": "old",
-        "what": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC).",
-        "url": "https://x.com/elonmusk/status/2139026951977181423"
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
       },
       "tech": {
         "claims": false,
@@ -244,12 +254,12 @@
         "url": ""
       },
       "warning": {
-        "kind": "scam_reports",
-        "what": "A rug-check account says the creator bought 78% of supply at launch and sold all of it; price is about 99% down and trading has stopped.",
-        "url": "https://x.com/RugOdds/status/2139082366459207811"
+        "kind": "bad_news",
+        "what": "Price is about 99% down from its peak (market cap about $2.7k).",
+        "url": "https://api.dexscreener.com/tokens/v1/solana/6v5tQ1GXJ7gB9zBzMRpsHnTcYDw6b3sFTnSWZGm6pump"
       },
-      "summary": "Quake 3 is about $1.3k market cap, -1% 1h, about $0k 1h volume, pair about 2.6h old on pumpswap; effectively no trading left.",
-      "sure": 0.75
+      "summary": "Nemotron (pump.fun) is about $2.7k market cap, -99% 1h, about $66k 1h volume, pair about 2.6h old on pumpswap; not searched on X this run.",
+      "sure": 0.7
     }
   ]
 }
