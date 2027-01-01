@@ -1,15 +1,17 @@
 {
-  "at": "2027-01-01T17:36:19Z",
+  "at": "2027-01-01T18:03:01Z",
   "topics": [
     {
-      "name": "Opium Bird",
+      "name": "AI agent / artificial-life project coins",
       "words": [
-        "opium bird",
-        "opiumbird"
+        "paradigm",
+        "agent sdk",
+        "raising we",
+        "artificial life"
       ],
       "stage": "rising",
-      "why": "The Opiumbird coin more than doubled in the last hour to a new high near $300k+, with 25 posts in about 13 minutes.",
-      "url": "https://x.com/AdonyeGally/status/2139050918876463579"
+      "why": "Two new coins tied to AI projects migrated in the last hour: Paradigm (an AI-agent SDK site, doing a live stream) and WE. (an 'artificial child raised by the internet' site).",
+      "url": "https://x.com/Shiwyy_/status/2139059327273156878"
     },
     {
       "name": "Kermit the Frog",
@@ -19,18 +21,8 @@
         "kermit og"
       ],
       "stage": "rising",
-      "why": "The Kermit coin doubled in the last hour; a @KermitOG_ account is getting replies and posts argue it is the OG.",
-      "url": "https://x.com/C_WolfHost/status/2139052416305606830"
-    },
-    {
-      "name": "xQc 'The Prompter' fan coin",
-      "words": [
-        "the prompter",
-        "xqc"
-      ],
-      "stage": "rising",
-      "why": "The Prompter coin is up about 89% in the last hour after quiet hours; call groups are posting again.",
-      "url": "https://x.com/MemeGodgems/status/2139050549324730534"
+      "why": "The Kermit coin is up about 75% in the last hour; the @KermitOG_ account is getting many replies.",
+      "url": "https://x.com/notorious6785/status/2139058491201356085"
     },
     {
       "name": "Grok 5 / Elon AI-gaming coins",
@@ -41,8 +33,18 @@
         "grok games"
       ],
       "stage": "peaking",
-      "why": "DIABLO is down about 23% in the last hour while Grok Games Studio is still up; replies still cite Elon's reply to @DiabloGrok5sol.",
-      "url": "https://x.com/TauaneSantoss/status/2139052179269034332"
+      "why": "DIABLO is listed as a top coin of the day but is down about 16% in the last hour; Grok Games Studio is flat near its high.",
+      "url": "https://x.com/newtokenmarket/status/2139059144128962570"
+    },
+    {
+      "name": "Opium Bird",
+      "words": [
+        "opium bird",
+        "opiumbird"
+      ],
+      "stage": "peaking",
+      "why": "The Opiumbird coin is flat after doubling last hour; no new posts found after about 17:34 UTC.",
+      "url": "https://x.com/officialvyraa/status/2139052729142223332"
     },
     {
       "name": "Self-replicating / SIR Replicator coins",
@@ -52,15 +54,15 @@
         "margaret"
       ],
       "stage": "fading",
-      "why": "margaret keeps sliding with only 3 posts in the last 30 min; self-replicating Fart is flat.",
-      "url": "https://x.com/0xAnon01/status/2139048787469611080"
+      "why": "margaret had no posts in the last 30 min; self-replicating Fart is the exception, up about 30% with a new CoinMoon listing.",
+      "url": "https://x.com/coinmoonapp/status/2139059060628685304"
     }
   ],
   "coins": [
     {
       "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
       "people": "some",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "spam",
       "meme": "known",
       "catalyst": {
@@ -81,40 +83,13 @@
         "what": "",
         "url": ""
       },
-      "summary": "Opiumbird is about $283k market cap, +119% 1h, about $292k 1h volume, about 6h old. 25 posts in about 13 min from 16 authors, nearly all call-group gain posts.",
-      "sure": 0.55
-    },
-    {
-      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "big_account",
-        "stage": "fresh",
-        "what": "Elon Musk replied '😂' to @DiabloGrok5sol at 15:47 UTC (under 2h ago); replies still cite it.",
-        "url": "https://x.com/elonmusk/status/2139025746420957625"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site presents a browser game said to be made by Grok 5. Not tested here.",
-        "url": "https://diablogrok5.com"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "DIABLO by Grok5 is about $540k market cap, -23% 1h, about $219k 1h volume, about 5h old. 25 posts in about 7 min from 22 authors, mostly replies and collab spam under @DiabloGrok5sol.",
-      "sure": 0.55
+      "summary": "Opiumbird is about $238k market cap, +4% 1h, about $193k 1h volume, about 6.5h old. Posts stopped after about 17:34 UTC; a wallet tracker says 3 KOL wallets bought near $52k.",
+      "sure": 0.5
     },
     {
       "address": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
       "people": "some",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -135,13 +110,67 @@
         "what": "",
         "url": ""
       },
-      "summary": "Grok Games Studio is about $230k market cap, +31% 1h, about $137k 1h volume, about 13h old. 11 posts in the last 30 min, mostly call-group gain posts.",
+      "summary": "Grok Games Studio is about $316k market cap, +5% 1h, about $171k 1h volume, about 13h old. 12 posts in the last 30 min, almost all call-group profit posts.",
       "sure": 0.55
+    },
+    {
+      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk replied '😂' to @DiabloGrok5sol at 15:47 UTC (about 2h ago).",
+        "url": "https://x.com/elonmusk/status/2139025746420957625"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site presents a browser game said to be made by Grok 5. Not tested here.",
+        "url": "https://diablogrok5.com"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "DIABLO by Grok5 is about $473k market cap, -16% 1h, about $125k 1h volume, about 5.5h old. 25 posts in about 16 min, mostly replies under @DiabloGrok5sol and Elon.",
+      "sure": 0.55
+    },
+    {
+      "address": "Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site describes an AI-agent SDK (delegated tool permissions, shared budgets) with a console and demo link; not tested. Viewers of its live stream complain it is laggy.",
+        "url": "https://paradigm.market/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Paradigm migrated about 25 min ago and is about $43k market cap, +72% 1h, about $125k 1h volume. 25 posts in about 13 min from 18 authors, mostly live-stream replies and call posts.",
+      "sure": 0.45
     },
     {
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
       "people": "some",
-      "direction": "steady",
+      "direction": "growing",
       "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
@@ -162,8 +191,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "self-replicating Fart is about $193k market cap, -5% 1h, about $55k 1h volume, about 8h old. 11 posts in the last 30 min: replies to @Fart0nyou, collab spam and calls.",
-      "sure": 0.5
+      "summary": "self-replicating Fart is about $198k market cap, +30% 1h, about $54k 1h volume, about 8h old. 23 authors in 25 posts; a CoinMoon listing post says it is #5 trending on SOL.",
+      "sure": 0.55
     },
     {
       "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
@@ -189,7 +218,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "margaret is about $149k market cap, -16% 1h, about $47k 1h volume, about 11h old. Only 3 posts in the last 30 min.",
+      "summary": "margaret is about $155k market cap, -9% 1h, about $45k 1h volume, about 12h old. No posts found in the last 30 min.",
       "sure": 0.5
     },
     {
@@ -216,42 +245,15 @@
         "what": "",
         "url": ""
       },
-      "summary": "Kermit the Frog is about $83k market cap, +107% 1h, about $38k 1h volume. 25 posts in about 25 min from 21 authors: call groups, radar bots and collab spam under @KermitOG_. Which Kermit coin is the 'OG' is disputed.",
+      "summary": "Kermit the Frog is about $56k market cap, +75% 1h, about $39k 1h volume, about 2h old. 17 posts in the last 30 min, mostly collab spam and replies under @KermitOG_.",
       "sure": 0.5
     },
     {
-      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
+      "address": "HK2zCVerpqdraED3nJaNu2MzbdwqggcAcrb57d1Ypump",
       "people": "some",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "known",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "scam_reports",
-        "what": "Several replies to @fandexmonkey call it a scam and the team a 'serial scammer and farmer'; one says the dev is selling without buying. Unverified.",
-        "url": "https://x.com/Clankerchurch/status/2139051613402595840"
-      },
-      "summary": "Dex The Monkey is about $66k market cap, -29% 1h, about $23k 1h volume, about 11h old. Replies have turned hostile, with several scam accusations.",
-      "sure": 0.5
-    },
-    {
-      "address": "57MQ1E3GQNiLVkCxbws6ziQESrnhozpCf7JzpPBHpump",
-      "people": "some",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "spam",
-      "meme": "known",
+      "meme": "fresh",
       "catalyst": {
         "kind": "none",
         "stage": "none",
@@ -259,19 +261,19 @@
         "url": ""
       },
       "tech": {
-        "claims": false,
-        "state": "unknown",
+        "claims": true,
+        "state": "unproven",
         "original": "unknown",
-        "what": "",
-        "url": ""
+        "what": "Site describes an 'artificial child raised by the internet' that visitors teach one lesson at a time; live status needs JavaScript, not tested.",
+        "url": "https://raisingwe.science/"
       },
       "warning": {
         "kind": "none",
         "what": "",
         "url": ""
       },
-      "summary": "The Prompter ($xQc) is about $88k market cap, +89% 1h, about $20k 1h volume, about 5h old. 11 posts in the last 30 min, mostly call groups and radar bots.",
-      "sure": 0.5
+      "summary": "WE. migrated about 30 min ago and is about $23k market cap, -11% 1h, about $34k 1h volume. 14 authors in 25 posts, mostly call groups and collab spam under @raisingwe.",
+      "sure": 0.45
     }
   ]
 }
