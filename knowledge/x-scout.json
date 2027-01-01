@@ -1,17 +1,16 @@
 {
-  "at": "2027-01-01T15:41:05Z",
+  "at": "2027-01-01T16:06:39Z",
   "topics": [
     {
-      "name": "Self-replicating / SIR Replicator coins",
+      "name": "Grok 5 builds games/apps",
       "words": [
-        "self-replicating",
-        "sir replicator",
-        "margaret",
-        "self-replicating fart"
+        "grok 5",
+        "grok5",
+        "built with grok"
       ],
-      "stage": "peaking",
-      "why": "SIR Replicator pad coins (margaret, self-replicating Fart) ran hard this morning; both are now down in the last hour and posts have slowed.",
-      "url": "https://x.com/SaulDeFi_/status/2139015372363981140"
+      "stage": "rising",
+      "why": "At 15:34 UTC Elon Musk posted 'Grok 5' quoting a demo of a 3D flying engine built by Grok 5 (about 527k views). Grok-5 game coins are getting replies under his post.",
+      "url": "https://x.com/elonmusk/status/2139022429091426707"
     },
     {
       "name": "Elon game-jam coins (SF Racing and others)",
@@ -19,21 +18,24 @@
         "sf racing",
         "manhattan project",
         "grand detour",
-        "sanctuary rpg"
+        "sanctuary rpg",
+        "cinderwake"
       ],
-      "stage": "rising",
-      "why": "Posts list community-built games (SF Racing, Manhattan Project, Grand Detour, Sanctuary RPG) after Elon Musk said a game had 'banger game potential'; the SF Racing coin is up strongly.",
-      "url": "https://x.com/altmenhits/status/2139022708021297615"
+      "stage": "peaking",
+      "why": "Community-built game coins tied to Elon's 'banger game potential' post; SF Racing is flat to down in the last hour after a big run.",
+      "url": "https://x.com/elonmusk/status/2138791546082505005"
     },
     {
-      "name": "Dex the Monkey",
+      "name": "Self-replicating / SIR Replicator coins",
       "words": [
-        "dex the monkey",
-        "dex monkey"
+        "sir replicator",
+        "self-replicating",
+        "spontaneous replicating fart",
+        "margaret"
       ],
-      "stage": "rising",
-      "why": "Memorial story of a monkey known for cooking videos keeps spreading; coin still up in the last hour.",
-      "url": "https://x.com/tastebacklvr/status/2139016689547116546"
+      "stage": "peaking",
+      "why": "SIR pad coins keep trading: margaret is flat, Spontaneous Replicating Fart is up, and posts compare new SIR coins to margaret.",
+      "url": "https://x.com/0xBelims/status/2139027833888665779"
     },
     {
       "name": "Opium Bird",
@@ -42,53 +44,52 @@
         "opiumbird"
       ],
       "stage": "fading",
-      "why": "2023 AI bird meme revived for 2027; the newest coin is down about 38% in 1h and posts argue over who made the meme.",
-      "url": "https://x.com/0xchan95/status/2139020552165896362"
+      "why": "The 2023 AI bird meme is still discussed, but the newest coin keeps falling and posts slowed (4 in the last 30 min).",
+      "url": "https://x.com/Chartinthedark/status/2139023807239147595"
     },
     {
-      "name": "Puget Sound sea lion shooting",
+      "name": "Puget Sound sea lion ('Muesli')",
       "words": [
         "muesli",
-        "justice for muesli",
-        "sea lion"
+        "justice for muesli"
       ],
-      "stage": "rising",
-      "why": "A coin launched on a sea lion found shot on Christmas Day near Seattle; a Grok reply says 'Muesli' is a different animal.",
-      "url": "https://x.com/grok/status/2139022442794238398"
+      "stage": "fading",
+      "why": "The sea lion coin spiked then fell about 80% from its high within the hour; posts are mostly call-group gain posts.",
+      "url": "https://x.com/A33on_/status/2139026892409778326"
     }
   ],
   "coins": [
     {
-      "address": "CS4R7VAHsJFPepYEfsmS7ijhsKi3z24TjEgoJTG7pump",
-      "people": "few",
+      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
+      "people": "some",
       "direction": "growing",
-      "crowd": "unknown",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
-        "kind": "news",
-        "stage": "old",
-        "what": "Coin is named after a sea lion found shot at a Seattle boat ramp on Christmas Day.",
-        "url": "https://x.com/grok/status/2139022442794238398"
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk posted 'Grok 5' at 15:34 UTC quoting a Grok-5-built 3D engine demo; many DIABLO holders reply under it tagging @DiabloGrok5sol. Elon's post does not mention DIABLO.",
+        "url": "https://x.com/elonmusk/status/2139022429091426707"
       },
       "tech": {
-        "claims": false,
-        "state": "unknown",
+        "claims": true,
+        "state": "unproven",
         "original": "unknown",
+        "what": "Site presents a browser game ('Play as Elon Musk') said to be made by Grok 5; needs JavaScript, not played. No xAI affiliation statement found on the page.",
+        "url": "https://diablogrok5.com"
+      },
+      "warning": {
+        "kind": "none",
         "what": "",
         "url": ""
       },
-      "warning": {
-        "kind": "bad_news",
-        "what": "A Grok reply says the shot sea lion has no public name and that 'Muesli' was a different animal (a harbor seal pup rescued in August 2026), so the coin's name appears to mislabel the story.",
-        "url": "https://x.com/grok/status/2139022442794238398"
-      },
-      "summary": "Justice For Muesli migrated minutes ago and is about $109k market cap, +330% 1h, about $201k 1h volume. Only 2 authors in 3 posts found, all about whether the name is right.",
-      "sure": 0.4
+      "summary": "DIABLO by Grok5 is about $467k market cap, +430% 1h, about $449k 1h volume, about 3.5h old. 25 posts in about 4 minutes from 23 authors: call groups and replies to Elon's post.",
+      "sure": 0.6
     },
     {
-      "address": "HdySXfPoN6bHArr3JcNAq3eqyb53tLjpgvaNZ6Txpump",
+      "address": "CS4R7VAHsJFPepYEfsmS7ijhsKi3z24TjEgoJTG7pump",
       "people": "some",
-      "direction": "growing",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -98,24 +99,24 @@
         "url": ""
       },
       "tech": {
-        "claims": true,
-        "state": "unproven",
+        "claims": false,
+        "state": "unknown",
         "original": "unknown",
-        "what": "Links to GitHub repo Tracework1/Charmer, which exists and describes a Node-based contract checker as an alternative to Rattle. A repo-scan post reports 8 commits, 2 stars. Not run.",
-        "url": "https://github.com/Tracework1/Charmer"
+        "what": "",
+        "url": ""
       },
       "warning": {
         "kind": "none",
         "what": "",
         "url": ""
       },
-      "summary": "Charmer migrated under 1h ago and is about $66k market cap, +165% 1h, about $153k 1h volume. 11 authors in 19 posts, nearly all VIP call-group posts.",
+      "summary": "Justice For Muesli is about $23k market cap, -9% 1h, about $478k 1h volume, well off its high. 16 authors in 25 posts, nearly all Telegram call-group gain posts; an earlier run found a Grok reply saying the name belongs to a different animal.",
       "sure": 0.5
     },
     {
       "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
       "people": "some",
-      "direction": "fading",
+      "direction": "steady",
       "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
@@ -132,23 +133,23 @@
         "url": ""
       },
       "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
+        "kind": "scam_reports",
+        "what": "An audit bot scores it 40/100 with 25% slippage flagged.",
+        "url": "https://x.com/AlphaGateSol/status/2139026902329287048"
       },
-      "summary": "margaret is about $205k market cap, -7% 1h, about $150k 1h volume, about 9h old. Only 2 of the last 25 posts came in the last 30 min; mostly replies to @sir_replicator and stream promos.",
+      "summary": "margaret is about $221k market cap, -2% 1h, about $129k 1h volume, about 10h old. Posts mix call groups and @sir_replicator replies; 10 in the last 30 min.",
       "sure": 0.55
     },
     {
       "address": "6UJ1LNPveCJiw3jHrhs4327LT7BFjxGuDUCKSDKEpump",
       "people": "some",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "big_account",
         "stage": "old",
-        "what": "DexScreener links this coin to an Elon Musk post (about 15h old) saying a game has 'banger game potential'; a post lists SF Racing among community-built games. Elon's post does not name any coin.",
+        "what": "Tied by its DexScreener page to an Elon Musk post (about 16h old) calling a game a 'banger'; the post does not name any coin.",
         "url": "https://x.com/elonmusk/status/2138791546082505005"
       },
       "tech": {
@@ -163,14 +164,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "SF RACING is about $63k market cap, +59% 1h, about $118k 1h volume, about 1h old. 15 authors in the last 25 posts, mostly VIP call groups; 11 posts in the last 30 min.",
+      "summary": "SF RACING is about $74k market cap, -7% 1h, about $108k 1h volume. 16 authors in the last 25 posts, nearly all call-group profit posts.",
       "sure": 0.55
     },
     {
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
       "people": "some",
-      "direction": "fading",
-      "crowd": "spam",
+      "direction": "steady",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
         "kind": "none",
@@ -187,10 +188,37 @@
       },
       "warning": {
         "kind": "scam_reports",
-        "what": "A holder-scan bot grades it red / high risk: early launch buyers took about 37% of supply and all have exited.",
-        "url": "https://x.com/HolderCityX/status/2139022928918303217"
+        "what": "A reply calls it a 'bundle farm, don't get scammed'; earlier a holder-scan bot graded it high risk (early buyers took ~37% of supply). Unverified.",
+        "url": "https://x.com/millenniumFG/status/2139029865592447426"
       },
-      "summary": "self-replicating Fart is about $91k market cap, -15% 1h, about $80k 1h volume, down from about $172k. Recent posts are mostly call-group gain posts.",
+      "summary": "self-replicating Fart is about $169k market cap, +3% 1h, about $65k 1h volume. Only 4 posts in the last 30 min; a new @Fart0nyou account posts community updates.",
+      "sure": 0.5
+    },
+    {
+      "address": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site says Grok builds and runs games paid by trading fees and says it is not connected to xAI or SpaceX. Not tested.",
+        "url": "https://grokgames.studio/"
+      },
+      "warning": {
+        "kind": "bad_news",
+        "what": "A migration bot reports top 10 holders at 79.2%; a holder reply says top holders own over 30%. Unverified.",
+        "url": "https://x.com/SolanaTren59241/status/2139025147818582097"
+      },
+      "summary": "Grok Games Studio is about $168k market cap, +73% 1h, about $63k 1h volume, about 11h old. 25 posts in about 20 min from 17 authors, mostly call groups and replies.",
       "sure": 0.55
     },
     {
@@ -214,18 +242,18 @@
       },
       "warning": {
         "kind": "scam_reports",
-        "what": "One post claims the YouTuber tied to the meme 'rugged his coin' and points to a different Opium Bird coin; unverified.",
+        "what": "One post claims the YouTuber tied to the meme 'rugged' a different Opium Bird coin; unverified.",
         "url": "https://x.com/TraidingElite21/status/2139016642059186664"
       },
-      "summary": "Opiumbird is about $139k market cap, -38% 1h, about $70k 1h volume. 20 authors in 25 posts within about 40 min, mostly meme chatter and credit disputes rather than calls.",
+      "summary": "Opiumbird is about $125k market cap, -20% 1h, about $50k 1h volume. Posts are mostly meme lore and credit disputes; 4 in the last 30 min.",
       "sure": 0.5
     },
     {
-      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
+      "address": "CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2",
       "people": "some",
       "direction": "growing",
       "crowd": "mixed",
-      "meme": "known",
+      "meme": "fresh",
       "catalyst": {
         "kind": "none",
         "stage": "none",
@@ -244,34 +272,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "Dex The Monkey is about $138k market cap, +33% 1h, about $28k 1h volume, about 9h old. 19 authors in the last 25 posts: memorial posts, replies to @fandexmonkey and promo spam.",
-      "sure": 0.55
-    },
-    {
-      "address": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site says Grok builds and runs games paid by trading fees and states it is not connected to xAI or SpaceX; the team says its flagship game is 'playable soon'.",
-        "url": "https://x.com/GGame_Studio/status/2139016262571466876"
-      },
-      "warning": {
-        "kind": "bad_news",
-        "what": "Earlier project X account was suspended; team now says @GGame_Studio is verified and the only official account.",
-        "url": "https://x.com/GGame_Studio/status/2139016262571466876"
-      },
-      "summary": "Grok Games Studio is about $95k market cap, +39% 1h, about $23k 1h volume, about 11h old. Posts slowed (4 in the last 30 min); mix of calls, replies and promo spam.",
+      "summary": "Spontaneous Replicating Fart (SIR pad) is about $49k market cap, +66% 1h, about $13k 1h volume, about 3h old. 22 authors in 25 posts, mix of calls, collab spam and replies to @SRFonSIR.",
       "sure": 0.5
     }
   ]
