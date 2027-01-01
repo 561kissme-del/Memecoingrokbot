@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createEngine, healthStep } from '../server/engine.js';
+import { createEngine, healthStep, needed } from '../server/engine.js';
 import { noBuzz } from '../server/buzz.js';
 import { createCrew } from '../server/crew.js';
 import { loadStrategy } from '../server/strategy.js';
@@ -185,4 +185,22 @@ test('the practice balance counts past practice trades once, moves with new ones
   d.price(1e-6, 3); d.price(1e-9, 4); const p = d.engine.snapshot().practiceMoney.v; assert.ok(p < 9.83 && p >= 9.8199, `practice ${p}`);
   assert.equal(d.engine.snapshot().equity, 10); d.engine.stop();
   const again = desk({ champion: null, store }); await again.ready(); again.engine.snapshot(); assert.equal(store.get('practice').curve.length, 2);
+});
+
+test('low health makes practice pickier', async () => {
+  assert.deepEqual([100, 90, 60, 5].map(needed), [0, 0.5, 2, 2]);
+  for (const [v, base, n] of [[100, 1, 1], [90, 1, 1], [70, 1, 0], [10, 3, 1]]) {
+    const store = openStore(':memory:'); store.set('health', { v, won: 0, lost: 0, since: 1 }); store.set('student', model(base, null));
+    const d = desk({ champion: null, store }); await d.ready(); assert.equal(d.engine.snapshot().open.length, n, `${v} ${base}`);
+  }
+});
+test('at 0 health it dies, buys nothing even after a restart, and comes back after studying more coins', async () => {
+  const store = openStore(':memory:'), add = (from, to) => { for (let i = from; i < to; i++) store.addMoment({ mint: `c${i}`, sym: 'c', t: i * 1000, end: i * 1000 + 500, safe: true, x: { age: i % 7, mcap: i % 5 }, y: { scalp: i % 9 - 4, swing: i % 7 - 3, runner: i % 5 - 2 }, said: null }); };
+  add(0, 130); store.set('lastLessonCoins', 120); store.set('lastRefreshCoins', 130); store.set('health', { v: 4, won: 1, lost: 50, since: 1 });
+  let d = desk({ store }); await d.ready(); d.price(1e-6, 3); d.price(1e-9, 4);
+  let h = d.engine.snapshot().health; assert.equal(h.v, 0); assert.ok(h.dead); assert.equal(h.rest, 10); d.engine.stop();
+  for (const champion of [always, null]) { store.set('champion', champion); const e = desk({ store, champion }); await e.ready(); assert.equal(e.engine.snapshot().open.length, 0); e.engine.stop(); }
+  add(130, 140); d = desk({ champion: null, store }); assert.equal(d.engine.relearn(), true);
+  for (let i = 0; i < 200 && d.engine.snapshot().studying; i++) await new Promise((r) => setTimeout(r, 20));
+  h = d.engine.snapshot().health; assert.deepEqual([h.v, h.life, h.dead, h.lost], [100, 2, null, 0]); d.engine.stop();
 });

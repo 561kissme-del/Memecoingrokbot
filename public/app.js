@@ -69,8 +69,10 @@ function show(s) {
 
   const h = s.health, hb = $('health');
   if (h) {
-    text(hb.querySelector('b'), `${h.v}%`); hb.querySelector('i i').style.transform = `scaleX(${h.v / 100})`; hb.setAttribute('aria-valuenow', h.v); hb.dataset.low = h.v <= 25;
-    hb.title = `Every 10% won adds 1, every 10% lost takes 1, and each trade counts for at least 1. ${h.won} won and ${h.lost} lost since ${new Date(h.since).toLocaleString()}, practice included. It never decides a trade.`;
+    text(hb.querySelector('b'), h.dead ? 'Dead' : `${h.v}%`); bots.die(Boolean(h.dead));
+    text(hb.querySelector('span'), h.life > 1 ? `Life ${h.life}` : 'Health');
+    text(hb.querySelector('small'), h.dead ? (h.rest ? `Comes back after studying ${h.rest} more ${h.rest === 1 ? 'coin' : 'coins'}` : 'Comes back after this lesson') : h.need ? `Only buys when it expects over ${h.need}% profit` : 'Buys when it expects a profit'); hb.querySelector('i i').style.transform = `scaleX(${h.v / 100})`; hb.setAttribute('aria-valuenow', h.v); hb.dataset.low = h.v <= 25;
+    hb.title = `Every 10% won adds 1, every 10% lost takes 1, and each trade counts for at least 1. ${h.won} won and ${h.lost} lost since ${new Date(h.since).toLocaleString()}, practice included. The lower it gets, the more profit Grokbot must expect before a practice buy. At 0 it dies and stops buying until it has studied more coins.`;
     if (drawn !== null && drawn !== h.v) { const n = el('em', h.v > drawn ? 'win' : 'loss', `${h.v > drawn ? '+' : '\u2212'}${Math.abs(h.v - drawn)}%`); hb.append(n); n.addEventListener('animationend', () => n.remove()); }
     drawn = h.v;
   }
@@ -194,7 +196,7 @@ function happened(e, live = true) {
     list($('switches'), e.checks, (c) => c[0], () => el('li', '', el('i'), el('span')), (n, c) => { n.className = c[1] ? 'on' : 'off'; text(n.children[1], c[0]); });
   } else if (e.checks) return;
   if (!live) return;
-  const big = ['buy', 'sell', 'lesson', 'demote', 'migrate', 'kill'].includes(e.kind);
+  const big = ['buy', 'sell', 'lesson', 'demote', 'migrate', 'kill', 'died', 'reborn'].includes(e.kind);
   if (big || Date.now() > talkUntil) { text($('speech'), e.text); talkUntil = Date.now() + (big ? 3200 : 1500); }
   const base = { job: e.job, icon: e.icon, sym: e.sym, urgent: big };
   if (e.kind === 'new' || e.kind === 'migrate') bots.act({ ...base, target: () => byMint('tiles', e.mint), carry: 'in', label: e.kind === 'migrate' ? 'Migrated' : e.sym });

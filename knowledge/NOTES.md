@@ -2,6 +2,19 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2027-01-01, Claude: health now has consequences
+
+The owner wants the bot to fight for its life. Replay on coins it had not seen yet (246 coins, 9.5 hours):
+
+| Buys when it expects | Coins bought | Result per coin |
+|---|---|---|
+| Every safe moment | 246 | -8.6% ± 1.2 |
+| More than -5% | 141 | -6.8% ± 1.7 |
+| More than 0% | 27 | -4.8% ± 6.3 |
+| More than 2% | 11 | +13.0% ± 13.1 |
+
+A higher bar looks better each time, but 11 coins prove nothing: without the best one it is +3.0%. Above 4% there are almost no coins left, so the bar stops at 2%.
+
 ## 2026-12-31, Claude: no more coins 5 or more days old
 
 The owner asked for this because old coins hardly move and fees eat the trade. The records agree:

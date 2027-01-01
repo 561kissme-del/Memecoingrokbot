@@ -18,7 +18,7 @@ export function createBots(canvas, stage) {
   let small = []; // { id, job, color, el, hop, look }
   const color = (job) => small.find((m) => m.job === job)?.color || PLAIN;
   const pictures = new Map();
-  let W = 0, H = 0, dpr = 1, last = 0, clock = 0, gaze = [0, 0], gazeTo = [0, 0], gazeUntil = 0, blinkAt = 3, mood = { c: WHITE, k: 0 }, studying = false, pops = [], stars = [];
+  let W = 0, H = 0, dpr = 1, last = 0, clock = 0, gaze = [0, 0], gazeTo = [0, 0], gazeUntil = 0, blinkAt = 3, mood = { c: WHITE, k: 0 }, studying = false, dead = false, pops = [], stars = [];
 
   function size() {
     dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
@@ -151,7 +151,7 @@ export function createBots(canvas, stage) {
     const live = calm.matches ? 0 : 1;
     const cx = b.left + b.width / 2 + Math.sin(clock * 0.5) * 6 * live, cy = b.top + b.height * 0.47 + Math.sin(clock * 1.1) * 5 * live;
     mood.k = Math.max(0, mood.k - dt / 2.4);
-    const body = WHITE.map((v, i) => mix(v, mood.c[i], Math.min(1, mood.k * 1.6)));
+    const body = WHITE.map((v, i) => mix(dead ? v * 0.45 : v, mood.c[i], Math.min(1, mood.k * 1.6)));
     if (clock > gazeUntil) gazeTo = [Math.sin(clock * 0.37) * 0.35 * live, Math.sin(clock * 0.53) * 0.2 * live];
     gaze = gaze.map((v, i) => mix(v, gazeTo[i], 1 - Math.exp(-dt * 9)));
     if (b.bottom > 0 && b.top < H) {
@@ -162,7 +162,7 @@ export function createBots(canvas, stage) {
       for (const arm of order) drawArm(arm, cx, cy, R, body, dt);
       ball(cx, cy, R, body);
       if (clock > blinkAt + 0.16) blinkAt = clock + 2.4 + ((clock * 7919) % 3);
-      eyes(cx, cy, R, gaze, 0.12 - gaze[0] * 0.4, clock > blinkAt ? 0.12 : 1);
+      eyes(cx, cy, R, gaze, 0.12 - gaze[0] * 0.4, dead || clock > blinkAt ? 0.12 : 1);
       for (const arm of arms) if (arm.token) token(arm.token[0], arm.token[1], Math.max(12, R * 0.2), arm.token[2]);
     }
     for (const p of pops) { p.t += dt; const q = p.t / 0.5; if (q >= 1) continue; g.globalAlpha = 1 - q; g.strokeStyle = p.c; g.lineWidth = 2; g.beginPath(); g.arc(p.p[0], p.p[1], 8 + 20 * outBack(Math.min(1, q)), 0, TAU); g.stroke(); g.globalAlpha = 1; }
@@ -170,5 +170,5 @@ export function createBots(canvas, stage) {
     drawMinis(cx, cy, live, dt);
   }
   requestAnimationFrame(frame);
-  return { act, feel, seat(list) { small = list.map((m) => ({ hop: 9, look: [0, 0], ...small.find((o) => o.id === m.id), ...m })); }, study(v) { studying = v; } };
+  return { act, feel, seat(list) { small = list.map((m) => ({ hop: 9, look: [0, 0], ...small.find((o) => o.id === m.id), ...m })); }, study(v) { studying = v; }, die(v) { dead = v; } };
 }

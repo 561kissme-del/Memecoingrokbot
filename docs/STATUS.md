@@ -22,7 +22,9 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - Memory that survives restarts: every coin with its creator, peak, low, crash and bot verdicts; a private notebook per bot; and a trade journal with every bot's verdict and score.
 - The Bots screen: what followed each bot's verdicts, bought or not.
 - Buzz and Meta (`server/buzz.js`), off until the owner adds `XAI_API_KEY` to `.env`. Buzz asks Grok who is talking about a coin, what news drives it, and whether its tech is real. Meta compares every coin with a market-wide trend list, refreshed every 4 hours.
-- Health: starts at 100%, and every finished trade moves it by 1 point per 10% won or lost, at least 1, practice included. Only for show, it never decides a trade.
+- Health: starts at 100%, and every finished trade moves it by 1 point per 10% won or lost, at least 1, practice included.
+- Low health makes it pickier: a practice buy needs 1% more expected profit per 20 health lost, up to 2% (`HEALTH` in `server/config.js`).
+- At 0 health it dies: no buying at all, balance included, until it has studied 10 more safe coins. Then a new life starts at 100% with everything it learned. Open trades still sell normally.
 - Only Final Stretch (55% bonding or more) and Migrated coins are traded and studied, by the owner's choice. New Pairs are shown, not traded.
 - The Desk shows a practice balance: 10 SOL plus every practice trade so far. Trades from before it was added use today's SOL price, because theirs was not saved. Only for show.
 - Coins 5 or more days old are never bought, studied or watched, also by the owner's choice (`MAX_AGE_MS` in `server/config.js`). Results already saved from them are set aside (`old=1`), not deleted.
