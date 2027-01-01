@@ -5,6 +5,7 @@ import { BOOK, COST, FEED, HEALTH, LEARN, MAX_AGE_MS, MOMENT, PLANS, PLAN_IDS } 
 import { BUZZ, noBuzz } from './buzz.js';
 import { createCrew, earlyOf, recordOf } from './crew.js';
 import { follow } from './history.js';
+import { voteOf } from './minis.js';
 import { createFeed, jup, mintFacts, sellQuote } from './feed.js';
 import { featuresOf, flows, priceAt } from './features.js';
 import { guard, readAudit } from './guard.js';
@@ -27,7 +28,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const coins = new Map();
   const events = [];
   let seq = store.get('seq', 0), sol = { usd: 0, at: 0 }, studying = false, lastPractice = 0, worker = null;
-  let champion = store.get('champion'), student = store.get('student'), candidate = store.get('candidate'), failed = store.get('failed', {}), ideas = [], ideaProblems = [];
+  let minis = store.get('minis', {}), champion = store.get('champion'), student = store.get('student'), candidate = store.get('candidate'), failed = store.get('failed', {}), ideas = [], ideaProblems = [];
   const stretchFrom = strategy.raw?.prefilter?.finalStretchMinBondingPct ?? 55;
   const { limits, sizing } = strategy, start = sizing.startingBalanceSol ?? BOOK.startSol;
   const old = store.get('book'), book = old?.unit === 'SOL' ? old : newBook(start, now());
@@ -39,6 +40,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const open = []; // balance and practice trades; the balance ones survive a restart
   const shadows = []; // what a coin would have made if a mini bot had not sold it early
   let studyAfter = 0, lastLessonCoins = store.get('lastLessonCoins', 0), lastRefreshCoins = store.get('lastRefreshCoins', lastLessonCoins);
+  if (!store.get('minis') && lastRefreshCoins) lastRefreshCoins = Math.min(lastRefreshCoins, store.count().coins - LEARN.refreshCoins); // teach the mini brains right away the first time
   if (store.setAside) { // old coins just left the count, so the markers move with it: the exam stays 60 new coins apart, and it relearns without them now
     lastLessonCoins = store.count(store.lessons(1)[0]?.at ?? 0).coins; lastRefreshCoins = store.count().coins - LEARN.refreshCoins;
     store.set('lastLessonCoins', lastLessonCoins); store.set('lastRefreshCoins', lastRefreshCoins);
@@ -240,6 +242,8 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const own = student && decide(student, x); // it decides for itself, and stays out when it expects a loss
     const e = student ? { ...own, buy: own.score > Math.max(needed(health.v), Number.isFinite(student.threshold) ? student.threshold : 0) } : { buy: x.buyShare30 > 0.6 && x.ret30 > 0, plan: 'swing' };
     if (!e.buy) return;
+    const vote = voteOf(minis, x);
+    if (!vote.ok) { count.votedDown = (count.votedDown || 0) + 1; skipped(c, `${vote.no.join(', ')} voted no`); return; }
     if (!student && c.reports?.BUZZ?.details.hold) e.plan = 'runner'; // real news behind it: practise giving it more time
     lastPractice = now();
     if (await sellable(c, BOOK.practiceSol)) buy(c, e.plan, 'practice', BOOK.practiceSol, student?.id || 'starter');
@@ -322,6 +326,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       studying = false;
       if (!m.ok) { studyAfter = now() + 10 * 60_000; console.error('[lesson]', m.error); return; }
       lastRefreshCoins = n; store.set('lastRefreshCoins', n);
+      if (m.minis) { minis = m.minis; store.set('minis', minis); }
       reborn(n);
       if (!exam) { student = m.result.student; store.set('student', student); say('learn', 'refresh', null, `Learned from its latest results, ${n} coins in all`); return; }
       lastLessonCoins = n; store.set('lastLessonCoins', n);
@@ -346,7 +351,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         : e.coins ? `Lesson done: ${e.avg >= 0 ? '+' : ''}${e.avg.toFixed(1)}% a coin on ${e.coins} unseen coins. ${e.avg <= 0 ? 'Not good enough' : 'Not certain enough yet'}` : 'Lesson done: no pattern worth buying yet', { passed: Boolean(winner) });
       onLesson(learned);
     });
-    worker.postMessage({ rows: store.rows(), champion, candidate, failed, ideas, now: now(), seller: exam && store.checkCount().coins >= SELL.firstCoins ? { rows: store.checks(), candidate: seller.candidate, active: seller.active } : null });
+    worker.postMessage({ bots: [...crew.bots, ...buzz.info()].map((b) => b.id).filter((id) => id !== 'EXIT'), rows: store.rows(), champion, candidate, failed, ideas, now: now(), seller: exam && store.checkCount().coins >= SELL.firstCoins ? { rows: store.checks(), candidate: seller.candidate, active: seller.active } : null });
     return true;
   }
   function refreshIdeas() { const r = getIdeas(); ideas = r.ideas; ideaProblems = r.problems; }
@@ -454,7 +459,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
         candidate: candidate && { name: candidate.name, since: candidate.passedAt, need: LEARN.second.coins },
         champion: champion && { name: champion.name, kind: champion.kind, since: champion.crownedAt }, live: live && { coins: live.coins, avg: round(live.avg, 1), low: round(live.low, 1), need: live.need, proven: live.proven }
       },
-      crew: [...crew.info(records), ...buzz.info(records)], grok: buzz.status(), memory: store.remembered(), losses, selling: sellingNow(), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
+      crew: [...crew.info(records), ...buzz.info(records)].map((b) => { const { brain, ...m } = minis[b.id] || {}; return { ...b, mind: minis[b.id] ? m : null }; }), grok: buzz.status(), memory: store.remembered(), losses, selling: sellingNow(), flip, refused: avg(false), practice: { trades: pr.trades, coins: pr.coins, avg: round(pr.avg, 1), won: round(pr.won, 0) },
       balance: { trades: bal.length, won: bal.filter((t) => t.pct > 0).length },
       recent: recent.slice(0, 120).map((t) => ({ id: t.id, book: t.book, sym: t.sym, icon: t.icon, mint: t.mint, plan: PLANS[t.plan].name, pct: round(t.pct, 1), pnl: round(t.pnl), why: t.why, by: t.bot, reason: REASONS[reasonOf(t)] || null, closed: t.closed, held: t.closed - t.opened }))
     };

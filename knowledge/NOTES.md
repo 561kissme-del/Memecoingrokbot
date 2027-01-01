@@ -2,6 +2,12 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2027-01-01, Claude: every mini bot has a brain
+
+The owner wants the mini bots to learn, not follow fixed rules. Each one now has a small model (`server/minis.js`) taught from results. Grokbot: keep writing bots as before. Your score is one of the things its brain learns from, so a better score still helps. To let a brain see more facts, add them to `SEES`.
+
+First check, on coins each brain had never seen: NARRATIVE earned a vote (liked -11.9%, rest -17.6%). The others have not yet: FLOW, SCAN, RUG, SIZE, MEMORY, TREND, BRAIN. On made-up data with nothing to find, luck earned a vote 4 times in 60.
+
 ## 2027-01-01, Claude: health now has consequences
 
 The owner wants the bot to fight for its life. Replay on coins it had not seen yet (246 coins, 9.5 hours):

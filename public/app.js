@@ -128,7 +128,7 @@ function show(s) {
 // ---- the Bots screen: does each bot's opinion match what happened?
 const STATE = { helps: 'Helps', backwards: 'Works backwards', unclear: 'No clear difference yet', same: 'Always says the same', early: 'Too early to tell' };
 function makeBot(c) {
-  const n = el('article', 'bot', el('div', 'bothead', el('span', 'mini'), el('div', '', el('h3', '', c.name), el('p', '', c.does)), el('strong', 'state')), el('ul', 'said'), el('p', 'note'));
+  const n = el('article', 'bot', el('div', 'bothead', el('span', 'mini'), el('div', '', el('h3', '', c.name), el('p', '', c.does)), el('strong', 'state')), el('ul', 'said'), el('p', 'mind'), el('p', 'note'));
   n.dataset.bot = c.id; return n;
 }
 function drawCrew() {
@@ -159,6 +159,9 @@ function drawCrew() {
       text(b, word[0].toUpperCase() + word.slice(1)); bar.firstChild.style.transform = `scaleX(${Math.abs(x.avg) / big})`; bar.firstChild.className = x.avg >= 0 ? 'up' : 'down';
       text(val, pct(x.avg)); val.className = x.avg >= 0 ? 'win' : 'loss'; text(k, `${x.coins} coin${x.coins === 1 ? '' : 's'}`);
     });
+    const M = c.mind, mind = n.querySelector('.mind'); mind.dataset.vote = Boolean(M?.vote);
+    text(mind, c.id === 'EXIT' ? 'Brain: learns when to sell. See Learning when to sell.' : !M ? 'Brain: starts at the next lesson.' : M.need ? `Brain: watching, ${M.coins} of ${M.need} coins.`
+      : `Brain: ${M.vote ? 'has a vote on practice buys' : 'no vote yet'}. On coins it had never seen, the ones it liked made ${pct(M.liked)} and the rest ${pct(M.disliked)}.`);
     const e = r?.early, parts = [c.grok && !v.length ? 'Uses what Grokbot finds on X. No finished coins yet.' : v.length ? null : 'No finished coins yet.', c.vetoes ? `Said no to a buy ${c.vetoes} time${c.vetoes === 1 ? '' : 's'}.` : null,
       e?.trades ? `Selling early made ${pct(e.sold)} a coin, holding ${pct(e.held)} (${e.coins} coins).` : null, c.notes ? `${c.notes} notes in memory.` : null, c.errors ? `${c.errors} error${c.errors === 1 ? '' : 's'}: ${c.lastError}` : null];
     text(n.querySelector('.note'), parts.filter(Boolean).join(' '));

@@ -204,3 +204,10 @@ test('at 0 health it dies, buys nothing even after a restart, and comes back aft
   for (let i = 0; i < 200 && d.engine.snapshot().studying; i++) await new Promise((r) => setTimeout(r, 20));
   h = d.engine.snapshot().health; assert.deepEqual([h.v, h.life, h.dead, h.lost], [100, 2, null, 0]); d.engine.stop();
 });
+
+test('mini brains with a vote can stop a practice buy, but never touch the balance', async () => {
+  const no = { FLOW: { vote: true, brain: { base: 0, mid: 1, rate: 0.1, trees: [] } } }, bot = mini({ id: 'FLOW', review: says(5, 'OK') });
+  for (const [champion, minis, n] of [[null, no, 0], [null, { FLOW: { ...no.FLOW, vote: false } }, 1], [always, no, 1]]) {
+    const store = openStore(':memory:'); store.set('minis', minis); const d = desk({ champion, store, bots: [bot] }); await d.ready(); assert.equal(d.engine.snapshot().open.length, n);
+  }
+});

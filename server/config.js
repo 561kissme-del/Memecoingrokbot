@@ -37,6 +37,7 @@ export const BOOK = { startSol: 10, practiceStart: 10, practiceSol: 0.15, practi
 // Losing makes it pickier: one point of expected profit per 20 health lost, up to 2%. Past coins gave no evidence for asking more, and then it would never buy at all.
 export const HEALTH = { perPercent: 20, maxNeed: 2, restCoins: 10 };
 
+export const MINIS = { plan: 'swing', minCoins: 60, minSide: 20, tests: [0.5, 0.67, 0.84], z: 1.28 }; // each mini brain is checked three times on coins newer than it learned from
 export const LEARN = { firstCoins: 120, everyCoins: 60, refreshCoins: 10, minPickCoins: 20, second: { coins: 40, z: 1.96, giveUpAfter: 600 }, proofTrades: 100, demoteAfter: 20, demoteBelow: -3 };
 
 export const GUARD = { devPct: 10, bundlePct: 30, serialMints: 100, serialRate: 0.03 };

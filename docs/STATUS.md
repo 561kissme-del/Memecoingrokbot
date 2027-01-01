@@ -23,6 +23,7 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - The Bots screen: what followed each bot's verdicts, bought or not.
 - Buzz and Meta (`server/buzz.js`), off until the owner adds `XAI_API_KEY` to `.env`. Buzz asks Grok who is talking about a coin, what news drives it, and whether its tech is real. Meta compares every coin with a market-wide trend list, refreshed every 4 hours.
 - Health: starts at 100%, and every finished trade moves it by 1 point per 10% won or lost, at least 1, practice included.
+- Every mini bot has its own small brain (`server/minis.js`), taught at every lesson from how coins turned out. It sees only its bot's score and the facts of its job. Once it sorts coins it has never seen better than luck, it gets a vote on practice buys, and a majority must say yes. Votes never touch the balance, and no brain can undo a safety check. EXIT's brain is the learned seller.
 - Low health makes it pickier: a practice buy needs 1% more expected profit per 20 health lost, up to 2% (`HEALTH` in `server/config.js`).
 - At 0 health it dies: no buying at all, balance included, until it has studied 10 more safe coins. Then a new life starts at 100% with everything it learned. Open trades still sell normally.
 - Only Final Stretch (55% bonding or more) and Migrated coins are traded and studied, by the owner's choice. New Pairs are shown, not traded.
