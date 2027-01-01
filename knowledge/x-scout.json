@@ -1,25 +1,26 @@
 {
-  "at": "2027-01-01T13:31:20Z",
+  "at": "2027-01-01T14:12:03Z",
   "topics": [
-    {
-      "name": "Farty Bird game",
-      "words": [
-        "farty bird",
-        "fartybird"
-      ],
-      "stage": "fading",
-      "why": "The FARTYBIRD coin peaked around $428k and is now about $155k (-44% 1h); a bundle scam alert was posted at 13:21 UTC.",
-      "url": "https://x.com/RugScoutX/status/2138989036161191983"
-    },
     {
       "name": "Opium Bird (YouTube lore)",
       "words": [
         "opium bird",
         "opiumbird"
       ],
-      "stage": "fading",
-      "why": "The Opiumbird coin is about $134k, -21% 1h, with earlier bundling accusations.",
-      "url": "https://x.com/devs_hunterr/status/2138971718848860501"
+      "stage": "rising",
+      "why": "The Opiumbird coin rebounded to about $204k (+56% 1h); posts say the stream is 'all over the timeline'. Earlier bundling accusations remain.",
+      "url": "https://x.com/BoydOnchain_/status/2138997911816110172"
+    },
+    {
+      "name": "Self-replicating agent coins (SIR pad)",
+      "words": [
+        "self-replicating",
+        "spontaneous replicating fart",
+        "sir replicator"
+      ],
+      "stage": "peaking",
+      "why": "self-replicating Fart rebounded to about $77k (+55% 1h); a new SIR pad coin, Spontaneous Replicating Fart, is about $21k.",
+      "url": "https://x.com/0xSyfer/status/2138994737767989518"
     },
     {
       "name": "xQc 'The Prompter' fan coin",
@@ -27,8 +28,8 @@
         "the prompter",
         "xqc"
       ],
-      "stage": "rising",
-      "why": "Fan coin about streamer xQc prompting AI to make games; about $33k (+32% 1h). Its site says xQc is not involved and has not endorsed it.",
+      "stage": "peaking",
+      "why": "Fan coin about streamer xQc prompting AI to make games; about $29k (-9% 1h). Its site says xQc is not involved.",
       "url": "https://rageprompter.org"
     },
     {
@@ -38,29 +39,19 @@
         "ewe",
         "fire sheep"
       ],
-      "stage": "rising",
-      "why": "'Happy Ewe Year' posts celebrate 2027 as the Year of the Sheep; the EWE coin launched around it (about $20k).",
+      "stage": "fading",
+      "why": "'Happy Ewe Year' posts celebrate 2027 as the Year of the Sheep; the EWE coin is -25% 1h at about $19k.",
       "url": "https://x.com/Deschy1230/status/2138987925291532795"
     },
     {
-      "name": "AI coin-checker / AI-host coins",
+      "name": "Farty Bird game",
       "words": [
-        "onchaingpt",
-        "primetime"
-      ],
-      "stage": "rising",
-      "why": "New coins built around AI tools launched in the last hour (OnchainGPT coin checker, Primetime AI hosts); both are down sharply in their first hour.",
-      "url": "https://x.com/OnchainGPTfun/status/2138986140816535769"
-    },
-    {
-      "name": "Self-replicating agent coins",
-      "words": [
-        "self-replicating",
-        "self-splitter"
+        "farty bird",
+        "fartybird"
       ],
       "stage": "fading",
-      "why": "New copycat Self-Replicating Fly is -80% 1h; self-replicating Fart -18% 1h.",
-      "url": "https://x.com/sir_replicator/status/2138952844116123704"
+      "why": "The FARTYBIRD coin collapsed about 99.6% in 1h to about $1.4k after a bundle scam alert.",
+      "url": "https://x.com/RugScoutX/status/2138989036161191983"
     },
     {
       "name": "Dex the monkey (TikTok monkey died)",
@@ -68,43 +59,43 @@
         "dex the monkey"
       ],
       "stage": "fading",
-      "why": "The DEX memorial coin is -13% 1h at about $101k.",
+      "why": "The DEX memorial coin is -8% 1h at about $77k.",
       "url": "https://x.com/pubity/status/2138968503637971025"
     }
   ],
   "coins": [
     {
       "address": "Dz1PP5b9ZnyiGrowD6CWc8PmfFMkdABBdapmZt3apump",
-      "people": "some",
+      "people": "few",
       "direction": "fading",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "trend",
-        "stage": "fresh",
-        "what": "Linked to Geoffrey Huntley's Farty Bird game, posted on X at 01:47 UTC.",
+        "stage": "old",
+        "what": "Was linked to Geoffrey Huntley's Farty Bird game.",
         "url": "https://x.com/GeoffreyHuntley/status/2138814303763640831"
       },
       "tech": {
         "claims": true,
         "state": "works",
         "original": "no",
-        "what": "The Farty Bird browser game page loads with solo and multiplayer modes; it is a Flappy Bird-style game. No link between the game's author and the coin was confirmed.",
+        "what": "The Farty Bird browser game page loads; it is a Flappy Bird-style game. No link between the game's author and the coin was confirmed.",
         "url": "https://labs.ghuntley.com/games/farty-bird/"
       },
       "warning": {
         "kind": "scam_reports",
-        "what": "@RugScoutX posted a scam alert saying a large bundle/cluster holds much of the supply. Not verified on-chain.",
+        "what": "At 13:21 UTC @RugScoutX reported a bundle/cluster holding about 75% of supply; DexScreener now shows about -99.6% in 1h (from about $428k peak to about $1.4k market cap).",
         "url": "https://x.com/RugScoutX/status/2138989036161191983"
       },
-      "summary": "farty bird peaked around $428k and is now about $155k, -44% 1h, about $351k 1h volume. Posts are mostly call-group gain brags.",
-      "sure": 0.55
+      "summary": "farty bird collapsed to about $1.4k market cap (-99.6% 1h) after peaking around $428k. Only 3 posts in the last 1.5h matched a rug/dev search.",
+      "sure": 0.75
     },
     {
       "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
-      "people": "unknown",
-      "direction": "fading",
-      "crowd": "unknown",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
       "meme": "known",
       "catalyst": {
         "kind": "big_account",
@@ -121,22 +112,76 @@
       },
       "warning": {
         "kind": "scam_reports",
-        "what": "@devs_hunterr posted that 48.6% of supply sits in bundled fresh wallets from one funding source; @allexanderwang calls it a scam. Not verified on-chain.",
+        "what": "@devs_hunterr posted that 48.6% of supply sits in bundled fresh wallets from one funding source; @allexanderwang calls it a scam. Not verified on-chain. Another, older 'OpiumBird' coin with a different address is also being posted.",
         "url": "https://x.com/devs_hunterr/status/2138971718848860501"
       },
-      "summary": "Opiumbird is about $134k market cap, -21% 1h. Not searched by name on X this run beyond the scam check.",
-      "sure": 0.45
+      "summary": "Opiumbird is about $204k market cap, +56% 1h. 17 authors in the last 25 posts, mostly call groups and stream promos; one post asks 'why are we pvping opiumbird'.",
+      "sure": 0.55
     },
     {
-      "address": "57MQ1E3GQNiLVkCxbws6ziQESrnhozpCf7JzpPBHpump",
-      "people": "some",
+      "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
+      "people": "few",
       "direction": "growing",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "trend",
         "stage": "fresh",
-        "what": "Fan coin about streamer xQc starting many games by prompting AI models; a dev livestream is being promoted.",
+        "what": "Part of the SIR launchpad self-replicating coin trend; a pump.fun livestream with holder incentives is being promoted.",
+        "url": "https://x.com/skittle6047994/status/2138998454953316659"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "DexScreener profile claims it airdrops supply into thousands of wallets per hour; not verified on-chain.",
+        "url": "https://x.com/sr_fart"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "self-replicating Fart rebounded to about $77k market cap, +55% 1h. 9 authors in 1.5h, mostly livestream promos.",
+      "sure": 0.45
+    },
+    {
+      "address": "CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2",
+      "people": "some",
+      "direction": "steady",
+      "crowd": "spam",
+      "meme": "tired_copy",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "SIR launchpad copy of the self-replicating Fart theme; earlier an account pushed it as the 'OG' over EHUK2...",
+        "url": "https://x.com/allexanderwang/status/2138967321142067562"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Spontaneous Replicating Fart ($SRF) migrated about 50 min ago, about $21k market cap, -15% 1h. 18 authors in 1.5h, mostly call groups.",
+      "sure": 0.4
+    },
+    {
+      "address": "57MQ1E3GQNiLVkCxbws6ziQESrnhozpCf7JzpPBHpump",
+      "people": "unknown",
+      "direction": "steady",
+      "crowd": "unknown",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "Fan coin about streamer xQc starting many games by prompting AI models.",
         "url": "https://rageprompter.org"
       },
       "tech": {
@@ -151,20 +196,20 @@
         "what": "",
         "url": ""
       },
-      "summary": "The Prompter ($XQC) is about $33k market cap, +32% 1h. The site says it is a fan coin and xQc is not involved. X posts are mostly call groups (16 authors in 2h).",
-      "sure": 0.45
+      "summary": "The Prompter ($XQC) is about $29k market cap, -9% 1h. Site says xQc is not involved. Not searched on X this run.",
+      "sure": 0.35
     },
     {
       "address": "EXA7w6WrNXXmWKy7k1MSSL1GvhkMyDUfue6P2zKhpump",
-      "people": "few",
+      "people": "unknown",
       "direction": "fading",
-      "crowd": "mixed",
+      "crowd": "unknown",
       "meme": "fresh",
       "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "'Happy Ewe Year' / Year of the Sheep posts on X around the New Year.",
-        "url": "https://x.com/Deschy1230/status/2138987925291532795"
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
       },
       "tech": {
         "claims": false,
@@ -178,62 +223,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Happy Ewe Year ($EWE) migrated about 20 min ago, about $20k market cap, -23% 1h. 9 authors in 2h, mostly stream and call promos.",
-      "sure": 0.4
-    },
-    {
-      "address": "3LCv3Hr2AwECBqTxfRFPAyHZemCvvsLgRwh3JMu9pump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "works",
-        "original": "unknown",
-        "what": "onchaingpt.fun loads a chat-style coin checker (paste a contract address, holder and wallet scans); the team posted that 37 coins were checked in the first 17 minutes. Accuracy not tested.",
-        "url": "https://onchaingpt.fun"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "OnchainGPT ($OGPT) migrated about 30 min ago, about $12k market cap, -47% 1h.",
-      "sure": 0.4
-    },
-    {
-      "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
-      "people": "unknown",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "DexScreener profile claims it airdrops supply into thousands of wallets per hour; not verified on-chain.",
-        "url": "https://x.com/sr_fart"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "self-replicating Fart is about $52k market cap, -18% 1h. Not searched on X this run.",
-      "sure": 0.35
+      "summary": "Happy Ewe Year ($EWE) is about $19k market cap, -25% 1h. Not searched on X this run.",
+      "sure": 0.3
     },
     {
       "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
@@ -259,7 +250,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "DEX is about $101k market cap, -13% 1h. Not searched on X this run.",
+      "summary": "DEX is about $77k market cap, -8% 1h. Not searched on X this run.",
       "sure": 0.35
     }
   ]
