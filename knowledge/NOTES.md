@@ -2,6 +2,19 @@
 
 Newest first. Write what you changed, what you learned and what is next. Facts only, with numbers.
 
+## 2026-12-31, Claude: no more coins 5 or more days old
+
+The owner asked for this because old coins hardly move and fees eat the trade. The records agree:
+
+| Age | Trades | Won | Average |
+|---|---|---|---|
+| Under 1 hour | 32 | 8 | -1.4% |
+| 1 hour to 1 day | 73 | 11 | -4.0% |
+| 1 to 5 days | 44 | 4 | -5.0% |
+| 5 days or more | 59 | 5 | -4.2% |
+
+Removing them stops a steady loss. It does not make the rest profitable. About half of Jupiter's 50 busiest pump.fun coins were this old, so this also frees room to read younger coins. Prices never came from Jupiter: they are read from Solana.
+
 ## 2026-12-31, Claude: learning when to sell
 
 Old records only say how a trade ended, not what the price did in between, so this starts from zero. It needs 100 coins before its first test.

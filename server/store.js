@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
+import { MAX_AGE_MS } from './config.js';
 import { linkKey, nameKey } from './history.js';
 
 export function openStore(file) {
@@ -23,15 +24,22 @@ export function openStore(file) {
     CREATE TABLE IF NOT EXISTS links(link TEXT, mint TEXT, PRIMARY KEY(link, mint));
     CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY, mint TEXT, t INTEGER, end INTEGER, k INTEGER, sell REAL, x TEXT, y TEXT);
     CREATE TABLE IF NOT EXISTS notebook(bot TEXT, k TEXT, v TEXT, expires INTEGER, at INTEGER, PRIMARY KEY(bot, k));`);
+  // Coins over the age limit are no longer traded, so what was learned from them is set aside, not deleted.
+  let setAside = 0;
+  for (const t of ['moments', 'checks']) {
+    if (db.prepare(`PRAGMA table_info(${t})`).all().some((c) => c.name === 'old')) continue;
+    db.exec(`ALTER TABLE ${t} ADD COLUMN old INTEGER DEFAULT 0`);
+    setAside += Number(db.prepare(`UPDATE ${t} SET old=1 WHERE json_extract(x,'$.age')>=?`).run(MAX_AGE_MS / 60_000).changes);
+  }
   db.prepare('DELETE FROM notebook WHERE expires<?').run(Date.now());
   db.exec('DELETE FROM checks WHERE id <= (SELECT MAX(id) FROM checks) - 200000'); // only the newest ones are studied
   const sum = 'COUNT(*) seen, COALESCE(SUM(rugged),0) rugs, COALESCE(SUM(stage=\'migrated\'),0) migrated, MAX(peak_mcap) bestPeak';
   const q = {
     moment: db.prepare('INSERT INTO moments(mint,sym,t,end,safe,x,y,said) VALUES(?,?,?,?,?,?,?,?)'),
-    check: db.prepare('INSERT INTO checks(mint,t,end,k,sell,x,y) VALUES(?,?,?,?,?,?,?)'), checks: db.prepare('SELECT mint,t,end,k,sell,x,y FROM checks ORDER BY id DESC LIMIT ?'), checkCount: db.prepare('SELECT COUNT(*) n, COUNT(DISTINCT mint) coins FROM checks'),
-    rows: db.prepare('SELECT mint,t,end,x,y,said FROM moments WHERE safe=1 ORDER BY t DESC LIMIT ?'),
-    count: db.prepare('SELECT COUNT(*) n, COUNT(DISTINCT mint) coins FROM moments WHERE safe=1'),
-    bySafe: db.prepare('SELECT mint,safe,y FROM moments WHERE t>?'),
+    check: db.prepare('INSERT INTO checks(mint,t,end,k,sell,x,y) VALUES(?,?,?,?,?,?,?)'), checks: db.prepare('SELECT mint,t,end,k,sell,x,y FROM checks WHERE old=0 ORDER BY id DESC LIMIT ?'), checkCount: db.prepare('SELECT COUNT(*) n, COUNT(DISTINCT mint) coins FROM checks WHERE old=0'),
+    rows: db.prepare('SELECT mint,t,end,x,y,said FROM moments WHERE safe=1 AND old=0 ORDER BY t DESC LIMIT ?'),
+    count: db.prepare('SELECT COUNT(*) n, COUNT(DISTINCT mint) coins FROM moments WHERE safe=1 AND old=0 AND end<=?'),
+    bySafe: db.prepare('SELECT mint,safe,y FROM moments WHERE t>? AND old=0'),
     trade: db.prepare('INSERT INTO trades(book,brain,mint,sym,icon,plan,usd,entry,exit,pct,pnl,opened,closed,why,bot,said,best) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'),
     held: db.prepare('UPDATE trades SET held=? WHERE id=?'), early: db.prepare('SELECT bot,mint,pct,held FROM trades WHERE bot IS NOT NULL AND held IS NOT NULL'),
     trades: db.prepare('SELECT * FROM trades ORDER BY id DESC LIMIT ?'),
@@ -52,7 +60,7 @@ export function openStore(file) {
     addChecks(m, list) { db.exec('BEGIN'); try { for (const c of list) q.check.run(m.mint, m.t, m.end, c.k, c.sell, JSON.stringify(c.x), JSON.stringify(c.y)); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; } },
     checks: (limit = 20_000) => q.checks.all(limit).reverse().map((r) => ({ ...r, x: JSON.parse(r.x), y: JSON.parse(r.y) })), checkCount: () => ({ ...q.checkCount.get() }),
     rows: (limit = 25_000) => q.rows.all(limit).reverse().map((r) => ({ mint: r.mint, t: r.t, end: r.end, x: JSON.parse(r.x), y: JSON.parse(r.y), said: r.said ? JSON.parse(r.said) : null })),
-    count: () => q.count.get(),
+    count: (until = Number.MAX_SAFE_INTEGER) => q.count.get(until), setAside,
     outcomes: (since = 0) => q.bySafe.all(since).map((r) => ({ mint: r.mint, safe: r.safe, y: JSON.parse(r.y) })),
     addTrade: (t) => q.trade.run(t.book, t.brain, t.mint, t.sym, t.icon ?? null, t.plan, t.usd, t.entry, t.exit, t.pct, t.pnl, t.opened, t.closed, t.why, t.bot ?? null, t.said ? JSON.stringify(t.said) : null, t.best ?? null).lastInsertRowid,
     setHeld: (id, pct) => q.held.run(pct, id), early: () => q.early.all(),

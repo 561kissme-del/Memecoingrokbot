@@ -9,13 +9,13 @@ import { openStore } from '../server/store.js';
 
 const MINT = 'FakeMint1pump';
 const always = { kind: 'idea', id: 'always', name: 'Always', plan: 'swing', when: [['age', '>', -1]], addedAt: 0 };
-function desk({ champion = always, audit = {}, chain = {}, bots = [], buzz = noBuzz, stage = 'stretch', progress = 80, sell = async (m, tokens) => tokens * 1e-6 * 0.98, store = openStore(':memory:') } = {}) {
+function desk({ champion = always, audit = {}, chain = {}, bots = [], buzz = noBuzz, stage = 'stretch', progress = 80, ageDays = 0, sell = async (m, tokens) => tokens * 1e-6 * 0.98, store = openStore(':memory:') } = {}) {
   let t = 1_800_000_000_000, hooks, l = 30;
   const added = [];
   if (champion) store.set('champion', champion);
   const feed = { start() {}, stop() {}, add: (m, mig) => added.push([m, mig]), drop() {}, setHot() {}, fast: () => false, accounts: () => 1, status: () => ({ live: true, watching: 1 }) };
   const engine = createEngine({ store, strategy: loadStrategy(new URL('../strategy', import.meta.url).pathname), crew: createCrew(bots), buzz, quote: sell, chainFacts: async (ms) => new Map(ms.map((m) => [m.mint, { mintOff: true, freezeOff: true, risky: [], devPct: 1, ...chain }])), getIdeas: () => ({ ideas: [], problems: [] }), now: () => t, makeFeed: (h) => { hooks = h; return feed; },
-    ask: async () => [{ id: WSOL, usdPrice: 100 }, { id: MINT, symbol: 'FAKE', dev: 'DEV1', holderCount: 50, liquidity: 9000, audit: { topHoldersPercentage: 20, devBalancePercentage: 1, devMints: 1, ...audit } }] });
+    ask: async () => [{ id: WSOL, usdPrice: 100 }, { id: MINT, symbol: 'FAKE', dev: 'DEV1', firstPool: { createdAt: new Date(t - ageDays * 864e5).toISOString() }, holderCount: 50, liquidity: 9000, audit: { topHoldersPercentage: 20, devBalancePercentage: 1, devMints: 1, ...audit } }] });
   const price = (p, seconds = 1) => { for (let i = 0; i < seconds; i++) { t += 1000; l += i % 2 ? -0.4 : 0.6; hooks.onPrice(MINT, t, p, l, stage === 'migrated', progress); } };
   const ready = async () => { hooks.onCreate({ mint: MINT, symbol: 'FAKE', name: 'Fake' }); if (stage === 'migrated') hooks.onMigrate({ mint: MINT }); price(1e-6, 39); price(champion ? 1e-6 : 1.05e-6); await engine.audits(); engine.readTape(); await new Promise((r) => setTimeout(r, 15)); };
   return { engine, store, price, ready, added, hooks: () => hooks };
@@ -159,4 +159,30 @@ test('a stop still works while a seller wants to hold, and followed coins leave 
 });
 test('bigger wins and losses move health more, small ones by 1', () => {
   assert.deepEqual([50, 30, 10, 3, 140, -4, -12, -30, -100, 0].map(healthStep), [5, 3, 1, 1, 14, -1, -1, -3, -10, -1]);
+});
+
+test('coins 5 or more days old are never bought or studied, even when first seen at migration', async () => {
+  for (const champion of [always, null]) for (const stage of ['stretch', 'migrated']) for (const [ageDays, n] of [[4.9, 1], [5.01, 0], [300, 0]]) {
+    const d = desk({ champion, stage, ageDays }); await d.ready(); assert.equal(d.engine.snapshot().open.length, n, `${stage} ${ageDays}`);
+    if (!n) { d.price(1e-6, 1300); assert.equal(d.store.count().n, 0); }
+  }
+});
+test('results from old coins are set aside once, and the exam stays the same distance away', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), { DatabaseSync } = await import('node:sqlite');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'grok-age-')), file = path.join(dir, 'a.db');
+  let s = openStore(file); for (let i = 0; i < 60; i++) s.addMoment({ mint: `c${i}`, sym: 'c', t: i * 10, end: i * 10 + 5, safe: true, x: { age: i % 3 ? 100 : 9000 }, y: { scalp: 1, swing: 1, runner: 1 }, said: null });
+  s.addLesson({ at: 296 }); s.set('lastLessonCoins', 30); s.set('lastRefreshCoins', 60); s.close();
+  const db = new DatabaseSync(file); db.exec('ALTER TABLE moments DROP COLUMN old; ALTER TABLE checks DROP COLUMN old'); db.close();
+  s = openStore(file); assert.equal(s.count().coins, 40); assert.equal(s.rows().length, 40); assert.equal(s.setAside, 20);
+  desk({ store: s }).engine.stop(); assert.equal(s.get('lastLessonCoins'), 20); assert.equal(s.get('lastRefreshCoins'), 30); s.close();
+  s = openStore(file); assert.equal(s.setAside, 0); assert.equal(s.count().coins, 40); s.close(); fs.rmSync(dir, { recursive: true });
+});
+
+test('the practice balance counts past practice trades once, moves with new ones, and survives a restart', async () => {
+  const store = openStore(':memory:'); store.addTrade({ book: 'practice', brain: 'x', mint: 'm', sym: 's', plan: 'swing', usd: 15, entry: 1, exit: 1, pct: -20, pnl: -3, opened: 1, closed: 2, why: 'stop' });
+  store.addTrade({ book: 'balance', brain: 'x', mint: 'm', sym: 's', plan: 'swing', usd: 15, entry: 1, exit: 1, pct: 100, pnl: 15, opened: 1, closed: 2, why: 'target' });
+  const d = desk({ champion: null, store }); await d.ready(); assert.equal(d.engine.snapshot().practiceMoney.curve.at(-1)[1], 9.97);
+  d.price(1e-6, 3); d.price(1e-9, 4); const p = d.engine.snapshot().practiceMoney.v; assert.ok(p < 9.83 && p >= 9.8199, `practice ${p}`);
+  assert.equal(d.engine.snapshot().equity, 10); d.engine.stop();
+  const again = desk({ champion: null, store }); await again.ready(); again.engine.snapshot(); assert.equal(store.get('practice').curve.length, 2);
 });

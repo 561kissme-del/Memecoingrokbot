@@ -54,10 +54,12 @@ let S = null;
 function show(s) {
   S = s;
   text($('equity'), sols(s.equity));
-  const diff = s.equity - s.start;
-  text($('change'), Math.abs(diff) < 0.0005 ? `Worth ${usd(s.equity * s.sol)}` : `${diff > 0 ? '+' : '−'}${sols(Math.abs(diff), 3)}, worth ${usd(s.equity * s.sol)}`);
-  $('change').className = `sub ${Math.abs(diff) < 0.0005 ? '' : tone(diff)}`;
-  line($('curve'), [...s.curve.map((c) => c[1]), s.equity], { color: diff < -0.0005 ? LOSS : WIN, h: 90, fill: true });
+  const moved = (id, v, start) => { const d = v - start, flat = Math.abs(d) < 0.0005; text($(id), flat ? `Worth ${usd(v * s.sol)}` : `${d > 0 ? '+' : '−'}${sols(Math.abs(d), 3)}, worth ${usd(v * s.sol)}`); $(id).className = `sub ${flat ? '' : tone(d)}`; };
+  moved('change', s.equity, s.start);
+  const p = s.practiceMoney;
+  if (p) { text($('p-equity'), sols(p.v)); moved('p-change', p.v, p.start); }
+  const own = s.balance.trades || !p, { v, start, curve } = own ? { v: s.equity, start: s.start, curve: s.curve } : p; // the line follows practice until the balance has traded
+  line($('curve'), [...curve.map((c) => c[1]), v], { color: v - start < -0.0005 ? LOSS : WIN, h: 90, fill: true });
   const b = s.brain;
   text($('standing'), s.killed ? `Buying is stopped: ${s.killed.why}. Grokbot keeps selling, watching and learning.`
     : s.problems.length ? `Needs fixing: ${s.problems[0]}`

@@ -1,7 +1,7 @@
 // The working day, at six desks: find, safety, flow, learn, buy, sell. Every event sent to the screen really happened.
 // Grokbot's own mini bots sit at these desks. They live in /bots and are run by crew.js.
 import { Worker } from 'node:worker_threads';
-import { BOOK, COST, FEED, LEARN, MOMENT, PLANS, PLAN_IDS } from './config.js';
+import { BOOK, COST, FEED, LEARN, MAX_AGE_MS, MOMENT, PLANS, PLAN_IDS } from './config.js';
 import { BUZZ, noBuzz } from './buzz.js';
 import { createCrew, earlyOf, recordOf } from './crew.js';
 import { follow } from './history.js';
@@ -36,6 +36,10 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   const open = []; // balance and practice trades; the balance ones survive a restart
   const shadows = []; // what a coin would have made if a mini bot had not sold it early
   let studyAfter = 0, lastLessonCoins = store.get('lastLessonCoins', 0), lastRefreshCoins = store.get('lastRefreshCoins', lastLessonCoins);
+  if (store.setAside) { // old coins just left the count, so the markers move with it: the exam stays 60 new coins apart, and it relearns without them now
+    lastLessonCoins = store.count(store.lessons(1)[0]?.at ?? 0).coins; lastRefreshCoins = store.count().coins - LEARN.refreshCoins;
+    store.set('lastLessonCoins', lastLessonCoins); store.set('lastRefreshCoins', lastRefreshCoins);
+  }
   let seller = store.get('seller', { active: null, candidate: null, last: null }), sellerCoins = store.checkCount().coins; // learns when to sell early
   const timers = [];
 
@@ -63,7 +67,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const t = now();
     for (const c of coins.values()) {
       const quiet = t - c.activeAt, l = c.s.at(-1)?.l ?? 0;
-      if ((quiet > 60_000 && l < 1.5) || quiet > 240_000 || (!c.s.length && t - c.firstAt > 60_000)) forget(c);
+      if (tooOld(c) || (quiet > 60_000 && l < 1.5) || quiet > 240_000 || (!c.s.length && t - c.firstAt > 60_000)) forget(c);
     }
     let over = feed.accounts() - FEED.maxAccounts;
     if (over > 0) for (const c of [...coins.values()].sort((a, b) => a.activeAt - b.activeAt)) { if (over <= 0) break; if (forget(c)) over -= c.migrated ? 2 : 1; }
@@ -151,7 +155,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     if (!sol.usd) return;
     for (const c of coins.values()) {
       if (!c.s.length || c.guard.state === 'waiting' || c.lost || t - (c.seenAt || 0) > 4000 || t - c.lastMoment < MOMENT.gapMs || t - c.firstAt < MOMENT.minAgeMs) continue;
-      if (stage(c) === 'new') continue; // the owner wants only Final Stretch and Migrated coins, so there is nothing to learn from the rest
+      if (!mayTrade(c)) continue;
       const last = c.s.at(-1);
       if (last.p * 1e9 * sol.usd < MOMENT.minMcap || flows(c.s, t - 30_000, t).n < MOMENT.minActive30) continue;
       c.lastMoment = t;
@@ -183,6 +187,10 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const t = now();
     c.moments.push({ t, x, safe, said, y: {}, sims: Object.fromEntries(PLAN_IDS.map((k) => [k, openSim(PLANS[k], t, BOOK.practiceSol * sol.usd)])) });
   }
+  const tooOld = (c) => now() - c.bornAt >= MAX_AGE_MS;
+  const bornOf = (a) => Date.parse(a.firstPool?.createdAt) || null;
+  /** The owner wants only Final Stretch and Migrated coins under 5 days old, so nothing else is bought or studied. */
+  const mayTrade = (c) => stage(c) !== 'new' && !tooOld(c);
   const stage = (c) => (c.migrated ? 'migrated' : (c.progress ?? 0) >= stretchFrom ? 'stretch' : 'new');
   const inputFor = (c, x, trade = null) => ({
     coin: { mint: c.mint, sym: c.sym, name: c.name, stage: stage(c), progress: c.migrated ? 100 : c.progress ?? null, ageMinutes: (now() - c.bornAt) / 60_000, links: c.audit?.links || {} },
@@ -192,6 +200,17 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
   });
 
   // ---- trader
+  // A running total of practice trades, for the owner to watch. It never decides anything and never touches the balance.
+  let practice = store.get('practice');
+  function practiceBook() {
+    if (!practice && sol.usd > 0) { // the first time, count every practice trade so far. Their SOL price was not saved, so today's is used
+      let v = BOOK.practiceStart; const curve = [];
+      for (const t of store.trades(1e6).reverse()) if (t.book === 'practice') curve.push([t.closed, round(v += t.pnl / sol.usd, 4)]);
+      practice = { v, curve: curve.slice(-2000) }; store.set('practice', practice);
+    }
+    return practice;
+  }
+  const practiceWorth = () => practiceBook() && practice.v + open.filter((o) => o.book === 'practice').reduce((a, o) => a + (o.sol * worth(o)) / 100, 0);
   const worth = (o) => { const c = coins.get(o.mint), p = c?.s.at(-1); return p ? netPct(o.sim, p.p, depth(c, p.l), c.migrated) : 0; };
   const real = () => open.filter((o) => o.book === 'balance');
   const equity = () => book.cash + real().reduce((a, o) => a + o.sol * (1 + worth(o) / 100), 0);
@@ -227,7 +246,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     try { const out = await quote(c.mint, size / c.s.at(-1).p); return out !== null && out >= size * 0.85; } catch { return false; } finally { c.buying = false; }
   }
   function buy(c, plan, which, size, brain) {
-    if (stage(c) === 'new') return; // may have slipped back while the bots were thinking
+    if (!mayTrade(c)) return; // may have slipped back while the bots were thinking
     if (which === 'balance') { book.cash -= size; remember(book, c.mint, now()); }
     open.push({ mint: c.mint, migrated: c.migrated, sym: c.sym, icon: c.icon, book: which, sol: size, brain, said: c.reports ? Object.fromEntries(Object.entries(c.reports).map(([id, r]) => [id, { verdict: r.verdict, score: r.score }])) : null, planId: plan, sim: openSim(PLANS[plan], now(), size * sol.usd) });
     say('buy', 'buy', c, `${which === 'balance' ? 'Buying' : 'Practice buy:'} ${c.sym} with ${size.toFixed(3)} SOL, plan ${PLANS[plan].name}`, { book: which, sol: round(size, 3), plan });
@@ -254,6 +273,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     open.splice(open.indexOf(o), 1);
     const pnl = (o.sol * done.pct) / 100;
     if (o.book === 'balance') { book.cash += o.sol + pnl; remember(book, o.mint, now(), done.why === 'stop'); book.curve.push([now(), round(equity(), 4)]); if (book.curve.length > 2000) book.curve.splice(1, 1); }
+    else if (practiceBook()) { practice.v += pnl; practice.curve.push([now(), round(practice.v, 4)]); if (practice.curve.length > 2000) practice.curve.shift(); store.set('practice', practice); }
     const win = done.pct > 0; health.last = healthStep(done.pct); health.v = Math.max(0, Math.min(100, health.v + health.last)); health[win ? 'won' : 'lost']++; store.set('health', health);
     const id = store.addTrade({ book: o.book, brain: o.brain, mint: o.mint, sym: c.sym, icon: c.icon, plan: o.planId, usd: o.sol * sol.usd, entry: o.sim.entry, exit: done.exit, pct: done.pct, pnl: pnl * sol.usd, opened: o.sim.openedAt, closed: done.closedAt, why: done.why, bot: done.why === 'bot' ? o.by : null, said: o.said, best: round((o.sim.peak / o.sim.entry - 1) * 100, 2) });
     practised.set(o.mint, { t: now(), stop: done.why === 'stop' });
@@ -331,6 +351,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
       const c = coins.get(a.id);
       if (!c) continue;
       if (typeof a.dev === 'string') c.dev = a.dev;
+      if (bornOf(a)) c.bornAt = Math.min(c.bornAt, bornOf(a)); // a coin first seen when it migrates can be much older than that
       const first = c.guard.state === 'waiting';
       c.audit = readAudit(a, chain.get(c.mint) || null);
       c.guard = guard(c.audit, limits);
@@ -349,9 +370,11 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     for (const p of pools) {
       const a = p.baseAsset;
       if (!a?.id || coins.has(a.id) || p.quoteAsset !== WSOL || a.launchpad !== 'pump.fun' || feed.accounts() > FEED.maxAccounts - 40) continue;
+      const bornAt = bornOf(a) || Date.parse(p.createdAt) || now();
+      if (now() - bornAt >= MAX_AGE_MS) continue; // leaves room to read younger coins more often
       const migrated = p.type === 'pumpfun-amm';
       if (!migrated && p.dex !== 'pump.fun') continue;
-      track(a.id, { sym: String(a.symbol || '?').slice(0, 16), name: String(a.name || '').slice(0, 48), bornAt: Date.parse(a.firstPool?.createdAt || p.createdAt) || now() }, migrated);
+      track(a.id, { sym: String(a.symbol || '?').slice(0, 16), name: String(a.name || '').slice(0, 48), bornAt }, migrated);
     }
   }
 
@@ -362,7 +385,9 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     for (const [key, migrated] of [['aboutToGraduate', false], ['graduated', true]]) for (const p of (data[key]?.pools || []).slice(0, 30)) {
       const a = p.baseAsset;
       if (!a?.id || coins.has(a.id) || a.launchpad !== 'pump.fun' || feed.accounts() > FEED.maxAccounts - 20) continue;
-      track(a.id, { sym: String(a.symbol || '?').slice(0, 16), name: String(a.name || '').slice(0, 48), bornAt: Date.parse(a.firstPool?.createdAt || p.createdAt) || now() }, migrated);
+      const bornAt = bornOf(a) || Date.parse(p.createdAt) || now();
+      if (now() - bornAt >= MAX_AGE_MS) continue; // leaves room to read younger coins more often
+      track(a.id, { sym: String(a.symbol || '?').slice(0, 16), name: String(a.name || '').slice(0, 48), bornAt }, migrated);
     }
   }
 
@@ -427,6 +452,7 @@ export function createEngine({ store, getIdeas, onLesson = () => {}, now = () =>
     const active = list.filter((c) => c.guard.state === 'safe').map((c) => ({ c, v: flows(c.s, t - 60_000, t) })).sort((a, b) => b.v.buy + b.v.sell - a.v.buy - a.v.sell);
     return {
       t, killed: book.killed, strategy: strategy.version, sol: round(sol.usd), start, equity: round(equity(), 4), cash: round(book.cash, 4), curve: book.curve.slice(-240),
+      practiceMoney: practiceBook() ? { v: round(practiceWorth(), 4), start: BOOK.practiceStart, curve: practice.curve.slice(-240) } : null,
       feed: { live: f.live, launches: f.launches, watching: f.watching, streaming: f.streaming, cycleMs: f.cycleMs, pollMs: f.pollMs, error: f.error || status.audits || null },
       health: { ...health }, count: { ...count }, studying, problems: [...strategy.problems, ...crew.problems, ...ideaProblems],
       trials: ideas.map((i) => ({ id: i.id, name: i.name, author: i.author, ...(slowParts().brain.ideas.find((e) => e.name === i.name) || {}) })),

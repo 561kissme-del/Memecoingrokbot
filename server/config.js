@@ -29,9 +29,10 @@ export const PLANS = {
 };
 export const PLAN_IDS = Object.keys(PLANS);
 
+export const MAX_AGE_MS = 5 * 86_400_000; // the owner's rule: coins this old hardly move, so fees eat the trade
 export const MOMENT = { minAgeMs: 20_000, minMcap: 4000, minActive30: 4, gapMs: 60_000, maxPerCoin: 8 };
 
-export const BOOK = { startSol: 10, practiceSol: 0.15, practiceOpen: 4, practiceGapMs: 20_000 }; // limits for the balance come from strategy/
+export const BOOK = { startSol: 10, practiceStart: 10, practiceSol: 0.15, practiceOpen: 4, practiceGapMs: 20_000 }; // limits for the balance come from strategy/
 
 export const LEARN = { firstCoins: 120, everyCoins: 60, refreshCoins: 10, minPickCoins: 20, second: { coins: 40, z: 1.96, giveUpAfter: 600 }, proofTrades: 100, demoteAfter: 20, demoteBelow: -3 };
 

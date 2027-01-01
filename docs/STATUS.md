@@ -24,6 +24,8 @@ A dependency-free Node bot runs with `npm start` (or `npm run dev`) on localhost
 - Buzz and Meta (`server/buzz.js`), off until the owner adds `XAI_API_KEY` to `.env`. Buzz asks Grok who is talking about a coin, what news drives it, and whether its tech is real. Meta compares every coin with a market-wide trend list, refreshed every 4 hours.
 - Health: starts at 100%, and every finished trade moves it by 1 point per 10% won or lost, at least 1, practice included. Only for show, it never decides a trade.
 - Only Final Stretch (55% bonding or more) and Migrated coins are traded and studied, by the owner's choice. New Pairs are shown, not traded.
+- The Desk shows a practice balance: 10 SOL plus every practice trade so far. Trades from before it was added use today's SOL price, because theirs was not saved. Only for show.
+- Coins 5 or more days old are never bought, studied or watched, also by the owner's choice (`MAX_AGE_MS` in `server/config.js`). Results already saved from them are set aside (`old=1`), not deleted.
 - Trading costs follow pump.fun's official fee table, plus room for slippage, network fees and price impact. Practice uses 0.15 SOL a trade, the same as the balance would.
 - Every loss gets a plain reason (`server/losses.js`), on the Bots screen and in `knowledge/REPORT.md`.
 - The learner decides practice trades by itself: it relearns every 10 coins and only buys when it expects a profit. The two hand-written ideas are gone.

@@ -1,26 +1,26 @@
 # What Grokbot knows right now
 
-Written by the bot itself on 2026-12-31 21:56 UTC. Do not edit: it is overwritten after every lesson.
+Written by the bot itself on 2027-01-01 04:33 UTC. Do not edit: it is overwritten after every lesson.
 All money is pretend. Results are per coin, after fees, slippage and a 1 second delay each way.
 
 ## Where it stands
 
 - **Trading the balance:** nobody yet. No strategy has passed both exams, so the balance waits.
 - **Balance:** 10.000 SOL, strategy v1
-- **Studied:** 636 moments on 120 safe coins
-- **Coin flip** (buying every safe moment, last 24 h): -13.0% a coin over 119 coins
-- **Coins the Guard refused** would have made -19.7% over 271 coins
-- **Practice trades:** 160, -5.9% a coin
+- **Studied:** 2050 moments on 348 safe coins
+- **Coin flip** (buying every safe moment, last 24 h): -12.8% a coin over 348 coins
+- **Coins the Guard refused** would have made -17.1% over 644 coins
+- **Practice trades:** 160, -3.2% a coin
 
 ## Last lesson
 
-120 coins studied. The exam used the newest 30 coins, which the model never saw.
+300 coins studied. The exam used the newest 75 coins, which the model never saw.
 
 | Strategy | By | Coins bought | Won | Per coin | Without its best | Coin flip | Passed |
 |---|---|---|---|---|---|---|---|
-| Learned model | the learner | 27 | 26% | -2.5% | -4.0% | -5.2% | no |
-| Dip and turn | Claude | 11 | 31% | +8.8% | -1.7% | -13.3% | no |
-| Fresh migration with buyers | Claude | 12 | 18% | -22.2% | -25.1% | -13.3% | no |
+| Learned model | the learner | 16 | 23% | -9.9% | -11.8% | -8.7% | no |
+
+Between exams it relearns every 10 coins, ungraded. Practice follows the newest version, and only when it expects a profit after fees.
 
 First exam: at least 20 coins, a profit even without its best coin, better than the coin flip, and about 90% certain to be above zero.
 Second exam: the same on 40 coins that appeared after the first pass, judged once, and about 97.5% certain. Only then may it trade the balance.
@@ -28,14 +28,32 @@ Second exam: the same on 40 coins that appeared after the first pass, judged onc
 
 ## What the model looks at most
 
-- Coin age (minutes) (`age`): 42%
-- Market cap (USD) (`mcap`): 13%
-- Move in 30 s (%) (`ret30`): 13%
-- Above its low (%) (`fromLow`): 8%
-- SOL sold in 30 s (`sell30`): 4%
-- Coins by this creator (`devMints`): 3%
-- Busy seconds in 30 s (`active30`): 3%
-- Holders (`holders`): 2%
+- Biggest trade share (`bigTrade`): 27%
+- Bots hold (%) (`botPct`): 15%
+- Coin age (minutes) (`age`): 11%
+- Coins by this creator (`devMints`): 7%
+- Top holders (%) (`topPct`): 7%
+- Above its low (%) (`fromLow`): 4%
+- bot:SCAN (`bot:SCAN`): 4%
+- Price wobble (`wobble`): 3%
+
+## Why trades lose
+
+Before fees and slippage +0.2% a coin, after them -4.7%. 183 of 213 trades lost.
+
+| Reason | Trades | Per coin | Share of all losses |
+|---|---|---|---|
+| Hardly moved, so the fees ate it | 88 | -6.1% | 36% |
+| Crashed | 14 | -29.0% | 27% |
+| Slid down slowly | 30 | -12.3% | 25% |
+| Went up, but less than the fees | 48 | -3.4% | 11% |
+| Was up enough to win, then fell back | 3 | -7.8% | 2% |
+
+## Learning when to sell
+
+Not good enough yet, so it is not used. It can only sell earlier than the plan.
+
+Last test, 49 unseen coins: selling its way -3.5% a coin, holding -13.9%, selling everything at one fixed time -3.1%.
 
 ## Grokbot's mini bots
 
@@ -43,23 +61,24 @@ Average result per coin after each verdict, kindest first, with the number of co
 
 | Bot | Desk | Reports | Errors | Vetoes | What its verdicts were followed by | Verdict on the bot |
 |---|---|---|---|---|---|---|
-| Brain (`BRAIN`) | learn | 300 | 0 | 0 | BUY -7.4% (35), SKIP +8.9% (8) | too early |
-| Exit (`EXIT`) | sell | 3169 | 0 | 0 | HOLD -8.5% (62) | always says the same |
-| Flow (`FLOW`) | flow | 833 | 0 | 0 | STRONG -2.5% (25), NEUTRAL -7.7% (50), WEAK -7.4% (52) | no clear difference yet |
-| Narrative (`NARRATIVE`) | flow | 833 | 0 | 0 | HOT -14.7% (11), MODERATE -7.0% (45), WEAK -9.3% (7) | too early |
-| Rug (`RUG`) | safety | 833 | 0 | 66 | PASS -2.5% (12), CAUTION -11.5% (48), BLOCK +8.9% (8) | too early |
-| Scan (`SCAN`) | find | 833 | 0 | 0 | CANDIDATE -11.0% (33), WATCH -2.0% (40), IGNORE +6.7% (9) | no clear difference yet |
-| Size (`SIZE`) | buy | 833 | 0 | 0 | SIZE_OK -8.7% (47), REDUCE -5.8% (37) | no clear difference yet |
-| Trend (`TREND`) | flow | 833 | 0 | 0 | QUIET -8.5% (62) | always says the same |
-| Buzz (`BUZZ`) | flow | 0 | 0 | 0 | - | too early |
-| Meta (`META`) | flow | 0 | 0 | 0 | - | too early |
+| Brain (`BRAIN`) | learn | 2612 | 0 | 0 | BUY -10.0% (162), SKIP -9.4% (68) | no clear difference yet |
+| Exit (`EXIT`) | sell | 9273 | 0 | 0 | HOLD -11.8% (297) | always says the same |
+| Flow (`FLOW`) | flow | 7254 | 0 | 0 | STRONG -8.5% (142), NEUTRAL -11.9% (260), WEAK -6.7% (194) | no clear difference yet |
+| Memory (`MEMORY`) | safety | 7254 | 0 | 114 | PASS -14.8% (36), UNKNOWN -10.1% (163), CAUTION -8.5% (34), BLOCK -12.0% (14) | no clear difference yet |
+| Narrative (`NARRATIVE`) | flow | 7254 | 0 | 0 | HOT -14.7% (51), MODERATE -11.6% (213), WEAK -8.2% (44) | no clear difference yet |
+| Rug (`RUG`) | safety | 7254 | 0 | 571 | PASS -3.8% (78), CAUTION -13.3% (217), BLOCK -9.3% (65) | no clear difference yet |
+| Scan (`SCAN`) | find | 7254 | 0 | 0 | CANDIDATE -15.2% (188), WATCH -5.8% (205), IGNORE -5.2% (45) | works backwards |
+| Size (`SIZE`) | buy | 7254 | 0 | 0 | SIZE_OK -8.6% (190), REDUCE -11.5% (231) | no clear difference yet |
+| Trend (`TREND`) | flow | 7254 | 0 | 0 | TRENDING +13.1% (1), EMERGING -7.7% (8), QUIET -11.7% (295) | too early |
+| Buzz (`BUZZ`) | flow | 174 | 0 | 16 | SOME -15.0% (2), QUIET -14.1% (1) | too early |
+| Meta (`META`) | flow | 7244 | 0 | 0 | RISING -16.3% (3), PEAKING -5.5% (19), NO_TREND -11.1% (230), FADING -20.8% (9) | too early |
 
-**Exit's early sales:** -6.9% a coin, against -8.1% if held to the plan (31 coins). Not certain yet.
+**Exit's early sales:** -6.2% a coin, against -9.7% if held to the plan (42 coins). Not certain yet.
 
 ## Memory
 
-- 846 coins from 372 creators, 58 of them seen more than once
-- 77 coins crashed 70% or more inside two minutes, 135 migrated
+- 6566 coins from 1630 creators, 289 of them seen more than once
+- 697 coins crashed 70% or more inside two minutes, 413 migrated
 
 ## Exits it can choose
 

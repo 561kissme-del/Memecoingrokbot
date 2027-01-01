@@ -20,9 +20,10 @@
 <main id="desk" role="tabpanel" aria-labelledby="t-desk">
   <section class="hero panel" aria-label="Balance">
     <div class="money"><span class="label">Balance</span><strong id="equity">10.00 SOL</strong><span id="change" class="sub"></span></div>
+    <div class="money practice" title="What 10 SOL would be worth after every practice trade so far. It never touches the real balance."><span class="label">Practice balance</span><strong id="p-equity">-</strong><span id="p-change" class="sub"></span></div>
     <div class="curve"><svg id="curve" preserveAspectRatio="none" viewBox="0 0 600 90" aria-hidden="true"></svg><p id="standing"></p></div>
     <dl id="facts">
-      <div title="Practice buys never touch the balance"><dt>Practice</dt><dd id="f-practice">-</dd></div>
+      <div title="Practice buys never touch the balance"><dt>Practice trades</dt><dd id="f-practice">-</dd></div>
       <div title="What you would get by buying every safe coin at the same moments"><dt>Coin flip</dt><dd id="f-flip">-</dd></div>
       <div title="What the coins the Guard refused would have made"><dt>Refused coins</dt><dd id="f-refused">-</dd></div>
     </dl>
