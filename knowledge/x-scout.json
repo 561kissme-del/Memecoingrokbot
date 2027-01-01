@@ -1,40 +1,39 @@
 {
-  "at": "2027-01-01T18:03:01Z",
+  "at": "2027-01-01T18:35:51Z",
   "topics": [
     {
-      "name": "AI agent / artificial-life project coins",
-      "words": [
-        "paradigm",
-        "agent sdk",
-        "raising we",
-        "artificial life"
-      ],
-      "stage": "rising",
-      "why": "Two new coins tied to AI projects migrated in the last hour: Paradigm (an AI-agent SDK site, doing a live stream) and WE. (an 'artificial child raised by the internet' site).",
-      "url": "https://x.com/Shiwyy_/status/2139059327273156878"
-    },
-    {
-      "name": "Kermit the Frog",
-      "words": [
-        "kermit",
-        "kermit the frog",
-        "kermit og"
-      ],
-      "stage": "rising",
-      "why": "The Kermit coin is up about 75% in the last hour; the @KermitOG_ account is getting many replies.",
-      "url": "https://x.com/notorious6785/status/2139058491201356085"
-    },
-    {
-      "name": "Grok 5 / Elon AI-gaming coins",
+      "name": "Grok 5 builds games (Quake 3, DIABLO, Grok Games Studio)",
       "words": [
         "grok 5",
         "grok5",
-        "diablo by grok5",
-        "grok games"
+        "quake 3",
+        "grok games",
+        "diablo by grok5"
+      ],
+      "stage": "rising",
+      "why": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC, about 522k views). Grok Games Studio is up about 79% in the last hour and a Quake 3 coin launched.",
+      "url": "https://x.com/elonmusk/status/2139026951977181423"
+    },
+    {
+      "name": "SX3 protocol",
+      "words": [
+        "sx3",
+        "sx3 protocol"
+      ],
+      "stage": "rising",
+      "why": "New coin up about 450% in its first 30 min, with call-group posts and scam accusations.",
+      "url": "https://x.com/Vichi_0000/status/2139063677948985564"
+    },
+    {
+      "name": "PivotCoin in-game billboard",
+      "words": [
+        "pivot",
+        "pivotcoin",
+        "pivotmaxx"
       ],
       "stage": "peaking",
-      "why": "DIABLO is listed as a top coin of the day but is down about 16% in the last hour; Grok Games Studio is flat near its high.",
-      "url": "https://x.com/newtokenmarket/status/2139059144128962570"
+      "why": "A post says a game builder shilled the coin on an in-game billboard; the coin is down about 37% in the last hour.",
+      "url": "https://x.com/javierthedev/status/2139064448220340266"
     },
     {
       "name": "Opium Bird",
@@ -42,9 +41,9 @@
         "opium bird",
         "opiumbird"
       ],
-      "stage": "peaking",
-      "why": "The Opiumbird coin is flat after doubling last hour; no new posts found after about 17:34 UTC.",
-      "url": "https://x.com/officialvyraa/status/2139052729142223332"
+      "stage": "fading",
+      "why": "Opiumbird is down about 18% in the last hour with 3 posts in the last 30 min.",
+      "url": "https://x.com/Sol_Ficra/status/2139064585839858058"
     },
     {
       "name": "Self-replicating / SIR Replicator coins",
@@ -54,15 +53,96 @@
         "margaret"
       ],
       "stage": "fading",
-      "why": "margaret had no posts in the last 30 min; self-replicating Fart is the exception, up about 30% with a new CoinMoon listing.",
-      "url": "https://x.com/coinmoonapp/status/2139059060628685304"
+      "why": "margaret keeps sliding and self-replicating Fart is flat.",
+      "url": "https://x.com/Noblesol47/status/2139064344323190833"
     }
   ],
   "coins": [
     {
-      "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
+      "address": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
       "people": "some",
-      "direction": "steady",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC). It does not mention Grok Games Studio.",
+        "url": "https://x.com/elonmusk/status/2139026951977181423"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site says Grok builds and runs games paid by trading fees and says it is not connected to xAI or SpaceX. A post says its launchpad's first game coin is only around $3k. Not tested.",
+        "url": "https://x.com/PoofLabsSolGpt/status/2139065063486984267"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Grok Games Studio is about $417k market cap, +79% 1h, about $192k 1h volume, about 14h old. 6 posts in the last 30 min.",
+      "sure": 0.55
+    },
+    {
+      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk replied '😂' to @DiabloGrok5sol at 15:47 UTC (about 3h ago).",
+        "url": "https://x.com/elonmusk/status/2139025746420957625"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site presents a browser game said to be made by Grok 5; replies give feedback on the game. Not tested here.",
+        "url": "https://diablogrok5.com"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "DIABLO by Grok5 is about $466k market cap, -14% 1h, about $146k 1h volume, about 6h old. 25 posts in about 14 min but only 11 authors, mostly replies under @DiabloGrok5sol.",
+      "sure": 0.55
+    },
+    {
+      "address": "E4LGPw8ARkeBbcbtT4u25JjGtsWsn1BWcMbMkHFJpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "A promo reply claims 3x SOL exposure, dual staking rewards and a $100K emergency reserve; no product page found or tested.",
+        "url": "https://x.com/Vichi_0000/status/2139063677948985564"
+      },
+      "warning": {
+        "kind": "scam_reports",
+        "what": "One post calls it 'a bundled scam, don't buy, stay away'; a risk bot flags one holder with 50% of supply (this may be the pool). Unverified.",
+        "url": "https://x.com/badattrading_/status/2139062513140654569"
+      },
+      "summary": "SX3protocol migrated about 30 min ago and is about $143k market cap, +453% 1h, about $93k 1h volume. 12 authors in 15 posts, mostly call groups.",
+      "sure": 0.45
+    },
+    {
+      "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
+      "people": "few",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "known",
       "catalyst": {
@@ -83,94 +163,40 @@
         "what": "",
         "url": ""
       },
-      "summary": "Opiumbird is about $238k market cap, +4% 1h, about $193k 1h volume, about 6.5h old. Posts stopped after about 17:34 UTC; a wallet tracker says 3 KOL wallets bought near $52k.",
+      "summary": "Opiumbird is about $222k market cap, -18% 1h, about $81k 1h volume, about 7h old. Only 3 posts in the last 30 min, mostly Telegram promos.",
       "sure": 0.5
     },
     {
-      "address": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site says Grok builds and runs games paid by trading fees and says it is not connected to xAI or SpaceX. Not tested.",
-        "url": "https://grokgames.studio/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Grok Games Studio is about $316k market cap, +5% 1h, about $171k 1h volume, about 13h old. 12 posts in the last 30 min, almost all call-group profit posts.",
-      "sure": 0.55
-    },
-    {
-      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
-      "people": "some",
+      "address": "GqfKcCqbKLZ9mMw5iqLMXT8UkjNQp4oSHixAZv5kpump",
+      "people": "few",
       "direction": "fading",
       "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
-        "kind": "big_account",
-        "stage": "fresh",
-        "what": "Elon Musk replied '😂' to @DiabloGrok5sol at 15:47 UTC (about 2h ago).",
-        "url": "https://x.com/elonmusk/status/2139025746420957625"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site presents a browser game said to be made by Grok 5. Not tested here.",
-        "url": "https://diablogrok5.com"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "DIABLO by Grok5 is about $473k market cap, -16% 1h, about $125k 1h volume, about 5.5h old. 25 posts in about 16 min, mostly replies under @DiabloGrok5sol and Elon.",
-      "sure": 0.55
-    },
-    {
-      "address": "Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
         "kind": "none",
         "stage": "none",
         "what": "",
         "url": ""
       },
       "tech": {
-        "claims": true,
-        "state": "unproven",
+        "claims": false,
+        "state": "unknown",
         "original": "unknown",
-        "what": "Site describes an AI-agent SDK (delegated tool permissions, shared budgets) with a console and demo link; not tested. Viewers of its live stream complain it is laggy.",
-        "url": "https://paradigm.market/"
-      },
-      "warning": {
-        "kind": "none",
         "what": "",
         "url": ""
       },
-      "summary": "Paradigm migrated about 25 min ago and is about $43k market cap, +72% 1h, about $125k 1h volume. 25 posts in about 13 min from 18 authors, mostly live-stream replies and call posts.",
-      "sure": 0.45
+      "warning": {
+        "kind": "scam_reports",
+        "what": "A scan account says bundlers took 60.6% of supply at migration and the bot rate is 59%. Unverified.",
+        "url": "https://x.com/SolTokenScan/status/2139061645527921070"
+      },
+      "summary": "PivotCoin is about $29k market cap, -37% 1h, about $79k 1h volume, under 1h old. A post says a game builder put the coin's site on an in-game billboard (claim not checked).",
+      "sure": 0.4
     },
     {
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
       "people": "some",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
@@ -191,8 +217,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "self-replicating Fart is about $198k market cap, +30% 1h, about $54k 1h volume, about 8h old. 23 authors in 25 posts; a CoinMoon listing post says it is #5 trending on SOL.",
-      "sure": 0.55
+      "summary": "self-replicating Fart is about $178k market cap, -1% 1h, about $52k 1h volume, about 9h old. 14 posts in the last 30 min, including @Fart0nyou posts and calls.",
+      "sure": 0.5
     },
     {
       "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
@@ -218,20 +244,20 @@
         "what": "",
         "url": ""
       },
-      "summary": "margaret is about $155k market cap, -9% 1h, about $45k 1h volume, about 12h old. No posts found in the last 30 min.",
+      "summary": "margaret is about $115k market cap, -14% 1h, about $32k 1h volume, about 12h old. Only 2 posts in the last 30 min.",
       "sure": 0.5
     },
     {
-      "address": "F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW",
+      "address": "GJK5PQrm8N2nuLJgQTS9ovezKvd2YNRLZKEvD974pump",
       "people": "some",
       "direction": "growing",
-      "crowd": "spam",
-      "meme": "known",
+      "crowd": "mixed",
+      "meme": "fresh",
       "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk reposted 'Grok 5 remastered Quake 3 in the browser' at 15:52 UTC (about 522k views); this coin's DexScreener page links that post. It does not name any coin.",
+        "url": "https://x.com/elonmusk/status/2139026951977181423"
       },
       "tech": {
         "claims": false,
@@ -245,35 +271,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Kermit the Frog is about $56k market cap, +75% 1h, about $39k 1h volume, about 2h old. 17 posts in the last 30 min, mostly collab spam and replies under @KermitOG_.",
+      "summary": "Quake 3 has a new pumpswap pair and is about $54k market cap, +116% 1h, about $28k 1h volume. 22 authors in 25 posts since 16:00 UTC, mix of calls and people talking about the browser remaster.",
       "sure": 0.5
-    },
-    {
-      "address": "HK2zCVerpqdraED3nJaNu2MzbdwqggcAcrb57d1Ypump",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site describes an 'artificial child raised by the internet' that visitors teach one lesson at a time; live status needs JavaScript, not tested.",
-        "url": "https://raisingwe.science/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "WE. migrated about 30 min ago and is about $23k market cap, -11% 1h, about $34k 1h volume. 14 authors in 25 posts, mostly call groups and collab spam under @raisingwe.",
-      "sure": 0.45
     }
   ]
 }
