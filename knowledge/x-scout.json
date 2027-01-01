@@ -1,14 +1,15 @@
 {
-  "at": "2027-01-01T02:07:53Z",
+  "at": "2027-01-01T02:32:55Z",
   "topics": [
     {
-      "name": "SHARKI shark meme",
+      "name": "Grok 5 SF racing game",
       "words": [
-        "sharki"
+        "sf racing",
+        "grok 5"
       ],
       "stage": "rising",
-      "why": "X News (00:40 UTC): the Pump.fun ecosystem account amplified a trader's SHARKI callout, and users are calling 2027 'the year of the sharki'.",
-      "url": "https://x.com/i/trending/2138381148468478128"
+      "why": "Elon Musk quoted Ethan Reid's Grok 5 'racing through all of SF' game at 00:16 UTC ('banger game potential', about 10.7k likes, 1.1M views); a pump.fun coin named SF RACING launched after it.",
+      "url": "https://x.com/i/status/2138791546082505005"
     },
     {
       "name": "CATOSHI bought by White Whale",
@@ -17,52 +18,80 @@
         "satrush"
       ],
       "stage": "peaking",
-      "why": "X News (00:09 UTC): the trader White Whale made his first memecoin purchase, CATOSHI, tied to Solana's SatRush game; the price kept rising (about +640% over 24h) but no new X posts by address in the last 3 hours.",
+      "why": "X News (00:09 UTC): trader White Whale's first memecoin buy was CATOSHI, tied to Solana's SatRush game; price still up about 21% in the last hour, X posts continue at a slower pace.",
       "url": "https://x.com/i/trending/2138788238907379943"
     },
     {
-      "name": "Yearly number post coin",
+      "name": "SHARKI shark meme",
       "words": [
-        "one number every year",
-        "numberyear"
+        "sharki"
       ],
       "stage": "peaking",
-      "why": "A coin named after an X account that posts one number each year is being promoted ahead of that account's expected 2027 post.",
-      "url": "https://x.com/0xDayveed/status/2138773515797156093"
+      "why": "X News story (00:40 UTC) about the Pump.fun ecosystem account amplifying a SHARKI callout is still listed among memecoin stories at 02:30 UTC.",
+      "url": "https://x.com/i/trending/2138381148468478128"
     },
     {
-      "name": "New Year dog memes",
+      "name": "Grok 5 beta",
       "words": [
-        "shib",
-        "baby doge"
+        "grok 5",
+        "grok inu"
       ],
-      "stage": "peaking",
-      "why": "X News (00:56 UTC): crypto communities opened 2027 with dog-themed memes and greetings, e.g. SHIB and Baby Doge accounts.",
-      "url": "https://x.com/i/trending/2138068923765633321"
+      "stage": "rising",
+      "why": "X News (23:02 UTC): SpaceXAI released Grok 5 beta benchmarks; Grok-named pump.fun coins (e.g. Grok Inu) launched in the last hour.",
+      "url": "https://x.com/i/trending/2138770941127610880"
     },
     {
       "name": "New Year 2027 coins",
       "words": [
         "2027",
-        "new year"
+        "new year",
+        "resolution",
+        "fireworks"
       ],
       "stage": "fading",
-      "why": "Most New Year themed pump.fun coins checked tonight fell sharply after launch.",
-      "url": "https://x.com/SolTokenScan/status/2138788173425631607"
+      "why": "DexScreener: New Year themed pump.fun coins (2027, Fireworks, Resolution, First Coin to 10M in 2027) are down 88-95% over 24h.",
+      "url": "https://api.dexscreener.com/token-profiles/latest/v1"
     }
   ],
   "coins": [
     {
-      "address": "HrZh7koZFedTSHng4bVmhULwejpmVdSKUYxaf2N5im1b",
-      "people": "few",
-      "direction": "fading",
+      "address": "Dyh9LVDTHzvV5WLTNNGvrVQSZLZAkrCU3JPXXKpjwqKY",
+      "people": "some",
+      "direction": "growing",
       "crowd": "mixed",
-      "meme": "unknown",
+      "meme": "fresh",
       "catalyst": {
         "kind": "big_account",
         "stage": "fresh",
-        "what": "X News reports trader White Whale made his first memecoin buy in CATOSHI and the token rose over 500%.",
-        "url": "https://x.com/i/trending/2138788238907379943"
+        "what": "Elon Musk quoted the Grok 5 SF racing game by Ethan Reid at 00:16 UTC (about 10.7k likes).",
+        "url": "https://x.com/i/status/2138791546082505005"
+      },
+      "tech": {
+        "claims": true,
+        "state": "works",
+        "original": "yes",
+        "what": "The SF racing game exists: its creator posted a play link and Musk said the team will keep working on it. The coin itself is not the game.",
+        "url": "https://x.com/EthanReidMorro/status/2138781802521039251"
+      },
+      "warning": {
+        "kind": "impersonation",
+        "what": "Coin lists Ethan Reid's personal site and Musk's post as its links, but was not launched by him: X replies urge him to claim its pump.fun creator fees, and his last 24h of posts do not mention the coin.",
+        "url": "https://x.com/rugproofish/status/2138824006208037086"
+      },
+      "summary": "Unofficial fan coin for the Musk-quoted SF racing game, migrated 2.2h ago, up about 105% in 1h; many posts are paid-call and fee-claim replies.",
+      "sure": 0.65
+    },
+    {
+      "address": "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "tired_copy",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "Named after Grok while Grok 5 beta news circulates (X News 23:02 UTC).",
+        "url": "https://x.com/i/trending/2138770941127610880"
       },
       "tech": {
         "claims": false,
@@ -76,14 +105,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "Catoshi Rush ($CATOSHI) on Raydium, about $770K market cap and up about 640% over 24h; only 10 posts by address from 5 accounts, none since 22:44 UTC, so the price move is not matched by new X posts.",
+      "summary": "Grok Inu migrated 0.6h ago and fell about 84% in the last hour; posts by address are mostly call-channel and template stream promos.",
       "sure": 0.6
     },
     {
-      "address": "HW7E2SFJp3FPRQyhHBztUxKV1Np3TJeWC8FeFtXJJhzX",
-      "people": "few",
+      "address": "4XmA9SrxsG9T5qSau5siTUhdYSHKesvtMxudazNHpump",
+      "people": "some",
       "direction": "fading",
-      "crowd": "unknown",
+      "crowd": "spam",
       "meme": "unknown",
       "catalyst": {
         "kind": "none",
@@ -99,24 +128,105 @@
         "url": ""
       },
       "warning": {
-        "kind": "impersonation",
-        "what": "Coins with this exact name and ticker were launched and migrated under at least three different mints in about 30 hours, borrowing the 'fomo family' phrase used by the FOMO app's community; no link to the FOMO app's own @fomo account was found. This one then fell about 98% within an hour.",
-        "url": "https://x.com/SolanaMemesScan/status/2138344538766733374"
+        "kind": "none",
+        "what": "",
+        "url": ""
       },
-      "summary": "'Fomofamily | Official Team' ($FOMO) collapsed about 98% in the last hour, from about $88K to about $1K market cap on DexScreener; still only one post on X by address.",
-      "sure": 0.75
+      "summary": "Kencoin migrated 0.8h ago and dropped about 89% in the last hour; X posts by address are mostly radar bots and template livestream promos.",
+      "sure": 0.6
+    },
+    {
+      "address": "C4hPjcK4Bfcs5vrj5TYExkxFLvKE8wMSGgyHUbwpump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "bad_news",
+        "what": "A scanner account reports 11 wallets bought 29.21% of supply in the first block and all sold; other coins reuse the $Pirinolo ticker with different addresses.",
+        "url": "https://x.com/SolanaScann/status/2138825116670693462"
+      },
+      "summary": "RIP Pirinolo migrated 1.7h ago, down about 68% in 1h; heavy X activity in the last hour, much of it template stream promos.",
+      "sure": 0.6
+    },
+    {
+      "address": "JADvpSz2Q8SCtyc4EyHXGbxCtUWzEpGaPVttJHUbpump",
+      "people": "some",
+      "direction": "steady",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "no",
+        "what": "Launched on the SIR pad, whose site says autonomous agents buy and send the coin to wallets that never asked for it; ROKO's account says its 6.5k holders were picked by agent swarms. Holder count is therefore not organic demand.",
+        "url": "https://sir.computer/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Roko's Basilisk AI-agent coin migrated 1.4h ago, about -6% in 1h; holders inflated by agent airdrops per its own platform.",
+      "sure": 0.55
+    },
+    {
+      "address": "HrZh7koZFedTSHng4bVmhULwejpmVdSKUYxaf2N5im1b",
+      "people": "some",
+      "direction": "steady",
+      "crowd": "real",
+      "meme": "known",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "X News: trader White Whale's first memecoin buy was CATOSHI; token rose over 500%.",
+        "url": "https://x.com/i/trending/2138788238907379943"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "Claims a tie to the SatRush mining game; project site could not be opened this run.",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Older cat coin (108 days) up about 700% in 24h and +21% in 1h after a whale buy; steady organic-looking X chatter.",
+      "sure": 0.6
     },
     {
       "address": "Gowohmcwkj6NxeNvabWfT49eN7iPRtsbz6i8JvNBpump",
-      "people": "unknown",
-      "direction": "unknown",
-      "crowd": "unknown",
-      "meme": "unknown",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "fresh",
       "catalyst": {
         "kind": "scheduled_event",
         "stage": "ahead",
-        "what": "Holders are waiting for the account that posts one number each year to post its 2027 number, which they expect to be 5.",
-        "url": "https://x.com/0xDayveed/status/2138773515797156093"
+        "what": "Holders wait for @numberyear's yearly number post; no post from that account found in the last 72h as of 02:33 UTC.",
+        "url": "https://x.com/Edmond543/status/2138790114729845098"
       },
       "tech": {
         "claims": false,
@@ -130,8 +240,35 @@
         "what": "",
         "url": ""
       },
-      "summary": "'one number every year' ($5), about $18K market cap, down about 24% over 24h; X could not be re-checked this run (rate limit).",
-      "sure": 0.3
+      "summary": "Coin named after an account that posts one number each year; last X post by address 01:42 UTC, price -24% over 24h.",
+      "sure": 0.5
+    },
+    {
+      "address": "5g3K4qnjjTtMPhckmZWpsyGpP9HEGy656gszwYjjpump",
+      "people": "few",
+      "direction": "steady",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Claims a browser shooter game where buys drop loot and sells spawn hunters; the site loads a game lobby, but whether it is tied to trades was not verified.",
+        "url": "https://pumpnite.lol"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Pumpnite migrated 3.6h ago, flat in the last hour after -65% over 24h; X posts are mostly the dev account and template promos.",
+      "sure": 0.5
     }
   ]
 }
