@@ -1,16 +1,6 @@
 {
-  "at": "2027-01-01T22:37:04Z",
+  "at": "2027-01-01T23:04:31Z",
   "topics": [
-    {
-      "name": "Self-spreading memes (Large Meme, 'this will spread')",
-      "words": [
-        "large meme",
-        "this will spread"
-      ],
-      "stage": "rising",
-      "why": "Large Meme +103% 1h near $540k market cap, and a new coin pitched as 'a meme that spreads across Solana' is +175% 1h minutes after migrating.",
-      "url": "https://x.com/p15424/status/2139123949967749209"
-    },
     {
       "name": "Claude Terminal (plain-words trading terminal)",
       "words": [
@@ -18,18 +8,8 @@
         "claudeterm"
       ],
       "stage": "rising",
-      "why": "New coin for a site that turns sentences into Solana trades and bots; about $71k 1h volume in its first 15 min, project says half of creator fees go to holders.",
-      "url": "https://x.com/claudeterm_xyz/status/2139127604472946828"
-    },
-    {
-      "name": "Smoke-free UK",
-      "words": [
-        "smoke-free",
-        "smokefree"
-      ],
-      "stage": "rising",
-      "why": "New coin +186% 1h about 25 min after migrating; buzz is call groups and audit bots, no news source found.",
-      "url": "https://x.com/SolanaKols/status/2139125983429173724"
+      "why": "Coin +123% 1h to about $55k market cap with about $117k 1h volume, about 40 min after migrating; paid DexScreener profile.",
+      "url": "https://x.com/MemCoinsRadar/status/2139134543995003173"
     },
     {
       "name": "Grok 5 builds games (DIABLO, CreateMeAGame)",
@@ -39,70 +19,26 @@
         "createmeagame"
       ],
       "stage": "peaking",
-      "why": "CreateMeAGame bounced 65% in 1h as holders praise improvements, while DIABLO is -11%; the Elon Musk repost is nearly 7 hours old.",
-      "url": "https://x.com/Ultrahodlerr/status/2139126475005841884"
+      "why": "CreateMeAGame +100% and DIABLO +12% in the last hour, but posting is thin (5 posts in 40 min) and the Elon Musk repost is over 7 hours old.",
+      "url": "https://x.com/Eroc111111/status/2139130212743086277"
+    },
+    {
+      "name": "Self-spreading memes (Large Meme, 'this will spread')",
+      "words": [
+        "large meme",
+        "this will spread"
+      ],
+      "stage": "fading",
+      "why": "Large Meme -27% 1h and 'this will spread' -79% 1h within an hour of launch.",
+      "url": "https://x.com/HolderCityX/status/2139126845291245729"
     }
   ],
   "coins": [
     {
-      "address": "5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "'this will spread' ($MEME) is about $64.5k market cap, +175% 1h, about $100k 1h volume, pair about 0.2h old on pumpswap. 25 posts from 18 authors in 10 min, nearly all call groups; origin post from a 9k-follower account.",
-      "sure": 0.55
-    },
-    {
-      "address": "7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Smoke-free UK is about $70.3k market cap, +186% 1h, about $81k 1h volume, pair about 0.4h old on pumpswap. 23 posts from 14 authors in 25 min, call groups and audit bots; one audit bot lists bots at 43% and insiders at 3.6%.",
-      "sure": 0.5
-    },
-    {
       "address": "2a3h56nrvmazsszXV94mooazRw8kkcDpAuxwMFzSpump",
       "people": "some",
       "direction": "growing",
-      "crowd": "mixed",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "none",
@@ -114,7 +50,7 @@
         "claims": true,
         "state": "unproven",
         "original": "unknown",
-        "what": "Site describes a plain-English Solana trading terminal (trades, bots, bridging, fee buybacks) with example code; not tested here. Name uses the Claude brand; no link to Anthropic was checked.",
+        "what": "Site describes a plain-English Solana trading terminal (trades, bots, bridging, fee buybacks); not tested here. Name uses the Claude brand; no link to Anthropic was found or checked.",
         "url": "https://www.claudeterminal.xyz/"
       },
       "warning": {
@@ -122,14 +58,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "Claude Terminal is about $32.6k market cap, +33% 1h, about $71k 1h volume, pair about 0.2h old on pumpswap. 25 posts from 16 authors in 9 min, mostly call groups plus the project account.",
-      "sure": 0.5
+      "summary": "Claude Terminal is about $54.9k market cap, +123% 1h, about $117k 1h volume, pair about 0.7h old on pumpswap. 25 posts from 14 authors in 31 min, mostly call groups and scan bots; DexScreener profile is paid.",
+      "sure": 0.55
     },
     {
       "address": "H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "mixed",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "none",
@@ -149,14 +85,14 @@
         "what": "A holder-analysis account grades it RED / high risk: early launch buyers took 48.65% of supply. An earlier post called it 'cabaled'. Unverified.",
         "url": "https://x.com/HolderCityX/status/2139126845291245729"
       },
-      "summary": "Large Meme is about $540.7k market cap, +103% 1h, about $344k 1h volume, pair about 4.7h old on pumpswap. 17 posts from 14 authors in 33 min, mostly call groups.",
+      "summary": "Large Meme is about $436.2k market cap, -27% 1h, about $209k 1h volume, pair about 5.2h old on pumpswap. Only 4 posts from 3 authors in 40 min.",
       "sure": 0.65
     },
     {
       "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
       "people": "few",
-      "direction": "fading",
-      "crowd": "spam",
+      "direction": "steady",
+      "crowd": "mixed",
       "meme": "known",
       "catalyst": {
         "kind": "big_account",
@@ -173,16 +109,16 @@
       },
       "warning": {
         "kind": "impersonation",
-        "what": "An earlier promoter post claimed Elon Musk backs it; no post by Musk mentioning it was found. Weak evidence, one small account.",
-        "url": "https://x.com/tanogaming_14/status/2139081149150622196"
+        "what": "Promoters claim Elon Musk backs it or 'liked and interacted with the maker'; no post by Musk mentioning it was found. Unverified claims from small accounts.",
+        "url": "https://x.com/Love2na/status/2139130888680010109"
       },
-      "summary": "DIABLO by Grok5 is about $299.7k market cap, -11% 1h, about $110k 1h volume, pair about 10.1h old on pumpswap. 4 call-group posts in 45 min.",
+      "summary": "DIABLO by Grok5 is about $289.5k market cap, +12% 1h, about $88k 1h volume, pair about 10.5h old on pumpswap. 2 posts in 40 min.",
       "sure": 0.55
     },
     {
       "address": "8sxXWBdybdDgbT34Pea2Rj2L6vtvJUPkNEdgdNZopump",
       "people": "few",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "mixed",
       "meme": "tired_copy",
       "catalyst": {
@@ -203,7 +139,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "CreateMeAGame is about $44.7k market cap, +65% 1h, about $24k 1h volume, pair about 3.8h old on pumpswap. 4 posts from 3 authors in 26 min, holders praising site updates and one call group.",
+      "summary": "CreateMeAGame is about $46.5k market cap, +100% 1h, about $19k 1h volume, pair about 4.2h old on pumpswap. 3 posts from 2 holders in 40 min.",
       "sure": 0.5
     },
     {
@@ -230,14 +166,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "SX3 is about $216.8k market cap, +9% 1h, about $47k 1h volume, pair about 4.6h old on pumpswap. 4 call-group posts in 23 min.",
+      "summary": "SX3 is about $210.6k market cap, +1% 1h, about $43k 1h volume, pair about 5h old on pumpswap. 3 call-group posts in 40 min.",
       "sure": 0.6
     },
     {
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
       "people": "few",
-      "direction": "steady",
-      "crowd": "mixed",
+      "direction": "fading",
+      "crowd": "unknown",
       "meme": "tired_copy",
       "catalyst": {
         "kind": "none",
@@ -257,8 +193,62 @@
         "what": "",
         "url": ""
       },
-      "summary": "Self-replicating Fart is about $68.8k market cap, +5% 1h, about $20k 1h volume, pair about 12.8h old on pumpswap. 6 posts from 4 authors in 34 min, mostly the project account.",
+      "summary": "Self-replicating Fart is about $44.0k market cap, -18% 1h, about $14k 1h volume, pair about 13.2h old on pumpswap. Only the project account posted in 40 min.",
       "sure": 0.5
+    },
+    {
+      "address": "5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump",
+      "people": "some",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "bad_news",
+        "what": "Price fell about 79% in the last hour, within an hour of migrating.",
+        "url": "https://api.dexscreener.com/tokens/v1/solana/5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump"
+      },
+      "summary": "'this will spread' ($MEME) is about $5.0k market cap, -79% 1h, about $196k 1h volume, pair about 0.6h old on pumpswap. Call groups still posting past gains.",
+      "sure": 0.65
+    },
+    {
+      "address": "7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "bad_news",
+        "what": "Price fell about 95% in the last hour (market cap about $1.1k), under an hour after migrating.",
+        "url": "https://api.dexscreener.com/tokens/v1/solana/7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump"
+      },
+      "summary": "Smoke-free UK is about $1.1k market cap, -95% 1h, about $113k 1h volume, pair about 0.8h old on pumpswap. 10 posts from 6 authors, all bots and call groups.",
+      "sure": 0.7
     }
   ]
 }
