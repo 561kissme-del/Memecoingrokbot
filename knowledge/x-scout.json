@@ -1,84 +1,77 @@
 {
-  "at": "2027-01-01T09:59:34Z",
+  "at": "2027-01-01T10:37:25Z",
   "topics": [
     {
-      "name": "Dex the monkey (animal runner)",
+      "name": "Dex the monkey (TikTok monkey died)",
       "words": [
         "dex the monkey"
       ],
-      "stage": "rising",
-      "why": "The Dex coin is up about 149% in 1h to about $155k; holders frame it as the 'OG' memorial coin for the TikTok monkey.",
-      "url": "https://x.com/ParabolicSOL/status/2138937478530908662"
+      "stage": "peaking",
+      "why": "Many X posts since about 05:00 UTC say the TikTok monkey Dex died; memorial coins compete for the 'OG' label. The DEX coin (2pSy...) is about $188k market cap, +18% in 1h.",
+      "url": "https://x.com/CoveredGeekly/status/2138932379989283269"
+    },
+    {
+      "name": "2027 New Year coins",
+      "words": [
+        "2027 inu",
+        "live until 2027",
+        "first coin of 2027"
+      ],
+      "stage": "peaking",
+      "why": "Several New Year coins are boosted on DexScreener; Live Until 2027 is about $338k market cap (+16% 1h) while most others are under $25k and falling.",
+      "url": "https://x.com/AlisaWeb3/status/2138943710842749003"
     },
     {
       "name": "Agent-launched coins (SIR pad)",
       "words": [
-        "margaret",
+        "sydney alive",
         "sir replicator"
       ],
       "stage": "rising",
-      "why": "MARGARET is up about 108% in 1h to about $128k.",
-      "url": "https://x.com/sir_replicator/status/2138926961934377379"
+      "why": "SIR pad coins keep appearing on DexScreener; SYDNEY (Sydney Alive) migrated about 3h ago, around $5k market cap.",
+      "url": "https://x.com/sir_replicator/status/2138947313355870400"
     },
     {
-      "name": "PewDiePie's AI model Ajax",
+      "name": "$SHARKI on pump.fun",
       "words": [
-        "ajax",
-        "pewdiepie"
+        "sharki"
+      ],
+      "stage": "rising",
+      "why": "X News story (04:11 UTC) says a trader's shoutout has the SHARKI community active to start 2027.",
+      "url": "https://x.com/i/trending/2138381148468478128"
+    },
+    {
+      "name": "$TROLL community",
+      "words": [
+        "troll",
+        "trollface"
       ],
       "stage": "peaking",
-      "why": "X News (09:48 UTC update): PewDiePie's offline AI model Ajax is still a top story.",
-      "url": "https://x.com/i/trending/2138890509846516221"
+      "why": "X News story (06:30 UTC) reports fresh inflows and whale buys for the trollface coin at New Year.",
+      "url": "https://x.com/i/trending/2138253561494430110"
     },
     {
-      "name": "superdream (Pokémon Emerald with modern graphics)",
+      "name": "Grok 5 training",
       "words": [
-        "superdream"
+        "grok 5"
       ],
-      "stage": "fading",
-      "why": "The superdream coin fell about 91% in 1h to about $6k.",
-      "url": "https://x.com/anshuc/status/2138884530094366986"
+      "stage": "peaking",
+      "why": "Elon Musk posted 'Grok 5 only started training on Dec 12' (about 44k likes, 23:07 UTC Dec 31).",
+      "url": "https://x.com/elonmusk/status/2138774005779755413"
     }
   ],
   "coins": [
     {
-      "address": "2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump",
-      "people": "unknown",
+      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
+      "people": "many",
       "direction": "growing",
-      "crowd": "unknown",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
-        "kind": "trend",
+        "kind": "news",
         "stage": "fresh",
-        "what": "The sir_replicator account named the coin 'MARGARET' in a 06:05 UTC reply; it migrated about 20 minutes later.",
-        "url": "https://x.com/sir_replicator/status/2138879230717186077"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "The sir_replicator account posts as an agent that chooses and names coins (same style of SIR agent launch as Agent-4); not verified.",
-        "url": "https://x.com/sir_replicator/status/2138879230717186077"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "margaret is up about 108% in 1h to about $128k market cap; an X search by name is now swamped by unrelated 'Margaret' posts, so crowd size is unclear.",
-      "sure": 0.5
-    },
-    {
-      "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "spam",
-      "meme": "known",
-      "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "A Dex fan account says the coin was switched to holder rewards (27 likes).",
-        "url": "https://x.com/fandexmonkey/status/2138924751729066003"
+        "what": "Posts since about 05:00 UTC report that Dex the TikTok monkey died; the coin is promoted as a memorial. A rival 16-month-old coin (6WCWNjth...pump) also claims to be the 'OG'.",
+        "url": "https://x.com/OlayDoIt/status/2138914095445221743"
       },
       "tech": {
         "claims": false,
@@ -92,11 +85,11 @@
         "what": "",
         "url": ""
       },
-      "summary": "Dex the monkey is up about 149% in 1h to about $155k market cap; X posts are mostly caller accounts plus holders calling it the 'OG' Dex coin.",
-      "sure": 0.55
+      "summary": "DEX is about $188k market cap, +18% in 1h, migrated about 3.6h ago. X search mixes real memorial posts with bot alerts and unrelated 'DEX' posts.",
+      "sure": 0.6
     },
     {
-      "address": "H3FH4rThQxTukzh9LDHqRtVQpbmohJ72twfMSyLvpump",
+      "address": "5r6EheS7XrpsTdpkwiSx7H6xv7sx4Aw6S79rjCBEpump",
       "people": "few",
       "direction": "growing",
       "crowd": "spam",
@@ -119,13 +112,40 @@
         "what": "",
         "url": ""
       },
-      "summary": "齐夏 is up about 48% in 1h but near $22k market cap on $112k 1h volume; X posts by address are all caller accounts.",
-      "sure": 0.45
+      "summary": "This Is Bunny migrated minutes ago; X posts are mostly bot alerts (one bot reports 246 bundlers). DexScreener shows -75% 1h on the main pair, while bot posts report gains; data is noisy.",
+      "sure": 0.35
     },
     {
-      "address": "GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump",
+      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
       "people": "few",
       "direction": "steady",
+      "crowd": "mixed",
+      "meme": "known",
+      "catalyst": {
+        "kind": "scheduled_event",
+        "stage": "fresh",
+        "what": "The coin's thesis is a 24/7 pump.fun stream through all of 2027, starting at the New Year.",
+        "url": "https://2027fun.lol/"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site claims a year-long pump.fun livestream and X Spaces; the site loads, the stream itself was not checked.",
+        "url": "https://2027fun.lol/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Live Until 2027 is about $338k market cap, +16% 1h, 4 days old. About 10 accounts posted in 12h, one posting repeatedly; one account called a rival 2027 community a scam.",
+      "sure": 0.5
+    },
+    {
+      "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
+      "people": "some",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "tired_copy",
       "catalyst": {
@@ -135,85 +155,85 @@
         "url": ""
       },
       "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "2027 Inu is about $20k market cap, -11% 1h. Posts are mostly repeated 'join the live stream' shills; a Holder City bot graded it high risk (07:27 UTC).",
+      "sure": 0.45
+    },
+    {
+      "address": "GjeZxGPSa53ReRkbQumToTcVJbWW51hWrgewrXWRpump",
+      "people": "unknown",
+      "direction": "unknown",
+      "crowd": "unknown",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
         "claims": true,
         "state": "unproven",
-        "original": "no",
-        "what": "Launched on the SIR pad, where agents send the coin to wallets that never asked for it, so holder count is not organic demand. Its account claims a fully autonomous agent with no off switch; not verified.",
-        "url": "https://x.com/agent_4_sir/status/2138852411426934881"
+        "original": "unknown",
+        "what": "layeride.org describes a Mac/Windows crypto IDE with Claude Code, charts and coin launching; the download was not tested. A different mint (LAYER4xPp...) also uses the name Layer IDE.",
+        "url": "https://layeride.org/"
       },
       "warning": {
-        "kind": "bad_news",
-        "what": "An audit bot account flags it high risk (score 30/100) and reports a split 'burner' wallet cluster that looks like insider bundling.",
-        "url": "https://x.com/AlphaGateSol/status/2138936276480868367"
-      },
-      "summary": "Agent-4 is up about 7% in 1h near $67k market cap on thin volume ($11k); the only recent posts are an audit bot flagging it high risk.",
-      "sure": 0.5
-    },
-    {
-      "address": "no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "Named after the 'curse is lifted' New Year meme, called the first meme of 2027 in a 02:04 UTC post.",
-        "url": "https://x.com/skisznnw/status/2138818517239533770"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
+        "kind": "none",
         "what": "",
         "url": ""
       },
-      "warning": {
-        "kind": "bad_news",
-        "what": "Two checker accounts flag it: extreme volume against a small pool (wash-trading risk) and a bundler launch tool.",
-        "url": "https://x.com/realTVibe/status/2138868237823520798"
-      },
-      "summary": "'the curse is lifted' ($free) is down about 29% in 1h to about $84k market cap; recent posts are mostly VIP caller accounts.",
-      "sure": 0.55
+      "summary": "Layer IDE is still on the pump.fun curve, about $5.6k market cap, launched minutes ago. X search by name returned unrelated posts.",
+      "sure": 0.3
     },
     {
-      "address": "8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump",
-      "people": "few",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "fresh",
+      "address": "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump",
+      "people": "unknown",
+      "direction": "unknown",
+      "crowd": "unknown",
+      "meme": "unknown",
       "catalyst": {
-        "kind": "big_account",
-        "stage": "old",
-        "what": "AutismCapital's 20:08 UTC post (about 6k likes) joking that Clavicular should play Tom Riddle.",
-        "url": "https://x.com/AutismCapital/status/2138728894308262288"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
+        "kind": "none",
+        "stage": "none",
         "what": "",
         "url": ""
       },
-      "warning": {
-        "kind": "bad_news",
-        "what": "A scanner account reports 6 of 7 launch wallets have already sold.",
-        "url": "https://x.com/SolanaScann/status/2138862883685400979"
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "atomscreener.fun loads a memecoin screener page (holders, liquidity, creator shown as a molecule); its data was not tested.",
+        "url": "https://atomscreener.fun"
       },
-      "summary": "Mogwarts is up about 19% in 1h to about $38k market cap on very thin volume ($3k); posts are a VIP caller account.",
-      "sure": 0.5
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "ATOMS is about $9k market cap, -6% 1h, migrated about 5h ago. X search by name returned only unrelated 'atoms' posts.",
+      "sure": 0.3
     },
     {
-      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "known",
+      "address": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
+      "people": "unknown",
+      "direction": "unknown",
+      "crowd": "unknown",
+      "meme": "unknown",
       "catalyst": {
-        "kind": "trend",
-        "stage": "fresh",
-        "what": "New Year 2027 theme; holders promote a 24/7 pump.fun and X Spaces livestream.",
-        "url": "https://x.com/M3meWizard/status/2138836821945528577"
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
       },
       "tech": {
         "claims": false,
@@ -227,8 +247,35 @@
         "what": "",
         "url": ""
       },
-      "summary": "Live Until 2027 is down about 8% in 1h near $300k market cap; posts are one holder account.",
-      "sure": 0.55
+      "summary": "Sydney Alive is a SIR pad coin, about $5k market cap, migrated about 3h ago. X search by name returned only unrelated 'Sydney' posts.",
+      "sure": 0.25
+    },
+    {
+      "address": "3X3UbdomHgvPhBExVewmjc7ZRNBPjQymNg94qBt1pump",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "This is Bob migrated about 1.8h ago, now about $1.8k market cap, -18% 1h; only bot alerts mention it on X.",
+      "sure": 0.4
     }
   ]
 }
