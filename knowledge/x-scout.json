@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:59:36Z",
+  "at": "2027-01-01T11:27:16Z",
   "topics": [
     {
       "name": "Self-replicating agent coins (SIR pad)",
@@ -9,7 +9,7 @@
         "sir replicator"
       ],
       "stage": "rising",
-      "why": "Coins from the SIR launchpad that airdrop into thousands of wallets are running: self-replicating Fart is about $64k market cap (+148% 1h) and STD about $41k (+22% 1h).",
+      "why": "self-replicating Fart is about $93k market cap (+50% 1h, about 3x since migration) and STD about $47k (+26% 1h).",
       "url": "https://x.com/sir_replicator/status/2138946579914727752"
     },
     {
@@ -17,9 +17,9 @@
       "words": [
         "dex the monkey"
       ],
-      "stage": "peaking",
-      "why": "Many posts say the TikTok monkey Dex died; the DEX memorial coin is about $146k market cap, -7.5% in 1h after a big run, and profit-taking posts are appearing.",
-      "url": "https://x.com/vagueyellow/status/2138952594861027830"
+      "stage": "fading",
+      "why": "The DEX memorial coin is -20% in 1h at about $146k; recent posts are mostly paid-group profit brags.",
+      "url": "https://x.com/chinapumprocket/status/2138957943043490043"
     },
     {
       "name": "2027 New Year coins",
@@ -28,8 +28,8 @@
         "live until 2027",
         "first coin of 2027"
       ],
-      "stage": "peaking",
-      "why": "Live Until 2027 holds about $335k market cap (+12% 1h); most other New Year coins are under $20k and falling.",
+      "stage": "fading",
+      "why": "Live Until 2027 is -5% 1h at about $321k; 2027 Inu -27% 1h; other New Year coins are flat under $5k.",
       "url": "https://x.com/AlisaWeb3/status/2138943710842749003"
     },
     {
@@ -66,12 +66,12 @@
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
       "people": "some",
       "direction": "growing",
-      "crowd": "mixed",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "trend",
         "stage": "fresh",
-        "what": "Part of the SIR launchpad self-replicating coin trend; migrated about 1.2h ago.",
+        "what": "Part of the SIR launchpad self-replicating coin trend; migrated about 1.6h ago.",
         "url": "https://x.com/sir_replicator/status/2138952844116123704"
       },
       "tech": {
@@ -86,8 +86,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "self-replicating Fart is about $64k market cap, +148% 1h, high volume. About 18 accounts in 6h, many of them replies to @sr_fart.",
-      "sure": 0.5
+      "summary": "self-replicating Fart is about $93k market cap, +50% 1h, about $109k 1h volume. Recent posts are mostly call-group brags (18 authors in 3h); two single replies ask if it is a scam, with no evidence given.",
+      "sure": 0.55
     },
     {
       "address": "4GKiQSEWPvEdHq9jtHgECk9ttHxMvrLEwmbArQBH1Gpw",
@@ -113,13 +113,13 @@
         "what": "",
         "url": ""
       },
-      "summary": "Self-Transmitting Disease is about $41k market cap, +22% 1h, about 11h old. X posts are mostly bot alerts (8 authors in 6h).",
+      "summary": "Self-Transmitting Disease is about $47k market cap, +26% 1h. Only 6 authors in 3h, mostly bot alerts.",
       "sure": 0.45
     },
     {
       "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
       "people": "some",
-      "direction": "steady",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -140,14 +140,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "DEX is about $146k market cap, -7.5% 1h, down from about $188k. Recent posts are mostly paid-group profit brags (13 authors in the last 25 posts).",
+      "summary": "DEX is about $146k market cap, -20% 1h. Recent posts are mostly paid-group profit brags (16 authors in the last 25 posts).",
       "sure": 0.55
     },
     {
       "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
       "people": "few",
       "direction": "steady",
-      "crowd": "mixed",
+      "crowd": "spam",
       "meme": "known",
       "catalyst": {
         "kind": "scheduled_event",
@@ -167,15 +167,42 @@
         "what": "",
         "url": ""
       },
-      "summary": "Live Until 2027 is about $335k market cap, +12% 1h, 4 days old. About 11 accounts posted recently, one posting repeatedly.",
+      "summary": "Live Until 2027 is about $321k market cap, -5% 1h. Recent posts are mostly one account replying the same promo line to many users (9 authors in 3h).",
       "sure": 0.5
     },
     {
-      "address": "5r6EheS7XrpsTdpkwiSx7H6xv7sx4Aw6S79rjCBEpump",
+      "address": "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump",
       "people": "some",
-      "direction": "growing",
+      "direction": "steady",
+      "crowd": "spam",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "atomscreener.fun loads a memecoin screener page; its data was not tested.",
+        "url": "https://atomscreener.fun"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "ATOMS is about $9k market cap. X posts (16 authors in 3h) are mostly 'buy' and follow-back replies to @atomscoin.",
+      "sure": 0.4
+    },
+    {
+      "address": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
+      "people": "few",
+      "direction": "fading",
       "crowd": "mixed",
-      "meme": "known",
+      "meme": "unknown",
       "catalyst": {
         "kind": "none",
         "stage": "none",
@@ -194,8 +221,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "This Is Bunny (old forum ASCII bunny meme) migrated about 30 min ago, about $7k market cap, -74% 1h on DexScreener. 12 authors, several bot alerts.",
-      "sure": 0.4
+      "summary": "Sydney Alive is a SIR pad coin, about $5k market cap, down from a reported $62k peak. A bot reported its launch bundle (5 wallets) fully sold at about 09:00 UTC; no posts since 09:39 UTC.",
+      "sure": 0.45
     },
     {
       "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
@@ -221,15 +248,15 @@
         "what": "",
         "url": ""
       },
-      "summary": "2027 Inu is about $19k market cap, -12% 1h; no new posts in the last 3.5h. A Holder City bot graded it high risk (07:27 UTC).",
-      "sure": 0.45
+      "summary": "2027 Inu is about $16k market cap, -27% 1h; not searched on X this run (no new posts found on the previous run).",
+      "sure": 0.35
     },
     {
-      "address": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
+      "address": "5r6EheS7XrpsTdpkwiSx7H6xv7sx4Aw6S79rjCBEpump",
       "people": "unknown",
-      "direction": "unknown",
+      "direction": "fading",
       "crowd": "unknown",
-      "meme": "unknown",
+      "meme": "known",
       "catalyst": {
         "kind": "none",
         "stage": "none",
@@ -248,35 +275,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Sydney Alive is a SIR pad coin, about $5k market cap, -10% 1h. Not searched on X this run.",
-      "sure": 0.2
-    },
-    {
-      "address": "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump",
-      "people": "unknown",
-      "direction": "unknown",
-      "crowd": "unknown",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "atomscreener.fun loads a memecoin screener page; its data was not tested.",
-        "url": "https://atomscreener.fun"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "ATOMS is about $9k market cap, -6.5% 1h. Not searched on X this run.",
-      "sure": 0.25
+      "summary": "This Is Bunny is about $6k market cap, -79% 1h on DexScreener, about 1h after migration. Not searched on X this run.",
+      "sure": 0.3
     }
   ]
 }
