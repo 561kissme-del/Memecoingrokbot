@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T12:01:48Z",
+  "at": "2027-01-01T12:29:21Z",
   "topics": [
     {
       "name": "Opium Bird (YouTube lore)",
@@ -7,9 +7,9 @@
         "opium bird",
         "opiumbird"
       ],
-      "stage": "rising",
-      "why": "An X account saying it is Pronounce Nectarine, the YouTuber behind the Opium Bird videos, posted about $Opium at 11:30 UTC; the Opiumbird coin is about $175k market cap, +627% 1h.",
-      "url": "https://x.com/pronouncenectar/status/2138961168735646100"
+      "stage": "peaking",
+      "why": "@pronouncenectar, who says they are the Opium Bird YouTuber, launched/promoted $Opium and posted about locking 45 SOL; the coin is about $153k market cap (+536% 1h) but has scam and bundling accusations.",
+      "url": "https://x.com/pronouncenectar/status/2138971209895202875"
     },
     {
       "name": "Farty Bird game",
@@ -18,19 +18,19 @@
         "fartybird"
       ],
       "stage": "rising",
-      "why": "Coin tied to a Flappy-Bird-style browser game on labs.ghuntley.com; the FARTYBIRD coin is about $100k market cap, +294% 1h.",
-      "url": "https://labs.ghuntley.com/games/farty-bird/"
+      "why": "The FARTYBIRD coin is about $225k market cap, +845% 1h; posts say it is 'all over the timeline'.",
+      "url": "https://x.com/BoydOnchain_/status/2138975204118597657"
     },
     {
-      "name": "Self-replicating agent coins (SIR pad)",
+      "name": "Self-splitting / self-replicating agent coins",
       "words": [
         "self-replicating",
-        "self-transmitting disease",
-        "sir replicator"
+        "self-splitter",
+        "self-transmitting disease"
       ],
       "stage": "peaking",
-      "why": "self-replicating Fart is about $75k (+14% 1h, down from about $120k); STD about $31k (-26% 1h).",
-      "url": "https://x.com/sir_replicator/status/2138946579914727752"
+      "why": "New Self-Splitter Protocol coin is about $53k (+116% 1h) while older ones fall: self-replicating Fart -39% 1h, STD -36% 1h.",
+      "url": "https://x.com/AlphaWhaleCT/status/2138974602558926921"
     },
     {
       "name": "Dex the monkey (TikTok monkey died)",
@@ -38,7 +38,7 @@
         "dex the monkey"
       ],
       "stage": "fading",
-      "why": "Large accounts such as Pubity (12:00 UTC) now report the death, but the DEX memorial coin is -18% 1h at about $121k.",
+      "why": "The DEX memorial coin is -20% 1h at about $119k.",
       "url": "https://x.com/pubity/status/2138968503637971025"
     },
     {
@@ -49,17 +49,8 @@
         "first coin of 2027"
       ],
       "stage": "fading",
-      "why": "Live Until 2027 holds about $354k (+5.5% 1h); 2027 Inu -16% 1h; other New Year coins are flat under $5k.",
+      "why": "Live Until 2027 holds about $335k (+4.5% 1h); other New Year coins are small and flat or falling.",
       "url": "https://x.com/AlisaWeb3/status/2138943710842749003"
-    },
-    {
-      "name": "$SHARKI on pump.fun",
-      "words": [
-        "sharki"
-      ],
-      "stage": "rising",
-      "why": "X News story (04:11 UTC) says a trader's shoutout has the SHARKI community active to start 2027.",
-      "url": "https://x.com/i/trending/2138381148468478128"
     },
     {
       "name": "Grok 5 training",
@@ -81,8 +72,8 @@
       "catalyst": {
         "kind": "big_account",
         "stage": "fresh",
-        "what": "X account @pronouncenectar, claiming to be the Opium Bird YouTuber, posted '$Opium' at 11:30 UTC (about 12k views, 65 replies). The coin's DexScreener link is a video on the Pronounce Nectarine YouTube channel; that the X account is the same person was not verified.",
-        "url": "https://x.com/pronouncenectar/status/2138961168735646100"
+        "what": "@pronouncenectar, claiming to be the Opium Bird YouTuber, promotes the coin, says DexScreener was paid and 45 SOL locked, and points to a new Opium Bird video premiering at 12:00 UTC. The account being the real YouTuber is not verified.",
+        "url": "https://x.com/pronouncenectar/status/2138966734145233331"
       },
       "tech": {
         "claims": false,
@@ -92,23 +83,23 @@
         "url": ""
       },
       "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
+        "kind": "scam_reports",
+        "what": "@devs_hunterr posted that 48.6% of supply sits in bundled fresh wallets from one funding source; @allexanderwang (who earlier pushed a rival coin) repeatedly calls it a scam. Not verified on-chain.",
+        "url": "https://x.com/devs_hunterr/status/2138971718848860501"
       },
-      "summary": "Opiumbird migrated about 25 min ago, about $175k market cap, +627% 1h, about $389k 1h volume. X posts are mostly call-group gain brags (16 authors in the last 25 posts).",
-      "sure": 0.5
+      "summary": "Opiumbird is about $153k market cap, +536% 1h, about $832k 1h volume, under 1h since migration. Most posts are call-group gain brags; a separate 'OpiumBird' CA (HmCx...) is also being posted.",
+      "sure": 0.55
     },
     {
       "address": "Dz1PP5b9ZnyiGrowD6CWc8PmfFMkdABBdapmZt3apump",
-      "people": "few",
+      "people": "some",
       "direction": "growing",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "trend",
         "stage": "fresh",
-        "what": "Linked to Geoffrey Huntley's Farty Bird game, posted on X at 01:47 UTC (small reach: about 1.9k views).",
+        "what": "Linked to Geoffrey Huntley's Farty Bird game, posted on X at 01:47 UTC; he has not posted in the last 2h.",
         "url": "https://x.com/GeoffreyHuntley/status/2138814303763640831"
       },
       "tech": {
@@ -123,13 +114,40 @@
         "what": "",
         "url": ""
       },
-      "summary": "farty bird migrated about 30 min ago, about $100k market cap, +294% 1h. 10 authors in 3h, mostly call groups.",
-      "sure": 0.45
+      "summary": "farty bird is about $225k market cap, +845% 1h, about 1h since migration. 15 authors in the last 25 posts, mostly call groups.",
+      "sure": 0.5
+    },
+    {
+      "address": "Avn8xi7uKaASfmeduDMCo9woZRXfNVqCMQ7iQ3n8pump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "scam_reports",
+        "what": "Holders reply to @sspdotsplitter calling the account a scammer and saying they will run the coin without it, which suggests a dispute with the original team; details unclear.",
+        "url": "https://x.com/costra09/status/2138975074678100469"
+      },
+      "summary": "Self-Splitter Protocol is about $53k market cap, +116% 1h, about 35 min since migration. Posts are mostly call groups (19 authors in 2h).",
+      "sure": 0.4
     },
     {
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
-      "people": "few",
-      "direction": "steady",
+      "people": "some",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -150,14 +168,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "self-replicating Fart is about $75k market cap, +14% 1h, below its roughly $120k high. Only 9 authors in the last 25 posts, mostly call groups; one account repeatedly calls it fake while pushing a rival 'OG' address (not verified).",
-      "sure": 0.45
+      "summary": "self-replicating Fart is about $62k market cap, -39% 1h. Posts are mostly call-group brags.",
+      "sure": 0.5
     },
     {
       "address": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
-      "people": "some",
+      "people": "unknown",
       "direction": "fading",
-      "crowd": "mixed",
+      "crowd": "unknown",
       "meme": "fresh",
       "catalyst": {
         "kind": "news",
@@ -177,8 +195,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "DEX is about $121k market cap, -18% 1h. Posts mix real condolences with call-group brags.",
-      "sure": 0.55
+      "summary": "DEX is about $119k market cap, -20% 1h. Not searched on X this run.",
+      "sure": 0.4
     },
     {
       "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
@@ -204,14 +222,14 @@
         "what": "",
         "url": ""
       },
-      "summary": "Live Until 2027 is about $354k market cap, +5.5% 1h. Not searched on X this run.",
+      "summary": "Live Until 2027 is about $335k market cap, +4.5% 1h. Not searched on X this run.",
       "sure": 0.35
     },
     {
       "address": "4GKiQSEWPvEdHq9jtHgECk9ttHxMvrLEwmbArQBH1Gpw",
-      "people": "few",
+      "people": "unknown",
       "direction": "fading",
-      "crowd": "spam",
+      "crowd": "unknown",
       "meme": "fresh",
       "catalyst": {
         "kind": "none",
@@ -231,40 +249,13 @@
         "what": "",
         "url": ""
       },
-      "summary": "Self-Transmitting Disease is about $31k market cap, -26% 1h. Only 6 authors in 3h, one posting repeatedly.",
-      "sure": 0.45
-    },
-    {
-      "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
-      "people": "unknown",
-      "direction": "fading",
-      "crowd": "unknown",
-      "meme": "tired_copy",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "2027 Inu is about $16k market cap, -16% 1h. Not searched on X this run.",
-      "sure": 0.3
+      "summary": "Self-Transmitting Disease is about $31k market cap, -36% 1h. Not searched on X this run.",
+      "sure": 0.35
     },
     {
       "address": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
       "people": "unknown",
-      "direction": "steady",
+      "direction": "growing",
       "crowd": "unknown",
       "meme": "unknown",
       "catalyst": {
@@ -285,7 +276,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "Sydney Alive is about $6k market cap, +12% 1h. Earlier a bot reported its 5-wallet launch bundle fully sold. Not searched on X this run.",
+      "summary": "Sydney Alive is about $7k market cap, +32% 1h. Earlier a bot reported its 5-wallet launch bundle fully sold. Not searched on X this run.",
       "sure": 0.3
     }
   ]
