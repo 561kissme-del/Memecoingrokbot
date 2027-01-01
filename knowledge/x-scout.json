@@ -1,6 +1,15 @@
 {
-  "at": "2027-01-01T00:30:38Z",
+  "at": "2027-01-01T01:05:43Z",
   "topics": [
+    {
+      "name": "SHARKI shark meme",
+      "words": [
+        "sharki"
+      ],
+      "stage": "rising",
+      "why": "X News (00:40 UTC): the Pump.fun ecosystem account amplified a trader's SHARKI callout, and users are calling 2027 'the year of the sharki'.",
+      "url": "https://x.com/i/trending/2138381148468478128"
+    },
     {
       "name": "CATOSHI bought by White Whale",
       "words": [
@@ -12,51 +21,68 @@
       "url": "https://x.com/i/trending/2138788238907379943"
     },
     {
-      "name": "SHARKI shark meme",
+      "name": "Yearly number post coin",
       "words": [
-        "sharki"
+        "one number every year",
+        "numberyear"
       ],
       "stage": "rising",
-      "why": "X News (updated 22:10 UTC): SHARKI holders are posting heavily into the New Year, and one trader has publicly moved into it.",
-      "url": "https://x.com/i/trending/2138381148468478128"
+      "why": "A coin named after an X account that posts one number each year is being promoted ahead of that account's expected 2027 post.",
+      "url": "https://x.com/0xDayveed/status/2138773515797156093"
+    },
+    {
+      "name": "New Year dog memes",
+      "words": [
+        "shib",
+        "baby doge",
+        "happy new year"
+      ],
+      "stage": "peaking",
+      "why": "X News (00:56 UTC): crypto communities opened 2027 with dog-themed memes and greetings, e.g. SHIB and Baby Doge accounts.",
+      "url": "https://x.com/i/trending/2138068923765633321"
     },
     {
       "name": "New Year 2027 coins",
       "words": [
         "2027",
-        "new year",
-        "happy new year"
+        "new year"
       ],
-      "stage": "peaking",
-      "why": "Midnight UTC has passed; a new '$2027' coin migrated at 00:03 UTC and drew 25 posts in its first half hour, while most earlier New Year coins fell over 90%.",
+      "stage": "fading",
+      "why": "Most New Year themed pump.fun coins checked tonight fell sharply after launch; the 00:03 UTC '$2027' coin is down about a third in the last hour.",
       "url": "https://x.com/SolTokenScan/status/2138788173425631607"
-    },
-    {
-      "name": "pump.fun livestream coins",
-      "words": [
-        "livestream",
-        "trenchies",
-        "awaitproof"
-      ],
-      "stage": "peaking",
-      "why": "Coins promoted with 'dev live stream' posts (Swiss Inu, $2027, awaitproof) keep appearing; the same promo wording is reused across coins.",
-      "url": "https://x.com/BretPlaysX/status/2138794564374655031"
-    },
-    {
-      "name": "Unicorn Fart Dust",
-      "words": [
-        "unicorn fart dust",
-        "ufd"
-      ],
-      "stage": "peaking",
-      "why": "X News: UFD is described as topping meme coin sentiment at year end, with a community of about 34,000.",
-      "url": "https://x.com/i/trending/2138727658255216959"
     }
   ],
   "coins": [
     {
-      "address": "HrZh7koZFedTSHng4bVmhULwejpmVdSKUYxaf2N5im1b",
+      "address": "Gowohmcwkj6NxeNvabWfT49eN7iPRtsbz6i8JvNBpump",
       "people": "some",
+      "direction": "steady",
+      "crowd": "mixed",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "scheduled_event",
+        "stage": "ahead",
+        "what": "Holders are waiting for the account that posts one number each year to post its 2027 number, which they expect to be 5.",
+        "url": "https://x.com/0xDayveed/status/2138773515797156093"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "'one number every year' ($5) migrated around 00:56 UTC at about $19K market cap; 11 accounts in 25 posts, promoting it ahead of the yearly post by the account it is named after; includes livestream and caller posts.",
+      "sure": 0.55
+    },
+    {
+      "address": "HrZh7koZFedTSHng4bVmhULwejpmVdSKUYxaf2N5im1b",
+      "people": "few",
       "direction": "unknown",
       "crowd": "mixed",
       "meme": "unknown",
@@ -78,66 +104,12 @@
         "what": "",
         "url": ""
       },
-      "summary": "Catoshi Rush ($CATOSHI) on Raydium, about $530K market cap and up about 420% over 24h on DexScreener; 13 accounts in 25 posts, mostly its community takeover account and holders; X News ties it to the SatRush game.",
+      "summary": "Catoshi Rush ($CATOSHI) on Raydium, about $610K market cap and up about 500% over 24h; 11 posts by address from 5 accounts, including a post by a large account (about 107K followers) and its community account.",
       "sure": 0.6
     },
     {
-      "address": "G6vGkuDZwr5LkmXhenmZfYZAdd587eTcGYbhzK391y6T",
-      "people": "some",
-      "direction": "growing",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "scheduled_event",
-        "stage": "fresh",
-        "what": "New Year 2027; midnight UTC just passed and midnight in New York is 05:00 UTC.",
-        "url": "https://x.com/SolTokenScan/status/2138788173425631607"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "'2027' ($2027) migrated around 00:03 UTC; 25 posts from 17 accounts in its first half hour, mostly callers and reused livestream promo wording; about $90K market cap. A different coin also using the $2027 ticker launched earlier (DvdquA...).",
-      "sure": 0.55
-    },
-    {
-      "address": "HtQPuYyfLv97vAVbHA6svukBgMQJtSSQbuPB3wZTpump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "INUVATION migrated around 23:39 UTC; 9 posts from 7 accounts, none since 23:51 UTC; down about 95% from launch.",
-      "sure": 0.5
-    },
-    {
       "address": "HW7E2SFJp3FPRQyhHBztUxKV1Np3TJeWC8FeFtXJJhzX",
-      "people": "unknown",
+      "people": "few",
       "direction": "unknown",
       "crowd": "unknown",
       "meme": "unknown",
@@ -159,8 +131,35 @@
         "what": "Coins with this exact name and ticker have been launched and migrated under at least three different mints in about 30 hours (this one, 5EuWnu... and DNL51f...), borrowing the 'fomo family' phrase used by the FOMO app's community; no link to the FOMO app's own @fomo account was found.",
         "url": "https://x.com/SolanaMemesScan/status/2138344538766733374"
       },
-      "summary": "'Fomofamily | Official Team' ($FOMO) migrated at 23:06 UTC, now about $54K market cap; X could not be re-checked this run (rate limit).",
-      "sure": 0.5
+      "summary": "'Fomofamily | Official Team' ($FOMO) up about 180% over 24h to about $70K market cap on DexScreener, but still only one scanner post on X by address.",
+      "sure": 0.55
+    },
+    {
+      "address": "G6vGkuDZwr5LkmXhenmZfYZAdd587eTcGYbhzK391y6T",
+      "people": "unknown",
+      "direction": "unknown",
+      "crowd": "unknown",
+      "meme": "unknown",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "'2027' ($2027) migrated at 00:03 UTC; down about 33% in the last hour to about $16K market cap; X could not be re-checked this run (rate limit).",
+      "sure": 0.3
     },
     {
       "address": "DfxxoThSv6CnoXwetWBp39s6XgcgcAusr2wdJaqvRWsS",
@@ -186,7 +185,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "Swiss Inu ($SI) on Raydium, up about 94% in the last hour on DexScreener to about $17K market cap; X could not be re-checked this run (rate limit).",
+      "summary": "Swiss Inu ($SI) on Raydium, about $14K market cap, up about 26% in the last hour; X could not be re-checked this run (rate limit).",
       "sure": 0.3
     }
   ]
