@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T13:01:36Z",
+  "at": "2027-01-01T13:31:20Z",
   "topics": [
     {
       "name": "Farty Bird game",
@@ -7,9 +7,9 @@
         "farty bird",
         "fartybird"
       ],
-      "stage": "peaking",
-      "why": "The FARTYBIRD coin tagged about $317k and pulled back to about $214-246k (+95% 1h); posts are mostly call-group gain brags.",
-      "url": "https://x.com/AdonyeGally/status/2138983029607473422"
+      "stage": "fading",
+      "why": "The FARTYBIRD coin peaked around $428k and is now about $155k (-44% 1h); a bundle scam alert was posted at 13:21 UTC.",
+      "url": "https://x.com/RugScoutX/status/2138989036161191983"
     },
     {
       "name": "Opium Bird (YouTube lore)",
@@ -17,9 +17,9 @@
         "opium bird",
         "opiumbird"
       ],
-      "stage": "peaking",
-      "why": "The Opiumbird coin holds about $170k (+12% 1h). @pronouncenectar now says 'i never said i was the creator, im reiterating the lore'.",
-      "url": "https://x.com/pronouncenectar/status/2138976644056654232"
+      "stage": "fading",
+      "why": "The Opiumbird coin is about $134k, -21% 1h, with earlier bundling accusations.",
+      "url": "https://x.com/devs_hunterr/status/2138971718848860501"
     },
     {
       "name": "xQc 'The Prompter' fan coin",
@@ -28,19 +28,39 @@
         "xqc"
       ],
       "stage": "rising",
-      "why": "Fan coin about streamer xQc starting games by prompting AI; about $34k market cap (+35% 1h) 20 min after migration. Its site says xQc is not involved and has not endorsed it.",
+      "why": "Fan coin about streamer xQc prompting AI to make games; about $33k (+32% 1h). Its site says xQc is not involved and has not endorsed it.",
       "url": "https://rageprompter.org"
     },
     {
-      "name": "Self-splitting / self-replicating agent coins",
+      "name": "Year of the Sheep 2027",
+      "words": [
+        "happy ewe year",
+        "ewe",
+        "fire sheep"
+      ],
+      "stage": "rising",
+      "why": "'Happy Ewe Year' posts celebrate 2027 as the Year of the Sheep; the EWE coin launched around it (about $20k).",
+      "url": "https://x.com/Deschy1230/status/2138987925291532795"
+    },
+    {
+      "name": "AI coin-checker / AI-host coins",
+      "words": [
+        "onchaingpt",
+        "primetime"
+      ],
+      "stage": "rising",
+      "why": "New coins built around AI tools launched in the last hour (OnchainGPT coin checker, Primetime AI hosts); both are down sharply in their first hour.",
+      "url": "https://x.com/OnchainGPTfun/status/2138986140816535769"
+    },
+    {
+      "name": "Self-replicating agent coins",
       "words": [
         "self-replicating",
-        "self-splitter",
-        "callout-oriented replicator"
+        "self-splitter"
       ],
       "stage": "fading",
-      "why": "Self-Splitter Protocol -23% 1h, self-replicating Fart -30% 1h, and the new Callout-Oriented Replicator -76% 1h.",
-      "url": "https://x.com/AlphaWhaleCT/status/2138974602558926921"
+      "why": "New copycat Self-Replicating Fly is -80% 1h; self-replicating Fart -18% 1h.",
+      "url": "https://x.com/sir_replicator/status/2138952844116123704"
     },
     {
       "name": "Dex the monkey (TikTok monkey died)",
@@ -48,24 +68,15 @@
         "dex the monkey"
       ],
       "stage": "fading",
-      "why": "The DEX memorial coin is -24% 1h at about $90k.",
+      "why": "The DEX memorial coin is -13% 1h at about $101k.",
       "url": "https://x.com/pubity/status/2138968503637971025"
-    },
-    {
-      "name": "Grok 5 training",
-      "words": [
-        "grok 5"
-      ],
-      "stage": "fading",
-      "why": "Elon Musk posted 'Grok 5 only started training on Dec 12' (about 44k likes, 23:07 UTC Dec 31); no newer related post found.",
-      "url": "https://x.com/elonmusk/status/2138774005779755413"
     }
   ],
   "coins": [
     {
       "address": "Dz1PP5b9ZnyiGrowD6CWc8PmfFMkdABBdapmZt3apump",
       "people": "some",
-      "direction": "growing",
+      "direction": "fading",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -82,23 +93,23 @@
         "url": "https://labs.ghuntley.com/games/farty-bird/"
       },
       "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
+        "kind": "scam_reports",
+        "what": "@RugScoutX posted a scam alert saying a large bundle/cluster holds much of the supply. Not verified on-chain.",
+        "url": "https://x.com/RugScoutX/status/2138989036161191983"
       },
-      "summary": "farty bird is about $214k market cap, +95% 1h, about $358k 1h volume, after tagging about $317k. 18 authors in the last 25 posts, mostly call groups.",
-      "sure": 0.5
+      "summary": "farty bird peaked around $428k and is now about $155k, -44% 1h, about $351k 1h volume. Posts are mostly call-group gain brags.",
+      "sure": 0.55
     },
     {
       "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "mixed",
+      "people": "unknown",
+      "direction": "fading",
+      "crowd": "unknown",
       "meme": "known",
       "catalyst": {
         "kind": "big_account",
         "stage": "fresh",
-        "what": "@pronouncenectar promotes the coin and says tokens are locked and a new video is coming. First post said 'i'm Pronounce Nectarine, the youtuber behind the opium bird lore'; a later reply says 'i never said i was the creator, im reiterating the lore'.",
+        "what": "@pronouncenectar promoted the coin; first said they were the Opium Bird YouTuber, later said 'i never said i was the creator, im reiterating the lore'.",
         "url": "https://x.com/pronouncenectar/status/2138976644056654232"
       },
       "tech": {
@@ -113,8 +124,8 @@
         "what": "@devs_hunterr posted that 48.6% of supply sits in bundled fresh wallets from one funding source; @allexanderwang calls it a scam. Not verified on-chain.",
         "url": "https://x.com/devs_hunterr/status/2138971718848860501"
       },
-      "summary": "Opiumbird is about $170k market cap, +12% 1h, about $579k 1h volume. 19 authors in the last 25 posts, a mix of call groups and first-time buyers.",
-      "sure": 0.55
+      "summary": "Opiumbird is about $134k market cap, -21% 1h. Not searched by name on X this run beyond the scam check.",
+      "sure": 0.45
     },
     {
       "address": "57MQ1E3GQNiLVkCxbws6ziQESrnhozpCf7JzpPBHpump",
@@ -125,7 +136,7 @@
       "catalyst": {
         "kind": "trend",
         "stage": "fresh",
-        "what": "Fan coin about streamer xQc starting many games by prompting AI models.",
+        "what": "Fan coin about streamer xQc starting many games by prompting AI models; a dev livestream is being promoted.",
         "url": "https://rageprompter.org"
       },
       "tech": {
@@ -140,20 +151,20 @@
         "what": "",
         "url": ""
       },
-      "summary": "The Prompter ($XQC) is about $34k market cap, +35% 1h, 20 min after migration. The site says it is a fan coin and xQc is not involved. X posts are almost all call-group alerts (20 authors).",
+      "summary": "The Prompter ($XQC) is about $33k market cap, +32% 1h. The site says it is a fan coin and xQc is not involved. X posts are mostly call groups (16 authors in 2h).",
       "sure": 0.45
     },
     {
-      "address": "Avn8xi7uKaASfmeduDMCo9woZRXfNVqCMQ7iQ3n8pump",
-      "people": "unknown",
+      "address": "EXA7w6WrNXXmWKy7k1MSSL1GvhkMyDUfue6P2zKhpump",
+      "people": "few",
       "direction": "fading",
-      "crowd": "unknown",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "'Happy Ewe Year' / Year of the Sheep posts on X around the New Year.",
+        "url": "https://x.com/Deschy1230/status/2138987925291532795"
       },
       "tech": {
         "claims": false,
@@ -163,12 +174,39 @@
         "url": ""
       },
       "warning": {
-        "kind": "scam_reports",
-        "what": "Holders reply to @sspdotsplitter calling the account a scammer and saying they will run the coin without it; details unclear.",
-        "url": "https://x.com/costra09/status/2138975074678100469"
+        "kind": "none",
+        "what": "",
+        "url": ""
       },
-      "summary": "Self-Splitter Protocol is about $29k market cap, -23% 1h. Not searched on X this run.",
-      "sure": 0.35
+      "summary": "Happy Ewe Year ($EWE) migrated about 20 min ago, about $20k market cap, -23% 1h. 9 authors in 2h, mostly stream and call promos.",
+      "sure": 0.4
+    },
+    {
+      "address": "3LCv3Hr2AwECBqTxfRFPAyHZemCvvsLgRwh3JMu9pump",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "works",
+        "original": "unknown",
+        "what": "onchaingpt.fun loads a chat-style coin checker (paste a contract address, holder and wallet scans); the team posted that 37 coins were checked in the first 17 minutes. Accuracy not tested.",
+        "url": "https://onchaingpt.fun"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "OnchainGPT ($OGPT) migrated about 30 min ago, about $12k market cap, -47% 1h.",
+      "sure": 0.4
     },
     {
       "address": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
@@ -194,7 +232,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "self-replicating Fart is about $40k market cap, -30% 1h. Not searched on X this run.",
+      "summary": "self-replicating Fart is about $52k market cap, -18% 1h. Not searched on X this run.",
       "sure": 0.35
     },
     {
@@ -221,34 +259,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "DEX is about $90k market cap, -24% 1h. Not searched on X this run.",
-      "sure": 0.35
-    },
-    {
-      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-      "people": "unknown",
-      "direction": "steady",
-      "crowd": "unknown",
-      "meme": "known",
-      "catalyst": {
-        "kind": "scheduled_event",
-        "stage": "fresh",
-        "what": "The coin's thesis is a 24/7 pump.fun stream through all of 2027, starting at the New Year.",
-        "url": "https://2027fun.lol/"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site claims a year-long pump.fun livestream and X Spaces; the stream itself was not checked.",
-        "url": "https://2027fun.lol/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Live Until 2027 is about $339k market cap, -4% 1h. Not searched on X this run.",
+      "summary": "DEX is about $101k market cap, -13% 1h. Not searched on X this run.",
       "sure": 0.35
     }
   ]
