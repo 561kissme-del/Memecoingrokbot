@@ -1,24 +1,16 @@
 {
-  "at": "2027-01-01T02:59:00Z",
+  "at": "2027-01-01T03:31:50Z",
   "topics": [
     {
-      "name": "Grok 5 SF racing game",
-      "words": [
-        "sf racing",
-        "grok 5"
-      ],
-      "stage": "peaking",
-      "why": "Elon Musk quoted Ethan Reid's Grok 5 SF racing game at 00:16 UTC (about 10.7k likes); the SF RACING coin is still the most-traded Solana coin we watch, but fell 17% in the last hour.",
-      "url": "https://x.com/i/status/2138791546082505005"
-    },
-    {
-      "name": "Grok 5 Manhattan 3D city",
+      "name": "Grok 5 games and demos",
       "words": [
         "grok 5",
-        "manhattan"
+        "grok5",
+        "manhattan",
+        "sf racing"
       ],
-      "stage": "rising",
-      "why": "X News (02:48 UTC): Musk highlighted a Grok 5 beta demo that generated a playable 3D Manhattan.",
+      "stage": "peaking",
+      "why": "X News (02:48 UTC): Musk highlighted a Grok 5 beta demo that built a playable 3D Manhattan, after quoting the Grok 5 SF racing game at 00:16 UTC. New pump.fun coins keep launching on it (e.g. DIABLO by Grok5), but the SF RACING coin fell about 65% in the last hour.",
       "url": "https://x.com/i/trending/2138828091531386999"
     },
     {
@@ -37,8 +29,8 @@
         "satrush"
       ],
       "stage": "peaking",
-      "why": "X News (00:09 UTC): trader White Whale's first memecoin buy was CATOSHI; price still up about 19% in 1h, but only 2 posts by address in the last 2h.",
-      "url": "https://x.com/i/trending/2138788238907379943"
+      "why": "X News (00:09 UTC): trader White Whale's first memecoin buy was CATOSHI; price up about 23% in 1h and over $1M market cap, and X News (03:29 UTC) covers the SatRush community's New Year posts.",
+      "url": "https://x.com/i/trending/2138838902009897074"
     },
     {
       "name": "SHARKI shark meme",
@@ -48,14 +40,25 @@
       "stage": "peaking",
       "why": "X News story from 00:40 UTC about the Pump.fun ecosystem account amplifying SHARKI is still listed among Solana memecoin stories.",
       "url": "https://x.com/i/trending/2138381148468478128"
+    },
+    {
+      "name": "2027 year coins",
+      "words": [
+        "2027",
+        "live until 2027",
+        "2027 inu"
+      ],
+      "stage": "peaking",
+      "why": "DexScreener at 03:30 UTC: older 2027 coins are up in the last hour (Live Until 2027 +28%, 2027 Inu +40%), while most New Year coins launched tonight fell 88-95% over 24h.",
+      "url": "https://api.dexscreener.com/token-profiles/latest/v1"
     }
   ],
   "coins": [
     {
       "address": "Dyh9LVDTHzvV5WLTNNGvrVQSZLZAkrCU3JPXXKpjwqKY",
       "people": "some",
-      "direction": "steady",
-      "crowd": "mixed",
+      "direction": "fading",
+      "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
         "kind": "big_account",
@@ -72,10 +75,10 @@
       },
       "warning": {
         "kind": "impersonation",
-        "what": "Coin lists Ethan Reid's personal site and Musk's post as its links, but was not launched by him: X replies keep urging him to claim its pump.fun creator fees, and his posts up to 02:48 UTC do not mention the coin.",
+        "what": "Coin lists Ethan Reid's personal site and Musk's post as its links, but was not launched by him: X replies urge him to claim its pump.fun creator fees, and his posts up to 02:48 UTC do not mention the coin.",
         "url": "https://x.com/rugproofish/status/2138824006208037086"
       },
-      "summary": "Unofficial fan coin for the Musk-quoted SF racing game, migrated 2.7h ago; -17% in 1h after +166% over 24h; posts are mostly fee-claim replies and template promos.",
+      "summary": "Unofficial fan coin for the Musk-quoted SF racing game, down about 65% in the last hour; recent X posts are mostly word-for-word livestream promos.",
       "sure": 0.65
     },
     {
@@ -102,13 +105,13 @@
         "what": "",
         "url": ""
       },
-      "summary": "108-day-old cat coin, up about 19% in 1h and 776% in 24h after a whale buy; X chatter by address has slowed to 2 posts in 2h.",
+      "summary": "108-day-old cat coin, up about 23% in 1h and 877% in 24h, now about $1M market cap; only 3 X posts by address in the last 2h.",
       "sure": 0.55
     },
     {
       "address": "JADvpSz2Q8SCtyc4EyHXGbxCtUWzEpGaPVttJHUbpump",
       "people": "some",
-      "direction": "growing",
+      "direction": "steady",
       "crowd": "spam",
       "meme": "fresh",
       "catalyst": {
@@ -125,24 +128,51 @@
         "url": "https://sir.computer/"
       },
       "warning": {
+        "kind": "bad_news",
+        "what": "A scanner account reports 15 wallets took 45.09% of supply in the first block; 13 have sold.",
+        "url": "https://x.com/SolanaScann/status/2138832683404783677"
+      },
+      "summary": "Roko's Basilisk AI-agent coin, up about 28% in 1h but -46% over 24h; X posts are mostly word-for-word livestream promos.",
+      "sure": 0.6
+    },
+    {
+      "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
+      "people": "few",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "Rides the Grok 5 game-demo trend that Musk highlighted (X News 02:48 UTC).",
+        "url": "https://x.com/i/trending/2138828091531386999"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site presents a browser game 'DIABLO by grok5' where you play as Elon Musk; the page loads a title screen, but gameplay and any link to xAI or Grok were not verified.",
+        "url": "https://diablogrok5.com"
+      },
+      "warning": {
         "kind": "none",
         "what": "",
         "url": ""
       },
-      "summary": "Roko's Basilisk AI-agent coin, migrated 1.8h ago, up about 121% in 1h; X posts are mostly word-for-word livestream promos.",
-      "sure": 0.55
+      "summary": "New pump.fun coin (0.4h old, not migrated), up about 114% in 1h; only paid-ad and scanner bots post its address so far.",
+      "sure": 0.45
     },
     {
-      "address": "C4hPjcK4Bfcs5vrj5TYExkxFLvKE8wMSGgyHUbwpump",
+      "address": "Dei4KSyHnLsUhjhf5ExX5EcFm4DRRCZ9UozpskgKpump",
       "people": "some",
       "direction": "fading",
-      "crowd": "spam",
-      "meme": "unknown",
+      "crowd": "mixed",
+      "meme": "fresh",
       "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Streamer @hienlovesu announced 'the first girlcoin of 2027' and posted this address herself at 02:51 UTC, saying supply is locked and she is live on pump.fun.",
+        "url": "https://x.com/hienlovesu/status/2138830453461381154"
       },
       "tech": {
         "claims": false,
@@ -152,12 +182,39 @@
         "url": ""
       },
       "warning": {
-        "kind": "bad_news",
-        "what": "A scanner account reports 11 wallets bought 29.21% of supply in the first block and all sold; other coins reuse the $Pirinolo ticker with different addresses.",
-        "url": "https://x.com/SolanaScann/status/2138825116670693462"
+        "kind": "none",
+        "what": "",
+        "url": ""
       },
-      "summary": "RIP Pirinolo, migrated 2.2h ago, down about 76% in 1h; no posts by address after 02:37 UTC, mostly template promos.",
+      "summary": "Creator coin launched by the streamer herself, migrated 0.7h ago, down about 52% in 1h; other posts are mostly template livestream promos.",
       "sure": 0.6
+    },
+    {
+      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "known",
+      "catalyst": {
+        "kind": "trend",
+        "stage": "fresh",
+        "what": "New Year 2027 theme; holders promote a 24/7 pump.fun and X Spaces livestream.",
+        "url": "https://x.com/M3meWizard/status/2138836821945528577"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Live Until 2027, a 4-day-old coin near $590k market cap, up about 28% in 1h after -36% over 24h; X posts mix real replies and template promos.",
+      "sure": 0.55
     },
     {
       "address": "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump",
@@ -183,35 +240,8 @@
         "what": "",
         "url": ""
       },
-      "summary": "Grok Inu, migrated 1.1h ago, down about 84% in 1h; posts are word-for-word livestream promos and ranking bots.",
-      "sure": 0.6
-    },
-    {
-      "address": "4XmA9SrxsG9T5qSau5siTUhdYSHKesvtMxudazNHpump",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "unknown",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Kencoin, migrated 1.3h ago, down about 96% in 1h to about $2k market cap; posts are paid-call and radar bots.",
-      "sure": 0.65
+      "summary": "Grok Inu, +12% in the last hour after an 83% fall over 24h, about $8k market cap; posts are template livestream promos and bots.",
+      "sure": 0.55
     },
     {
       "address": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
@@ -237,34 +267,7 @@
         "what": "",
         "url": ""
       },
-      "summary": "2027 Inu, a 36h-old pump.fun coin not yet migrated, up about 26% in 1h; all X posts since 02:34 UTC are template livestream promos or a boost alert.",
-      "sure": 0.5
-    },
-    {
-      "address": "Gowohmcwkj6NxeNvabWfT49eN7iPRtsbz6i8JvNBpump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "scheduled_event",
-        "stage": "ahead",
-        "what": "Holders wait for @numberyear's yearly number post; none was found from that account as of 02:33 UTC.",
-        "url": "https://x.com/Edmond543/status/2138790114729845098"
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Coin named after an account that posts one number each year; no X posts by address since 01:42 UTC.",
+      "summary": "2027 Inu, a 37h-old pump.fun coin not yet migrated, up about 40% in 1h; X posts since 02:34 UTC are template livestream promos.",
       "sure": 0.5
     }
   ]
