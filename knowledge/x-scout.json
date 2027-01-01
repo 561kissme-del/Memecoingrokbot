@@ -1,15 +1,6 @@
 {
-  "at": "2027-01-01T19:05:27Z",
+  "at": "2027-01-01T19:30:42Z",
   "topics": [
-    {
-      "name": "Large Meme (SIR pad)",
-      "words": [
-        "large meme"
-      ],
-      "stage": "rising",
-      "why": "New SIR Replicator pad coin pitched as 'AI has Large Models, Solana has Large Memes'; up about 580% in the last hour with very high volume.",
-      "url": "https://x.com/biggisech/status/2139072852162650461"
-    },
     {
       "name": "Grok 5 builds games (Quake 3, DIABLO, Grok Games Studio)",
       "words": [
@@ -19,40 +10,38 @@
         "createmeagame",
         "grok games"
       ],
-      "stage": "rising",
-      "why": "Elon Musk reposted a Grok 5 Quake 3 browser remaster (15:52 UTC); Grok confirms the demo. The Quake 3 coin is up about 520% and 'make me a game' coins are launching.",
-      "url": "https://x.com/grok/status/2139073589777244461"
-    },
-    {
-      "name": "PivotCoin in-game billboard",
-      "words": [
-        "pivot",
-        "pivotcoin",
-        "pivotmaxx"
-      ],
       "stage": "peaking",
-      "why": "Very high volume (about $445k in 1h) but the price is down about 13% in the last hour.",
-      "url": "https://x.com/GGMCRYPTO/status/2139073647520186510"
+      "why": "Elon Musk reposted a Grok 5 Quake 3 browser remaster at 15:52 UTC. Quake 3 coin still +84% 1h, but Grok Games Studio (-34%), CreateMeAGame (-28%) and DIABLO (-10%) are falling.",
+      "url": "https://x.com/elonmusk/status/2139026951977181423"
     },
     {
-      "name": "2027 New Year coins",
+      "name": "Large Meme (SIR pad)",
       "words": [
-        "2027.sh",
-        "2027sh"
+        "large meme"
       ],
-      "stage": "fading",
-      "why": "2027.SH fell about 73% in the last hour; a checker flags insider wallets.",
-      "url": "https://x.com/token_checker/status/2139068324990324851"
+      "stage": "rising",
+      "why": "Pitched as the meme answer to large language models; about +74% 1h with about $800k 1h volume, though posts are mostly call groups.",
+      "url": "https://x.com/balabala1133/status/2139080714083873046"
     },
     {
-      "name": "Opium Bird",
+      "name": "Lean Badge (Solana Breakpoint badge signing in Lean 4)",
       "words": [
-        "opium bird",
-        "opiumbird"
+        "leanbadge",
+        "lean badge"
       ],
-      "stage": "fading",
-      "why": "Opiumbird is down about 29% in the last hour; only Telegram promo posts remain.",
-      "url": "https://x.com/GGMCRYPTO/status/2139072461182284183"
+      "stage": "rising",
+      "why": "A developer showed SOL sent from a Breakpoint badge with the transaction built in Lean 4; Solana co-founder toly quoted it. Two coins use the LeanBadge name.",
+      "url": "https://x.com/toly/status/2139073912181076463"
+    },
+    {
+      "name": "Fountain creator-fee launchpad",
+      "words": [
+        "usefountain",
+        "fountainsol"
+      ],
+      "stage": "rising",
+      "why": "New pump.fun launchpad that routes creator fees into liquidity; its coin just bonded and migrated.",
+      "url": "https://x.com/fountainsol/status/2139079424058548562"
     }
   ],
   "coins": [
@@ -60,7 +49,7 @@
       "address": "H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump",
       "people": "some",
       "direction": "growing",
-      "crowd": "spam",
+      "crowd": "mixed",
       "meme": "fresh",
       "catalyst": {
         "kind": "none",
@@ -80,8 +69,35 @@
         "what": "",
         "url": ""
       },
-      "summary": "Large Meme is about $351k market cap, +579% 1h, about $891k 1h volume, about 1.2h old. 25 posts in about 13 min from 20 authors, mostly call groups; a scan bot says the 12 launch-bundle wallets have all sold.",
-      "sure": 0.55
+      "summary": "Large Meme is about $495k market cap, +74% 1h, about $803k 1h volume, pair about 1.6h old on pumpswap. 25 posts from 19 authors in 9 min, mostly call groups; a scan account says all 12 launch-bundle wallets sold.",
+      "sure": 0.7
+    },
+    {
+      "address": "GJK5PQrm8N2nuLJgQTS9ovezKvd2YNRLZKEvD974pump",
+      "people": "few",
+      "direction": "steady",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC).",
+        "url": "https://x.com/elonmusk/status/2139026951977181423"
+      },
+      "tech": {
+        "claims": false,
+        "state": "unknown",
+        "original": "unknown",
+        "what": "",
+        "url": ""
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "Quake 3 is about $108k market cap, +85% 1h, about $353k 1h volume, pair about 1.1h old on pumpswap. 16 matching posts from 9 authors in 14 min, mostly call groups.",
+      "sure": 0.65
     },
     {
       "address": "GqfKcCqbKLZ9mMw5iqLMXT8UkjNQp4oSHixAZv5kpump",
@@ -104,14 +120,14 @@
       },
       "warning": {
         "kind": "scam_reports",
-        "what": "A scan account earlier said bundlers took 60.6% of supply at migration. Unverified.",
+        "what": "A scan account earlier said bundlers took 60.6% of supply at migration. Unverified. (from the previous run, not re-checked)",
         "url": "https://x.com/SolTokenScan/status/2139061645527921070"
       },
-      "summary": "PivotCoin is about $39k market cap, -13% 1h, about $445k 1h volume, about 1h old. 25 posts in 17 min from 15 authors, mostly call-group posts.",
-      "sure": 0.45
+      "summary": "PivotCoin is about $37k market cap, +295% 1h, about $403k 1h volume, pair about 1.3h old on pumpswap. 25 posts from 16 authors in the last 40 min, nearly all paid-call/VIP group posts.",
+      "sure": 0.55
     },
     {
-      "address": "GJK5PQrm8N2nuLJgQTS9ovezKvd2YNRLZKEvD974pump",
+      "address": "zhnT89oL6me6b2KJFogjQ47V2s8aksoUq4LtKLnGNaq",
       "people": "some",
       "direction": "growing",
       "crowd": "mixed",
@@ -119,7 +135,61 @@
       "catalyst": {
         "kind": "big_account",
         "stage": "fresh",
-        "what": "Elon Musk reposted 'Grok 5 remastered Quake 3 in the browser' at 15:52 UTC (about 3h ago); a Grok reply confirms the demo. No coin is named.",
+        "what": "Solana co-founder toly quoted the Lean Badge demo post (\"Does it run solana?\") at 18:58 UTC.",
+        "url": "https://x.com/toly/status/2139073912181076463"
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site lists this address and offers a browser demo of Solana OS with a Lean 4 payment app; the demo wallet is simulated. Not confirmed that the coin is run by the badge developer.",
+        "url": "https://lean-badge.vercel.app/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "LeanBadge is about $42k market cap, +64% 1h, about $169k 1h volume, pair about 0.3h old on pumpswap. 24 posts from 20 authors in 18 min; another coin (BHsARKkC9e8R2o18Kk1AXs644mEbQ1BAb7xF5L7hfcrv) uses the same name.",
+      "sure": 0.6
+    },
+    {
+      "address": "E4LGPw8ARkeBbcbtT4u25JjGtsWsn1BWcMbMkHFJpump",
+      "people": "some",
+      "direction": "growing",
+      "crowd": "spam",
+      "meme": "known",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site claims a public 3x SOL perpetual equity pool, USDT rewards, staking and five public wallets; none of it verified on-chain here.",
+        "url": "https://www.sx3protocol.com/"
+      },
+      "warning": {
+        "kind": "none",
+        "what": "",
+        "url": ""
+      },
+      "summary": "SX3 is about $206k market cap, +38% 1h, about $50k 1h volume, pair about 1.4h old on pumpswap. 23 posts from 16 authors in 26 min, many large accounts posting near-identical launch text at the same minute, which looks like a coordinated paid push.",
+      "sure": 0.65
+    },
+    {
+      "address": "8sxXWBdybdDgbT34Pea2Rj2L6vtvJUPkNEdgdNZopump",
+      "people": "few",
+      "direction": "fading",
+      "crowd": "spam",
+      "meme": "tired_copy",
+      "catalyst": {
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC).",
         "url": "https://x.com/elonmusk/status/2139026951977181423"
       },
       "tech": {
@@ -134,128 +204,20 @@
         "what": "",
         "url": ""
       },
-      "summary": "Quake 3 is about $157k market cap, +523% 1h, about $225k 1h volume, under 1h on pumpswap. 23 posts in the last 30 min, calls plus people discussing the remaster.",
-      "sure": 0.55
-    },
-    {
-      "address": "8sxXWBdybdDgbT34Pea2Rj2L6vtvJUPkNEdgdNZopump",
-      "people": "few",
-      "direction": "fading",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "@CreateMeGameSol takes game requests in replies (e.g. a 2D duck game); no product tested.",
-        "url": "https://x.com/krohtvve/status/2139074287390626014"
-      },
-      "warning": {
-        "kind": "bad_news",
-        "what": "A post says DexScreener lists the wrong X account for this coin; a scan bot reports a paid DexScreener push and 352 bundlers.",
-        "url": "https://x.com/Cr1ptoz/status/2139074993518747818"
-      },
-      "summary": "CreateMeAGame is about $25k market cap, -50% 1h, about $180k 1h volume, about 10 min old and already down about 50% in the last hour.",
-      "sure": 0.4
-    },
-    {
-      "address": "Gkd2dqivLFGB1qgBA15wYCukmiddcPhPSc5N7KnYpump",
-      "people": "some",
-      "direction": "fading",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": false,
-        "state": "unknown",
-        "original": "unknown",
-        "what": "",
-        "url": ""
-      },
-      "warning": {
-        "kind": "scam_reports",
-        "what": "A token-checker reply rates it high risk: insider wallet networks received tokens off-market. Unverified.",
-        "url": "https://x.com/token_checker/status/2139068324990324851"
-      },
-      "summary": "2027.SH is about $33k market cap, -73% 1h, about $175k 1h volume, about 2h old, down about 73% in the last hour.",
-      "sure": 0.45
+      "summary": "CreateMeAGame is about $37k market cap, -28% 1h, about $223k 1h volume, pair about 0.6h old on pumpswap. 15 posts from 9 authors in 41 min, most from one account replying to others with the address.",
+      "sure": 0.6
     },
     {
       "address": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "mixed",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "big_account",
-        "stage": "fresh",
-        "what": "Elon Musk replied '😂' to @DiabloGrok5sol at 15:47 UTC (about 3h ago).",
-        "url": "https://x.com/elonmusk/status/2139025746420957625"
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site presents a browser game said to be made by Grok 5. Not tested here.",
-        "url": "https://diablogrok5.com"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "DIABLO by Grok5 is about $437k market cap, -7% 1h, about $141k 1h volume, about 6.5h old. 25 posts in 30 min from 23 authors: replies under @DiabloGrok5sol and call groups.",
-      "sure": 0.55
-    },
-    {
-      "address": "FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump",
-      "people": "some",
-      "direction": "steady",
-      "crowd": "spam",
-      "meme": "fresh",
-      "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
-      },
-      "tech": {
-        "claims": true,
-        "state": "unproven",
-        "original": "unknown",
-        "what": "Site says Grok builds and runs games paid by trading fees and says it is not connected to xAI or SpaceX. Not tested.",
-        "url": "https://grokgames.studio/"
-      },
-      "warning": {
-        "kind": "none",
-        "what": "",
-        "url": ""
-      },
-      "summary": "Grok Games Studio is about $346k market cap, +19% 1h, about $134k 1h volume, about 14h old. 8 posts in the last 30 min, mostly promos.",
-      "sure": 0.5
-    },
-    {
-      "address": "AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump",
       "people": "few",
       "direction": "fading",
       "crowd": "spam",
       "meme": "known",
       "catalyst": {
-        "kind": "none",
-        "stage": "none",
-        "what": "",
-        "url": ""
+        "kind": "big_account",
+        "stage": "fresh",
+        "what": "Elon Musk reposted a post saying Grok 5 remastered Quake 3 in the browser (15:52 UTC).",
+        "url": "https://x.com/elonmusk/status/2139026951977181423"
       },
       "tech": {
         "claims": false,
@@ -265,11 +227,38 @@
         "url": ""
       },
       "warning": {
+        "kind": "impersonation",
+        "what": "A promoter post claims it is a 'multi billion runner as per @elonmusk'; Musk's own posts from the last 4 hours do not mention it. Weak evidence, one small account.",
+        "url": "https://x.com/tanogaming_14/status/2139081149150622196"
+      },
+      "summary": "DIABLO by Grok5 is about $479k market cap, -10% 1h, about $99k 1h volume, pair about 7h old on pumpswap. 13 posts from 8 authors in the last hour, nearly all call-group profit posts.",
+      "sure": 0.55
+    },
+    {
+      "address": "EENs3s4sVz57TNrJeh24K1zTknLLqEkx1c2ozeFnpump",
+      "people": "few",
+      "direction": "growing",
+      "crowd": "mixed",
+      "meme": "fresh",
+      "catalyst": {
+        "kind": "none",
+        "stage": "none",
+        "what": "",
+        "url": ""
+      },
+      "tech": {
+        "claims": true,
+        "state": "unproven",
+        "original": "unknown",
+        "what": "Site says it is a pump.fun launchpad that sends creator fees into each coin's pool and shows live 'pour' transactions; not verified on-chain here.",
+        "url": "https://usefountain.fun/"
+      },
+      "warning": {
         "kind": "none",
         "what": "",
         "url": ""
       },
-      "summary": "Opiumbird is about $179k market cap, -29% 1h, about $75k 1h volume, about 7.5h old. Only 4 posts in the last 30 min, all promos.",
+      "summary": "Fountain is about $19k market cap, -22% 1h, about $14k 1h volume, pair about 0.2h old on pumpswap. 5 matching posts from 5 authors in 10 min, including the project account.",
       "sure": 0.5
     }
   ]
